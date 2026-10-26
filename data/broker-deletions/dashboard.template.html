@@ -1,0 +1,118 @@
+<title>Data Broker Deletion Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ledger-style status board. Summary strip, monthly chart, then a filterable register of brokers. */
+:root{
+  --bg:#f6f7f8; --surface:#fff; --fg:#14181d; --muted:#5b6672; --line:#dfe3e7;
+  --accent:#1f4fd8;
+  --deleted:#1f8a4c; --optout:#1c7fa8; --notfound:#8a949e; --pending:#c77d0a; --exempt:#7a4fb0;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1317; --surface:#171c22; --fg:#e8ecef; --muted:#98a3ae; --line:#2a323a;
+  --accent:#7ea2ff; --deleted:#43b878; --optout:#4fb4de; --notfound:#8f9aa5; --pending:#e5a032; --exempt:#a88adb; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1317; --surface:#171c22; --fg:#e8ecef; --muted:#98a3ae; --line:#2a323a;
+  --accent:#7ea2ff; --deleted:#43b878; --optout:#4fb4de; --notfound:#8f9aa5; --pending:#e5a032; --exempt:#a88adb; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px;line-height:1.5;
+  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:24px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0}
+.mono,td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.tile:focus-visible,.chip:focus-visible,th button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tile .n{font-family:var(--font-mono);font-size:28px;font-weight:500;line-height:1.1}
+.tile .l{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.tile .p{color:var(--muted);font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--muted);font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+svg text{fill:var(--muted);font-family:var(--font-mono);font-size:11px}
+.chartwrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=search]{flex:1 1 200px;min-width:0;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit}
+.chip{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.name{white-space:normal;min-width:220px}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--surface)}
+th button{all:unset;cursor:pointer}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.count{color:var(--muted);font-size:13px;margin:8px 0 0}
+.note{color:var(--muted);font-size:12px}
+</style>
+<main>
+  <header>
+    <h1>Data Broker Deletion Tracker</h1>
+    <p class="sub">Status of deletion requests across <span id="total" class="mono"></span> registered data brokers. Last update on file: <span id="latest" class="mono"></span>.</p>
+  </header>
+  <section aria-label="Status summary"><h2>Where each request stands</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="panel" style="margin-top:12px"><div class="bar" id="mainbar" role="img" aria-label="Share of brokers by status"></div></div>
+  </section>
+  <section class="panel" aria-label="Updates by month"><h2>Status updates by month</h2>
+    <div class="chartwrap"><div id="chart"></div></div>
+    <div class="legend" id="legend"></div>
+    <p class="note">Pending requests have no update date, so they are not in this chart. July covers only 23–31 July.</p>
+  </section>
+  <section aria-label="Broker register"><h2>Broker register</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search broker name" aria-label="Search broker name">
+      <span id="chips" style="display:contents"></span>
+    </div>
+    <div class="tablewrap"><table><thead><tr>
+      <th><button data-s="name">Broker</button></th><th><button data-s="status">Status</button></th>
+      <th><button data-s="date">Updated</button></th><th><button data-s="id">ID</button></th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script>
+const DATA=/*DATA*/[];
+const ST=[["Deleted","--deleted"],["Opted-out","--optout"],["Record not found","--notfound"],["Pending","--pending"],["Exempted","--exempt"]];
+const col=s=>`var(${ST.find(x=>x[0]===s)[1]})`;
+const $=id=>document.getElementById(id);
+const counts=Object.fromEntries(ST.map(([s])=>[s,DATA.filter(d=>d.status===s).length]));
+let filter=null,sort={k:"name",dir:1};
+$("total").textContent=DATA.length;
+$("latest").textContent=DATA.map(d=>d.date).filter(Boolean).sort().pop();
+$("tiles").innerHTML=ST.map(([s])=>`<button class="tile" data-f="${s}"><div class="l"><i class="dot" style="background:${col(s)}"></i>${s}</div><div class="n">${counts[s]}</div><div class="p">${(100*counts[s]/DATA.length).toFixed(1)}%</div></button>`).join("");
+$("mainbar").innerHTML=ST.map(([s])=>`<div title="${s}: ${counts[s]}" style="width:${100*counts[s]/DATA.length}%;background:${col(s)}"></div>`).join("");
+$("legend").innerHTML=ST.map(([s])=>`<span><i class="dot" style="background:${col(s)}"></i>${s}</span>`).join("");
+// monthly stacked bars, one scale
+const months=[...new Set(DATA.map(d=>d.date&&d.date.slice(0,7)).filter(Boolean))].sort();
+const by=m=>ST.map(([s])=>DATA.filter(d=>d.date&&d.date.startsWith(m)&&d.status===s).length);
+const max=Math.max(...months.map(m=>by(m).reduce((a,b)=>a+b,0)));
+const ymax=Math.ceil(max/50)*50,W=560,H=220,L=36,B=26,T=14,bw=70,step=(W-L)/months.length;
+const y=v=>T+(H-T-B)*(1-v/ymax);
+let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:420px;max-width:${W}px" role="img" aria-label="Status updates per month, stacked by status">`;
+for(let v=0;v<=ymax;v+=50)svg+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+months.forEach((m,i)=>{let acc=0;const x=L+i*step+(step-bw)/2;
+  by(m).forEach((c,j)=>{if(!c)return;svg+=`<rect x="${x}" y="${y(acc+c)}" width="${bw}" height="${y(acc)-y(acc+c)}" fill="${col(ST[j][0])}"><title>${m} ${ST[j][0]}: ${c}</title></rect>`;acc+=c;});
+  svg+=`<text x="${x+bw/2}" y="${y(acc)-4}" text-anchor="middle">${acc}</text><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${m}</text>`;});
+$("chart").innerHTML=svg+"</svg>";
+$("chips").innerHTML=`<button class="chip" data-f="">All</button>`+ST.map(([s])=>`<button class="chip" data-f="${s}">${s}</button>`).join("");
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  let r=DATA.filter(d=>(!filter||d.status===filter)&&(!q||d.name.toLowerCase().includes(q)));
+  r.sort((a,b)=>{const x=a[sort.k]??"",y=b[sort.k]??"";return (x>y?1:x<y?-1:0)*sort.dir});
+  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name">${d.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td></tr>`).join("");
+  $("count").textContent=`Showing ${Math.min(r.length,300)} of ${r.length} matching brokers`+(r.length>300?" (narrow the search to see the rest)":"");
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String((c.dataset.f||null)===filter)));
+}
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]");if(f){const v=f.dataset.f||null;filter=(filter===v&&v)?null:v;render();if(f.classList.contains("tile"))$("q").scrollIntoView({behavior:"smooth",block:"center"});}
+  const s=e.target.closest("[data-s]");if(s){const k=s.dataset.s;sort=sort.k===k?{k,dir:-sort.dir}:{k,dir:1};render();}
+});
+$("q").addEventListener("input",render);
+render();
+</script>
