@@ -40,7 +40,15 @@ input[type=search]{flex:1 1 200px;min-width:0;background:var(--surface);color:va
 .chip{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:560px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:1px 4px 1px 0;color:var(--muted);white-space:nowrap}
+td.tags{white-space:normal;min-width:180px}
+.trow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 36px;gap:10px;align-items:center;margin:4px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;width:100%;padding:2px 0;cursor:pointer}
+.trow:hover .tn{color:var(--accent)}
+.trow[aria-pressed=true] .tn{font-weight:600;color:var(--accent)}
+.tn{font-size:13px;min-width:0}
+.tth{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.tbar{display:flex;height:12px;border-radius:2px;overflow:hidden;background:var(--line)}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.name{white-space:normal;min-width:220px}
 th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--surface)}
@@ -64,6 +72,11 @@ tr:last-child td{border-bottom:0}
     <div class="legend" id="legend"></div>
     <p class="note">Pending requests have no update date, so they are not in this chart. July covers only 23–31 July.</p>
   </section>
+  <section class="panel" aria-label="Data themes"><h2>What brokers report collecting, by theme</h2>
+    <p class="note" style="margin:0 0 12px">Counts are brokers matched to the 2025 state registry (<span id="nmatch" class="mono"></span> of <span id="ntotal" class="mono"></span> on your list). Bars show each tag split by your deletion status. Click a tag to filter the register below.</p>
+    <div id="themes"></div>
+    <p class="note">Registry flags (minors, geolocation, reproductive health, regulated sectors, headquarters) are what brokers answered yes or no to. Identity, contact, financial and similar tags are inferred from brokers' optional free-text comments, so a missing tag does not mean the data is not collected.</p>
+  </section>
   <section aria-label="Broker register"><h2>Broker register</h2>
     <div class="controls">
       <input type="search" id="q" placeholder="Search broker name" aria-label="Search broker name">
@@ -71,7 +84,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="tablewrap"><table><thead><tr>
       <th><button data-s="name">Broker</button></th><th><button data-s="status">Status</button></th>
-      <th><button data-s="date">Updated</button></th><th><button data-s="id">ID</button></th></tr></thead>
+      <th><button data-s="date">Updated</button></th><th><button data-s="id">ID</button></th><th>Reported tags</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
     <p class="count" id="count"></p>
   </section>
@@ -82,7 +95,7 @@ const ST=[["Deleted","--deleted"],["Opted-out","--optout"],["Record not found","
 const col=s=>`var(${ST.find(x=>x[0]===s)[1]})`;
 const $=id=>document.getElementById(id);
 const counts=Object.fromEntries(ST.map(([s])=>[s,DATA.filter(d=>d.status===s).length]));
-let filter=null,sort={k:"name",dir:1};
+let filter=null,tagf=null,sort={k:"name",dir:1};
 $("total").textContent=DATA.length;
 $("latest").textContent=DATA.map(d=>d.date).filter(Boolean).sort().pop();
 $("tiles").innerHTML=ST.map(([s])=>`<button class="tile" data-f="${s}"><div class="l"><i class="dot" style="background:${col(s)}"></i>${s}</div><div class="n">${counts[s]}</div><div class="p">${(100*counts[s]/DATA.length).toFixed(1)}%</div></button>`).join("");
@@ -103,16 +116,22 @@ $("chart").innerHTML=svg+"</svg>";
 $("chips").innerHTML=`<button class="chip" data-f="">All</button>`+ST.map(([s])=>`<button class="chip" data-f="${s}">${s}</button>`).join("");
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  let r=DATA.filter(d=>(!filter||d.status===filter)&&(!q||d.name.toLowerCase().includes(q)));
+  let r=DATA.filter(d=>(!filter||d.status===filter)&&(!tagf||d.tags.some(x=>x[0]===tagf))&&(!q||d.name.toLowerCase().includes(q)));
   r.sort((a,b)=>{const x=a[sort.k]??"",y=b[sort.k]??"";return (x>y?1:x<y?-1:0)*sort.dir});
-  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name">${d.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td></tr>`).join("");
-  $("count").textContent=`Showing ${Math.min(r.length,300)} of ${r.length} matching brokers`+(r.length>300?" (narrow the search to see the rest)":"");
+  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name">${d.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td><td class="tags">${d.reg?(d.tags.map(x=>`<span class="tag">${x[0]}</span>`).join("")||'<span class="note">none reported</span>'):'<span class="note">not in registry file</span>'}</td></tr>`).join("");
+  document.querySelectorAll(".trow").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.t===tagf)));
+  $("count").textContent=(tagf?`Tag: ${tagf}. `:"")+`Showing ${Math.min(r.length,300)} of ${r.length} matching brokers`+(r.length>300?" (narrow the search to see the rest)":"");
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String((c.dataset.f||null)===filter)));
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-f]");if(f){const v=f.dataset.f||null;filter=(filter===v&&v)?null:v;render();if(f.classList.contains("tile"))$("q").scrollIntoView({behavior:"smooth",block:"center"});}
   const s=e.target.closest("[data-s]");if(s){const k=s.dataset.s;sort=sort.k===k?{k,dir:-sort.dir}:{k,dir:1};render();}
 });
+const matched=DATA.filter(d=>d.reg);$("nmatch").textContent=matched.length;$("ntotal").textContent=DATA.length;
+const themes={};matched.forEach(d=>d.tags.forEach(([tag,th])=>{((themes[th]??={})[tag]??=[]).push(d)}));
+const tmax=Math.max(...Object.values(themes).flatMap(o=>Object.values(o).map(a=>a.length)));
+$("themes").innerHTML=Object.entries(themes).sort((a,b)=>Object.values(b[1]).reduce((s,x)=>s+x.length,0)-Object.values(a[1]).reduce((s,x)=>s+x.length,0)).map(([th,o])=>`<div class="tth">${th}</div>`+Object.entries(o).sort((a,b)=>b[1].length-a[1].length).map(([tag,arr])=>`<button class="trow" data-t="${tag.replace(/"/g,"&quot;")}"><span class="tn">${tag}</span><span class="tbar" style="width:${100*arr.length/tmax}%;min-width:4px">${ST.map(([s])=>{const c=arr.filter(d=>d.status===s).length;return c?`<span title="${s}: ${c}" style="width:${100*c/arr.length}%;background:${col(s)}"></span>`:""}).join("")}</span><span class="mono">${arr.length}</span></button>`).join("")).join("");
+document.addEventListener("click",e=>{const b=e.target.closest(".trow");if(b){tagf=tagf===b.dataset.t?null:b.dataset.t;render();$("q").scrollIntoView({behavior:"smooth",block:"center"});}});
 $("q").addEventListener("input",render);
 render();
 </script>
