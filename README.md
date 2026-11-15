@@ -7,6 +7,14 @@ A single-file, clickable prototype of a personal command center that answers fou
 3. What are the next three actions across all projects? → Ranked by `urgency + 2·unblocks + impact − effort/2`
 4. What content or business asset should I produce next? → **Produce next** card and the **Content pipeline** board
 
+## Preview
+
+![Desktop](docs/preview-desktop.png)
+
+| Phone | Content pipeline |
+|---|---|
+| ![Mobile](docs/preview-mobile.png) | ![Content](docs/preview-content.png) |
+
 ## Run
 Open `index.html` in a browser. There is no build step and nothing to install. Data saves to your browser's localStorage; use **Reset demo data** in the sidebar to start over.
 
