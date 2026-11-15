@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic OS</title>
+<style>
+:root{
+  --bg:#0b0a10; --panel:#14121c; --panel2:#1b1826; --line:#2a2638; --text:#ece9f5; --muted:#9a94ad; --faint:#6b6680;
+  --accent:#f0a35e; --good:#4ade80; --warn:#facc15; --bad:#f87171; --idle:#94a3b8;
+  --practice:#a78bfa; --startup:#fb923c; --content:#f472b6; --admin:#2dd4bf;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* sidebar */
+aside{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,#100e17,#0b0a10)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.logo{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 0deg,var(--practice),var(--startup),var(--content),var(--admin),var(--practice));box-shadow:0 0 18px #a78bfa55}
+.brand b{font-size:17px;letter-spacing:-.01em}.brand small{display:block;color:var(--faint);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.sec{color:var(--faint);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:0;background:none;text-align:left;color:var(--muted);width:100%}
+.nav:hover{background:var(--panel2);color:var(--text)}
+.nav.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.nav .dot{width:8px;height:8px;border-radius:50%}
+.nav .n{margin-left:auto;font-size:11px;color:var(--faint)}
+.orbmini{margin-top:auto;border-radius:var(--r);padding:16px;background:radial-gradient(circle at 50% 35%,#7c3aed66,#1b1826 70%);border:1px solid var(--line);text-align:center}
+.orbmini .o{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5d0fe,#c026d3 45%,#4c1d95);box-shadow:0 0 30px #c026d388;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 44px #c026d3aa}}
+.orbmini small{color:var(--muted)}
+/* main */
+main{padding:20px 32px 60px;max-width:1240px;width:100%;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.crumb{color:var(--muted)}.crumb b{color:var(--text)}
+.top .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;color:var(--text)}
+.btn:hover{border-color:#3d3852}
+.btn.pri{background:var(--accent);color:#1a1209;border-color:transparent;font-weight:600}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.ghost{background:none}
+h1{font-size:44px;letter-spacing:-.03em;margin:4px 0 4px;font-weight:600}
+h2{font-size:15px;margin:0;font-weight:600}
+.eyebrow{color:var(--faint);font-size:10px;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.lead{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:2fr 1fr}
+.g2{grid-template-columns:1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card.hero{background:radial-gradient(120% 140% at 0% 0%,#2a1d3f 0%,var(--panel) 55%);}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ch .sp{flex:1}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag i{width:6px;height:6px;border-radius:50%;display:inline-block}
+/* top3 */
+.top3{display:grid;gap:10px}
+.act{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:12px;background:#ffffff06;border:1px solid var(--line)}
+.rank{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:16px;background:var(--panel2)}
+.act .t{font-weight:600}
+.act .why{color:var(--muted);font-size:12px;margin-top:2px}
+.chk{width:22px;height:22px;border-radius:7px;border:1.5px solid #4a4560;background:none;display:grid;place-items:center;flex:none}
+.chk:hover{border-color:var(--good)}
+.chk.done{background:var(--good);border-color:var(--good);color:#06240f}
+/* deadlines */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:#ffffff05;border:1px solid var(--line);border-radius:10px;padding:8px 6px;min-height:92px}
+.day.today{border-color:var(--accent)}
+.day .dn{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.day .dd{font-weight:600;margin-bottom:6px}
+.pill{font-size:11px;padding:3px 6px;border-radius:6px;margin-bottom:4px;background:var(--panel2);border-left:3px solid;line-height:1.25;cursor:pointer;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* decisions */
+.dec{padding:12px;border-radius:12px;border:1px solid var(--line);background:#ffffff05;margin-bottom:10px}
+.dec .q{font-weight:600;margin:6px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;font-size:12px}
+.opt:hover{border-color:var(--accent);color:var(--accent)}
+/* project orbs */
+.proj{cursor:pointer;transition:transform .15s,border-color .15s}
+.proj:hover{transform:translateY(-2px);border-color:#3d3852}
+.orb{width:92px;height:92px;border-radius:50%;position:relative;overflow:hidden;margin:4px auto 12px;background:radial-gradient(circle at 35% 25%,#ffffff22,#0000 50%),#0d0c13;box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -10px 30px #0008}
+.orb .fill{position:absolute;left:-10%;right:-10%;bottom:0;border-radius:40% 45% 0 0;opacity:.9;animation:wave 6s ease-in-out infinite}
+@keyframes wave{50%{border-radius:48% 38% 0 0}}
+.orb .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;text-shadow:0 1px 8px #000}
+.proj .name{text-align:center;font-weight:600}
+.proj .nx{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;min-height:34px}
+.stat{text-align:center;margin-top:8px}
+/* lists */
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .main{flex:1;min-width:0}
+.row .t{font-weight:500;cursor:pointer}
+.row .t:hover{color:var(--accent)}
+.row .sub{font-size:12px;color:var(--muted)}
+.row.done .t{text-decoration:line-through;color:var(--faint)}
+.empty{color:var(--faint);padding:14px 0;text-align:center;font-size:13px}
+select.state{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+.over{color:var(--bad)}
+/* tabs */
+.tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin:6px 0 18px;max-width:100%;overflow-x:auto;white-space:nowrap}
+.tabs button{border:0;background:none;color:var(--muted);padding:6px 14px;border-radius:999px}
+.tabs button.on{background:var(--text);color:#111}
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:2px 4px 10px;display:flex}
+.col h3 span{margin-left:auto}
+.kc{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px;font-size:13px}
+.kc .k1{font-weight:600;margin-bottom:6px}
+.kc .k2{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.kc .mv{margin-left:auto;display:flex;gap:2px}
+.kc .mv button{border:1px solid var(--line);background:none;border-radius:6px;width:22px;height:22px;padding:0;color:var(--muted)}
+.kc .mv button:hover{color:var(--accent);border-color:var(--accent)}
+.next{background:radial-gradient(120% 160% at 100% 0%,#3b1d2e 0%,var(--panel) 60%)}
+.next .big{font-size:20px;font-weight:600;margin:6px 0}
+/* review */
+.step{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-size:12px;flex:none}
+.step.ok .num{background:var(--good);color:#06240f;border-color:var(--good)}
+.step .body{flex:1}
+textarea,input[type=text],input[type=date],select.f{width:100%;background:#0d0c13;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px}
+textarea{min-height:64px;resize:vertical}
+/* modal */
+.scrim{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.scrim.on{display:flex}
+.modal{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
+.modal label{display:block;font-size:12px;color:var(--muted);margin-top:12px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#111;padding:9px 16px;border-radius:999px;font-weight:500;transition:transform .25s;z-index:60;visibility:hidden}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.menu-btn{display:none}
+/* responsive */
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:40;transform:translateX(-100%);transition:transform .2s}
+  aside.open{transform:none;box-shadow:0 0 0 100vmax #0008}
+  .menu-btn{display:inline-flex}
+  main{padding:14px 16px 60px}
+  h1{font-size:32px}
+  .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .day{padding:6px 3px;min-height:70px}.pill{font-size:10px;padding:2px 3px}
+  .top .crumb{display:none}
+  .act{grid-template-columns:28px 1fr auto}.rank{width:28px;height:28px;font-size:14px}
+}
+@media (max-width:420px){.g4{grid-template-columns:1fr 1fr;gap:10px}.orb{width:72px;height:72px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side">
+    <div class="brand"><div class="logo"></div><div><b>Agentic OS</b><small>Command Center</small></div></div>
+    <div class="sec">Workspace</div>
+    <div id="navWork"></div>
+    <div class="sec">Projects</div>
+    <div id="navProj"></div>
+    <div class="orbmini"><div class="o"></div><b>Agent</b><br><small id="agentLine">Morning brief ready</small></div>
+    <button class="nav" id="resetBtn" style="margin-top:8px"><span>↺</span> Reset demo data</button>
+  </aside>
+  <main>
+    <div class="top">
+      <button class="btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="crumb">Agentic / <b id="crumb">Command Center</b></div>
+      <div class="sp"></div>
+      <button class="btn" id="briefBtn">✦ Brief me</button>
+      <button class="btn pri" id="addBtn">+ Add</button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const plus=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return iso(d)};
+const days=s=>s?Math.round((new Date(s+"T00:00:00")-TODAY)/864e5):null;
+const fmt=s=>{if(!s)return"";const n=days(s);if(n===0)return"Today";if(n===1)return"Tomorrow";if(n===-1)return"Yesterday";if(n<0)return Math.abs(n)+"d overdue";if(n<7)return new Date(s+"T00:00:00").toLocaleDateString(undefined,{weekday:"short"});return new Date(s+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)}
+
+/* ---------- data ---------- */
+const PROJECTS=[
+  {id:"practice",name:"Mental-health practice",short:"Practice",color:"var(--practice)",goal:"Fill 6 open weekly slots; renew license by Dec 31"},
+  {id:"startup",name:"Startup / product",short:"Startup",color:"var(--startup)",goal:"Ship MVP beta to 20 users"},
+  {id:"content",name:"Content and visibility",short:"Content",color:"var(--content)",goal:"Publish 2x/week; grow newsletter to 1,000"},
+  {id:"admin",name:"Admin, finance, and compliance",short:"Admin",color:"var(--admin)",goal:"Clean Q4 books; file estimated taxes"},
+];
+const STAGES=["Idea","Outline","Draft","Edit","Scheduled","Published","Repurposed"];
+function seed(){return{
+ tasks:[
+  {id:uid(),p:"practice",title:"Submit license renewal + CE certificates",due:plus(3),impact:5,effort:2,state:"todo",unblocks:1},
+  {id:uid(),p:"practice",title:"Update Psychology Today profile with new openings",due:plus(1),impact:4,effort:1,state:"todo",unblocks:0},
+  {id:uid(),p:"practice",title:"Credentialing approval from insurance panel",due:plus(10),impact:4,effort:1,state:"waiting",waitingOn:"Aetna provider relations",since:plus(-9),unblocks:2},
+  {id:uid(),p:"practice",title:"Finish 6 CE hours (ethics)",due:plus(12),impact:3,effort:4,state:"doing",unblocks:1},
+  {id:uid(),p:"startup",title:"Write onboarding flow spec",due:plus(0),impact:5,effort:3,state:"doing",unblocks:2},
+  {id:uid(),p:"startup",title:"Recruit 10 beta testers",due:plus(6),impact:4,effort:3,state:"todo",unblocks:1},
+  {id:uid(),p:"startup",title:"Decide pricing model",due:plus(4),impact:5,effort:2,state:"blocked",blockedBy:"Need your decision (see Decisions)",unblocks:3},
+  {id:uid(),p:"startup",title:"Landing page copy review",due:plus(5),impact:3,effort:2,state:"waiting",waitingOn:"Designer (Maya)",since:plus(-4),unblocks:1},
+  {id:uid(),p:"content",title:"Record reel: 3 early signs of burnout",due:plus(2),impact:4,effort:2,state:"todo",unblocks:0},
+  {id:uid(),p:"content",title:"Podcast guest spot — confirm date",due:plus(8),impact:3,effort:1,state:"waiting",waitingOn:"Host of Mind Matters pod",since:plus(-12),unblocks:1},
+  {id:uid(),p:"admin",title:"Pay Q4 estimated taxes",due:plus(-1),impact:5,effort:1,state:"todo",unblocks:0},
+  {id:uid(),p:"admin",title:"Renew malpractice insurance",due:plus(9),impact:4,effort:1,state:"todo",unblocks:0},
+  {id:uid(),p:"admin",title:"Reconcile October expenses",due:plus(5),impact:3,effort:3,state:"blocked",blockedBy:"Missing bank export from accountant",unblocks:1},
+  {id:uid(),p:"admin",title:"HIPAA risk assessment (annual)",due:plus(20),impact:4,effort:3,state:"todo",unblocks:0},
+  {id:uid(),p:"content",title:"Set up newsletter welcome sequence",due:"",impact:3,effort:3,state:"done",unblocks:0},
+ ],
+ decisions:[
+  {id:uid(),p:"startup",q:"Pricing model for beta?",options:["Free beta","$19/mo founding price","Pay-what-you-want"],due:plus(2)},
+  {id:uid(),p:"practice",q:"Add a sliding-scale slot this quarter?",options:["Yes, 1 slot","Yes, 2 slots","Not yet"],due:plus(5)},
+  {id:uid(),p:"content",q:"Commit to YouTube long-form or stay short-form?",options:["Long-form monthly","Short-form only","Test for 4 weeks"],due:plus(7)},
+ ],
+ content:[
+  {id:uid(),title:"3 early signs of burnout",format:"Reel",channel:"Instagram",stage:2,p:"content"},
+  {id:uid(),title:"Why therapists should build in public",format:"Newsletter",channel:"Email",stage:1,p:"content"},
+  {id:uid(),title:"Founder diary #4: pricing",format:"Post",channel:"LinkedIn",stage:0,p:"startup"},
+  {id:uid(),title:"Boundaries at work (carousel)",format:"Carousel",channel:"Instagram",stage:3,p:"content"},
+  {id:uid(),title:"Anxiety vs. stress explainer",format:"Video",channel:"YouTube",stage:0,p:"content"},
+  {id:uid(),title:"New client intake packet",format:"Business asset",channel:"Practice",stage:1,p:"practice"},
+  {id:uid(),title:"Sleep & mood newsletter",format:"Newsletter",channel:"Email",stage:5,p:"content"},
+  {id:uid(),title:"Beta waitlist landing page",format:"Business asset",channel:"Web",stage:2,p:"startup"},
+ ],
+ log:[], reviews:[], review:{}
+}}
+const KEY="agentic-os-v1";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.tasks)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const P=id=>PROJECTS.find(p=>p.id===id)||PROJECTS[0];
+
+/* ---------- logic ---------- */
+function urgency(t){const n=days(t.due);if(n===null)return 0;if(n<0)return 6;if(n===0)return 5;if(n<=2)return 4;if(n<=7)return 3;if(n<=14)return 1;return 0}
+const score=t=>urgency(t)+2*(t.unblocks||0)+t.impact-t.effort/2;
+function why(t){
+  const r=[],n=days(t.due);
+  if(n!==null&&n<0)r.push("overdue");else if(n===0)r.push("due today");else if(n!==null&&n<=2)r.push("due "+fmt(t.due).toLowerCase());
+  if(t.unblocks>=2)r.push("unblocks "+t.unblocks+" items");else if(t.unblocks===1)r.push("unblocks 1 item");
+  if(t.impact>=5)r.push("high impact");
+  if(t.effort<=1)r.push("quick win");
+  return r.length?r.join(" · "):"steady progress on "+P(t.p).short;
+}
+const actionable=()=>S.tasks.filter(t=>t.state==="todo"||t.state==="doing");
+const top3=()=>actionable().sort((a,b)=>score(b)-score(a)).slice(0,3);
+function projStats(id){
+  const ts=S.tasks.filter(t=>t.p===id),done=ts.filter(t=>t.state==="done").length;
+  const blocked=ts.filter(t=>t.state==="blocked").length,waiting=ts.filter(t=>t.state==="waiting").length;
+  const open=ts.length-done;
+  const decs=S.decisions.filter(d=>d.p===id&&!d.decided).length;
+  let status="moving";if(blocked||decs>0&&blocked)status="blocked";else if(waiting&&!ts.some(t=>t.state==="doing"))status="waiting";
+  if(blocked)status="blocked";
+  const pct=ts.length?Math.round(done/ts.length*100):0;
+  const health=Math.max(5,Math.min(100,Math.round(70+pct*.3-blocked*18-waiting*7-ts.filter(t=>t.state!=="done"&&days(t.due)<0).length*15)));
+  const next=ts.filter(t=>t.state==="todo"||t.state==="doing").sort((a,b)=>score(b)-score(a))[0];
+  return{ts,done,open,blocked,waiting,status,health,next,decs};
+}
+const STATUS={moving:["Moving","var(--good)"],waiting:["Waiting","var(--warn)"],blocked:["Blocked","var(--bad)"]};
+function produceNext(){
+  const cand=S.content.filter(c=>c.stage<4);
+  if(!cand.length)return null;
+  const sched=S.content.filter(c=>c.stage===4).length;
+  const c=cand.sort((a,b)=>b.stage-a.stage||(a.format==="Business asset")-(b.format==="Business asset"))[0];
+  const reasons=[];
+  if(c.stage>=2)reasons.push("already "+STAGES[c.stage].toLowerCase()+"ed — closest to done");
+  if(sched===0)reasons.push("nothing is scheduled, so your cadence has a gap");
+  else reasons.push(sched+" piece"+(sched>1?"s":"")+" scheduled; keep the queue full");
+  const pub=S.content.find(x=>x.stage===5);
+  return{c,reasons,repurpose:pub};
+}
+
+/* ---------- views ---------- */
+let VIEW="home",TAB="overview";
+const NAV=[["home","◎","Command Center"],["today","☀","Today's focus"],["waiting","⏳","Waiting on others"],["blocked","⛔","Blocked / decisions"],["content","✎","Content pipeline"],["review","↻","Weekly review"]];
+function renderNav(){
+  const cnt={waiting:S.tasks.filter(t=>t.state==="waiting").length,blocked:S.tasks.filter(t=>t.state==="blocked").length+S.decisions.filter(d=>!d.decided).length,content:S.content.filter(c=>c.stage<5).length,today:top3().length};
+  $("#navWork").innerHTML=NAV.map(([id,ic,l])=>`<button class="nav ${VIEW===id?"on":""}" data-go="${id}"><span>${ic}</span>${l}${cnt[id]?`<span class="n">${cnt[id]}</span>`:""}</button>`).join("");
+  $("#navProj").innerHTML=PROJECTS.map(p=>{const s=projStats(p.id);return`<button class="nav ${VIEW==="p:"+p.id?"on":""}" data-go="p:${p.id}"><span class="dot" style="background:${p.color}"></span>${p.short}<span class="n" style="color:${STATUS[s.status][1]}">●</span></button>`}).join("");
+}
+function taskRow(t,opts={}){
+  const p=P(t.p),n=days(t.due);
+  const sub=[];
+  if(opts.proj!==false)sub.push(`<span class="tag"><i style="background:${p.color}"></i>${p.short}</span>`);
+  if(t.due)sub.push(`<span class="${n<0&&t.state!=="done"?"over":""}">${fmt(t.due)}</span>`);
+  if(t.state==="waiting")sub.push(`on <b>${esc(t.waitingOn||"someone")}</b>${t.since?` · ${-days(t.since)}d`:""}`);
+  if(t.state==="blocked")sub.push(`<span class="over">${esc(t.blockedBy||"blocked")}</span>`);
+  return`<div class="row ${t.state==="done"?"done":""}">
+    <button class="chk ${t.state==="done"?"done":""}" data-done="${t.id}" aria-label="Complete">${t.state==="done"?"✓":""}</button>
+    <div class="main"><div class="t" data-edit="${t.id}">${esc(t.title)}</div><div class="sub">${sub.join(" · ")}</div></div>
+    ${opts.extra||""}
+    <select class="state" data-state="${t.id}">${["todo","doing","waiting","blocked","done"].map(s=>`<option ${t.state===s?"selected":""}>${s}</option>`).join("")}</select>
+  </div>`;
+}
+function top3Card(){
+  const t3=top3();
+  return`<div class="card hero"><div class="ch"><span class="eyebrow">Today's focus</span><div class="sp"></div><span class="faint" style="font-size:12px">ranked across all projects</span></div>
+  <h2 style="font-size:20px;margin-bottom:14px">Your next three actions</h2>
+  <div class="top3">${t3.length?t3.map((t,i)=>`<div class="act">
+    <div class="rank" style="color:${P(t.p).color}">${i+1}</div>
+    <div><div class="t">${esc(t.title)}</div><div class="why"><span class="tag" style="margin-right:6px"><i style="background:${P(t.p).color}"></i>${P(t.p).short}</span>${why(t)}</div></div>
+    <button class="chk" data-done="${t.id}" aria-label="Complete"></button></div>`).join(""):`<div class="empty">All clear. Add a task or enjoy the space.</div>`}</div></div>`;
+}
+function weekCard(){
+  let h="";
+  for(let i=0;i<7;i++){const d=plus(i),dt=new Date(d+"T00:00:00");
+    const items=S.tasks.filter(t=>t.due===d&&t.state!=="done").concat(i===0?S.tasks.filter(t=>t.due&&days(t.due)<0&&t.state!=="done"):[]);
+    h+=`<div class="day ${i===0?"today":""}"><div class="dn">${dt.toLocaleDateString(undefined,{weekday:"short"})}</div><div class="dd">${dt.getDate()}</div>${items.map(t=>`<div class="pill" data-edit="${t.id}" style="border-color:${P(t.p).color}" title="${esc(t.title)}">${days(t.due)<0?"⚠ ":""}${esc(t.title)}</div>`).join("")}</div>`}
+  return`<div class="card"><div class="ch"><span class="eyebrow">Deadlines this week</span></div><div class="week">${h}</div></div>`;
+}
+function decisionsCard(limit){
+  const ds=S.decisions.filter(d=>!d.decided).sort((a,b)=>days(a.due)-days(b.due));
+  const list=limit?ds.slice(0,limit):ds;
+  return`<div class="card"><div class="ch"><span class="eyebrow">Decisions needed</span><div class="sp"></div><button class="btn sm ghost" data-add="decision">+ Decision</button></div>
+  ${list.length?list.map(d=>`<div class="dec"><span class="tag"><i style="background:${P(d.p).color}"></i>${P(d.p).short}</span> <span class="faint" style="font-size:12px">decide by ${fmt(d.due)}</span>
+  <div class="q">${esc(d.q)}</div><div class="opts">${d.options.map((o,i)=>`<button class="opt" data-decide="${d.id}" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`).join(""):`<div class="empty">No open decisions.</div>`}
+  ${limit&&ds.length>limit?`<button class="btn sm" data-go="blocked">See all ${ds.length}</button>`:""}</div>`;
+}
+function projectsGrid(){
+  return`<div class="grid g4">${PROJECTS.map(p=>{const s=projStats(p.id),[lbl,col]=STATUS[s.status];
+  return`<div class="card proj" data-go="p:${p.id}"><div class="orb"><div class="fill" style="height:${s.health}%;background:linear-gradient(180deg,${p.color},#0000 140%)"></div><div class="pct"><span>${s.health}<small style="font-size:11px">%</small></span></div></div>
+  <div class="name">${p.short}</div><div class="stat"><span class="tag"><i style="background:${col}"></i>${lbl}</span></div>
+  <div class="nx">${s.next?"Next: "+esc(s.next.title):"No open actions"}</div></div>`}).join("")}</div>`;
+}
+function laneCard(state,title,limit){
+  const ts=S.tasks.filter(t=>t.state===state).sort((a,b)=>state==="waiting"?days(a.since||plus(0))-days(b.since||plus(0)):score(b)-score(a));
+  const list=limit?ts.slice(0,limit):ts;
+  return`<div class="card"><div class="ch"><span class="eyebrow">${title}</span><div class="sp"></div><span class="faint">${ts.length}</span></div>
+  ${list.length?list.map(t=>taskRow(t,{extra:state==="waiting"?`<button class="btn sm" data-nudge="${t.id}">Nudge</button>`:""})).join(""):`<div class="empty">Nothing ${state}.</div>`}
+  ${limit&&ts.length>limit?`<button class="btn sm" data-go="${state}">See all</button>`:""}</div>`;
+}
+function nextCard(){
+  const n=produceNext();
+  if(!n)return`<div class="card next"><span class="eyebrow">Produce next</span><div class="empty">Pipeline is empty. Add an idea.</div></div>`;
+  return`<div class="card next"><div class="ch"><span class="eyebrow">Produce next</span><div class="sp"></div><span class="tag">${esc(n.c.format)} · ${esc(n.c.channel)}</span></div>
+  <div class="big">${esc(n.c.title)}</div><div class="muted" style="font-size:13px">Why: ${n.reasons.join("; ")}.</div>
+  ${n.repurpose?`<div class="faint" style="font-size:12px;margin-top:8px">Repurpose idea: turn “${esc(n.repurpose.title)}” into a carousel.</div>`:""}
+  <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sm pri" data-adv="${n.c.id}">Move to ${STAGES[n.c.stage+1]}</button><button class="btn sm" data-go="content">Open pipeline</button></div></div>`;
+}
+function homeView(){
+  const t3=top3(),over=S.tasks.filter(t=>t.state!=="done"&&t.due&&days(t.due)<0).length;
+  const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+  let body="";
+  if(TAB==="overview")body=`<div class="grid g3">${top3Card()}${decisionsCard(2)}</div><div style="height:16px"></div>${weekCard()}<div style="height:16px"></div>
+    <div class="ch"><span class="eyebrow">Project pulse</span></div>${projectsGrid()}<div style="height:16px"></div>
+    <div class="grid g2">${laneCard("waiting","Waiting on others",3)}${laneCard("blocked","Blocked",3)}</div><div style="height:16px"></div>${nextCard()}`;
+  if(TAB==="projects")body=projectsGrid()+`<div style="height:16px"></div><div class="grid g2">${PROJECTS.map(p=>{const s=projStats(p.id);return`<div class="card"><div class="ch"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:${p.color}"></span><h2>${p.name}</h2></div><div class="muted" style="font-size:13px;margin-bottom:8px">${esc(p.goal)}</div>${s.ts.filter(t=>t.state!=="done").slice(0,4).map(t=>taskRow(t,{proj:false})).join("")||'<div class="empty">No open tasks</div>'}</div>`}).join("")}</div>`;
+  if(TAB==="content")body=nextCard()+`<div style="height:16px"></div>`+kanban();
+  return`<span class="eyebrow">Your work, in focus</span><h1>${greet}.</h1>
+  <p class="lead">${t3.length} actions picked for today${over?` · <span class="over">${over} overdue</span>`:""} · ${S.tasks.filter(t=>t.state==="waiting").length} waiting · ${S.tasks.filter(t=>t.state==="blocked").length} blocked · ${S.decisions.filter(d=>!d.decided).length} decisions open</p>
+  <div class="tabs">${[["overview","Overview"],["projects","Projects"],["content","Content"]].map(([k,l])=>`<button data-tab="${k}" class="${TAB===k?"on":""}">${l}</button>`).join("")}<button data-go="review">Weekly review</button></div>${body}`;
+}
+function todayView(){
+  const doing=S.tasks.filter(t=>t.state==="doing");
+  return`<span class="eyebrow">Today's focus</span><h1>What needs you today.</h1><p class="lead">Ranked by deadline, what each item unblocks, impact and effort.</p>
+  <div class="grid g3">${top3Card()}${decisionsCard()}</div><div style="height:16px"></div>${weekCard()}<div style="height:16px"></div>
+  <div class="card"><div class="ch"><span class="eyebrow">In progress</span></div>${doing.map(t=>taskRow(t)).join("")||'<div class="empty">Nothing in progress.</div>'}</div>
+  <div style="height:16px"></div><div class="card"><div class="ch"><span class="eyebrow">All open actions by score</span></div>${actionable().sort((a,b)=>score(b)-score(a)).map(t=>taskRow(t,{extra:`<span class="faint" style="font-size:11px">${score(t).toFixed(1)}</span>`})).join("")}</div>`;
+}
+function projView(id){
+  const p=P(id),s=projStats(id),[lbl,col]=STATUS[s.status];
+  const groups=["doing","todo","waiting","blocked","done"];
+  return`<span class="eyebrow" style="--accent:${p.color}">Project</span><h1 style="color:${p.color}">${p.name}</h1><p class="lead">${esc(p.goal)}</p>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card"><div class="orb" style="width:70px;height:70px"><div class="fill" style="height:${s.health}%;background:linear-gradient(180deg,${p.color},#0000 140%)"></div><div class="pct" style="font-size:18px">${s.health}</div></div><div class="stat"><span class="tag"><i style="background:${col}"></i>${lbl}</span></div></div>
+    <div class="card"><div class="faint">Open</div><div style="font-size:30px;font-weight:700">${s.open}</div><div class="muted">${s.done} done</div></div>
+    <div class="card"><div class="faint">Waiting / blocked</div><div style="font-size:30px;font-weight:700">${s.waiting} / ${s.blocked}</div><div class="muted">${s.decs} decision${s.decs===1?"":"s"} open</div></div>
+    <div class="card"><div class="faint">Next action</div><div style="font-weight:600;margin-top:6px">${s.next?esc(s.next.title):"—"}</div></div>
+  </div>
+  ${id==="practice"?`<div class="card" style="margin-bottom:16px;border-color:#a78bfa55"><b>🔒 Privacy guardrail</b> <span class="muted">Track admin work, capacity and counts only. Keep client names and clinical details in your EHR, not here.</span></div>`:""}
+  <div class="grid g2"><div class="card"><div class="ch"><span class="eyebrow">Tasks</span><div class="sp"></div><button class="btn sm" data-add="task" data-p="${id}">+ Task</button></div>
+  ${groups.map(g=>s.ts.filter(t=>t.state===g)).flat().map(t=>taskRow(t,{proj:false})).join("")||'<div class="empty">No tasks yet.</div>'}</div>
+  <div>${decisionsCardFor(id)}<div style="height:16px"></div><div class="card"><div class="ch"><span class="eyebrow">Content & assets</span></div>${S.content.filter(c=>c.p===id).map(c=>`<div class="row"><div class="main"><div class="t">${esc(c.title)}</div><div class="sub">${esc(c.format)} · ${STAGES[c.stage]}</div></div><button class="btn sm" data-adv="${c.id}" ${c.stage>=6?"disabled":""}>→</button></div>`).join("")||'<div class="empty">None linked.</div>'}</div></div></div>`;
+}
+function decisionsCardFor(id){
+  const ds=S.decisions.filter(d=>d.p===id&&!d.decided);
+  return`<div class="card"><div class="ch"><span class="eyebrow">Decisions</span></div>${ds.map(d=>`<div class="dec"><div class="q">${esc(d.q)}</div><div class="opts">${d.options.map((o,i)=>`<button class="opt" data-decide="${d.id}" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`).join("")||'<div class="empty">None open.</div>'}</div>`;
+}
+function waitingView(){return`<span class="eyebrow">Waiting on others</span><h1>Out of your hands — for now.</h1><p class="lead">Items waiting more than 7 days are flagged. Nudge drafts a follow-up for you to review.</p>${laneCard("waiting","Waiting")}`}
+function blockedView(){
+  const done=S.decisions.filter(d=>d.decided);
+  return`<span class="eyebrow">Blocked / needs decision</span><h1>Clear the jams.</h1><p class="lead">Blocked items sorted by how much downstream work they hold up.</p>
+  <div class="grid g2">${laneCard("blocked","Blocked")}${decisionsCard()}</div>
+  ${done.length?`<div style="height:16px"></div><div class="card"><div class="ch"><span class="eyebrow">Decision log</span></div>${done.map(d=>`<div class="row"><div class="main"><div class="t">${esc(d.q)}</div><div class="sub">→ <b>${esc(d.decided)}</b> · ${P(d.p).short}</div></div></div>`).join("")}</div>`:""}`;
+}
+function kanban(){
+  return`<div class="kan">${STAGES.map((st,i)=>{const cs=S.content.filter(c=>c.stage===i);return`<div class="col"><h3>${st}<span>${cs.length}</span></h3>
+  ${cs.map(c=>`<div class="kc"><div class="k1">${esc(c.title)}</div><div class="k2"><span class="tag"><i style="background:${P(c.p).color}"></i>${esc(c.format)}</span>
+  <div class="mv"><button data-back="${c.id}" ${i===0?"disabled":""} aria-label="Back">‹</button><button data-adv="${c.id}" ${i===6?"disabled":""} aria-label="Forward">›</button></div></div></div>`).join("")}
+  ${i===0?`<button class="btn sm ghost" data-add="content" style="width:100%">+ Idea</button>`:""}</div>`}).join("")}</div>`;
+}
+function contentView(){return`<span class="eyebrow">Content pipeline</span><h1>What to make next.</h1><p class="lead">Content and business assets, from idea to repurposed.</p>${nextCard()}<div style="height:16px"></div>${kanban()}`}
+const STEPS=[
+ ["Wins & what shipped","wins","What went well this week?"],
+ ["Health check every project","health",null],
+ ["Clear the Waiting list","waiting",null],
+ ["Decide what's blocked","blocked",null],
+ ["Pick next week's top 3 outcomes","top3","1.\n2.\n3."],
+ ["Content: publish & repurpose","content",null],
+ ["Save summary to memory","save",null],
+];
+function reviewView(){
+  const R=S.review;
+  const extra={
+    health:PROJECTS.map(p=>{const s=projStats(p.id);return`<span class="tag" style="margin:4px 4px 0 0"><i style="background:${STATUS[s.status][1]}"></i>${p.short}: ${STATUS[s.status][0]} · ${s.health}%</span>`}).join(""),
+    waiting:`<div class="sub muted">${S.tasks.filter(t=>t.state==="waiting").length} items waiting · ${S.tasks.filter(t=>t.state==="waiting"&&t.since&&-days(t.since)>7).length} over 7 days</div><button class="btn sm" data-go="waiting" style="margin-top:6px">Open Waiting</button>`,
+    blocked:`<div class="sub muted">${S.tasks.filter(t=>t.state==="blocked").length} blocked · ${S.decisions.filter(d=>!d.decided).length} decisions</div><button class="btn sm" data-go="blocked" style="margin-top:6px">Open Blocked</button>`,
+    content:`<div class="sub muted">${S.content.filter(c=>c.stage===4).length} scheduled · ${S.content.filter(c=>c.stage===5).length} published, ready to repurpose</div><button class="btn sm" data-go="content" style="margin-top:6px">Open pipeline</button>`,
+    save:`<button class="btn sm pri" id="finishReview" style="margin-top:6px">Finish review</button>`,
+  };
+  return`<span class="eyebrow">Weekly review · ~20 min</span><h1>Reset for next week.</h1><p class="lead">Work through each step and check it off. Finishing saves a summary.</p>
+  <div class="grid g3"><div class="card">${STEPS.map(([t,k,ph],i)=>`<div class="step ${R["c"+i]?"ok":""}"><button class="num" data-step="${i}">${R["c"+i]?"✓":i+1}</button><div class="body"><b>${t}</b>
+  ${ph?`<textarea data-rv="${k}" placeholder="${esc(ph)}">${esc(R[k]||"")}</textarea>`:""}${extra[k]||""}</div></div>`).join("")}</div>
+  <div class="card"><div class="ch"><span class="eyebrow">Past reviews</span></div>${S.reviews.slice().reverse().map(r=>`<div class="row"><div class="main"><div class="t">Week of ${fmt(r.date)} </div><div class="sub" style="white-space:pre-wrap">${esc((r.top3||"").trim()||"—")}</div></div></div>`).join("")||'<div class="empty">No reviews yet.</div>'}</div></div>`;
+}
+function render(){
+  renderNav();
+  const v=VIEW.startsWith("p:")?projView(VIEW.slice(2)):({home:homeView,today:todayView,waiting:waitingView,blocked:blockedView,content:contentView,review:reviewView})[VIEW]();
+  $("#view").innerHTML=v;
+  $("#crumb").textContent=VIEW.startsWith("p:")?P(VIEW.slice(2)).short:(NAV.find(n=>n[0]===VIEW)||[,,""])[2];
+  save();
+}
+
+/* ---------- modals ---------- */
+function openModal(html){$("#modal").innerHTML=html;$("#scrim").classList.add("on");const f=$("#modal input,#modal textarea");f&&f.focus()}
+function closeModal(){$("#scrim").classList.remove("on")}
+const projOpts=sel=>PROJECTS.map(p=>`<option value="${p.id}" ${p.id===sel?"selected":""}>${p.short}</option>`).join("");
+function taskModal(t,p){
+  t=t||{title:"",p:p||(VIEW.startsWith("p:")?VIEW.slice(2):"practice"),due:plus(3),impact:3,effort:2,state:"todo",unblocks:0};
+  openModal(`<h2>${t.id?"Edit task":"New task"}</h2>
+  <label>Title<input type="text" id="fTitle" value="${esc(t.title)}"></label>
+  <div class="frow"><label>Project<select class="f" id="fP">${projOpts(t.p)}</select></label><label>Due<input type="date" id="fDue" value="${t.due||""}"></label></div>
+  <div class="frow"><label>Impact (1–5)<select class="f" id="fImp">${[1,2,3,4,5].map(n=>`<option ${t.impact==n?"selected":""}>${n}</option>`).join("")}</select></label>
+  <label>Effort (1–5)<select class="f" id="fEff">${[1,2,3,4,5].map(n=>`<option ${t.effort==n?"selected":""}>${n}</option>`).join("")}</select></label></div>
+  <div class="frow"><label>State<select class="f" id="fState">${["todo","doing","waiting","blocked","done"].map(s=>`<option ${t.state===s?"selected":""}>${s}</option>`).join("")}</select></label>
+  <label>Unblocks # items<select class="f" id="fUnb">${[0,1,2,3,4].map(n=>`<option ${t.unblocks==n?"selected":""}>${n}</option>`).join("")}</select></label></div>
+  <label>Waiting on / blocked by<input type="text" id="fWho" value="${esc(t.waitingOn||t.blockedBy||"")}" placeholder="Person or reason"></label>
+  <div class="mact">${t.id?`<button class="btn" id="mDel" style="margin-right:auto;color:var(--bad)">Delete</button>`:""}<button class="btn" id="mCancel">Cancel</button><button class="btn pri" id="mSave">Save</button></div>`);
+  $("#mSave").onclick=()=>{
+    const title=$("#fTitle").value.trim();if(!title)return $("#fTitle").focus();
+    const st=$("#fState").value,who=$("#fWho").value.trim();
+    const o=Object.assign(t,{title,p:$("#fP").value,due:$("#fDue").value,impact:+$("#fImp").value,effort:+$("#fEff").value,state:st,unblocks:+$("#fUnb").value});
+    if(st==="waiting"){o.waitingOn=who;o.since=o.since||plus(0)}if(st==="blocked")o.blockedBy=who;
+    if(!o.id){o.id=uid();S.tasks.push(o)}
+    closeModal();render();toast("Saved");
+  };
+  $("#mCancel").onclick=closeModal;
+  if(t.id)$("#mDel").onclick=()=>{S.tasks=S.tasks.filter(x=>x.id!==t.id);closeModal();render();toast("Deleted")};
+}
+function decisionModal(){
+  openModal(`<h2>New decision</h2><label>Question<input type="text" id="dQ"></label>
+  <div class="frow"><label>Project<select class="f" id="dP">${projOpts(VIEW.startsWith("p:")?VIEW.slice(2):"startup")}</select></label><label>Decide by<input type="date" id="dDue" value="${plus(3)}"></label></div>
+  <label>Options (one per line)<textarea id="dO">Option A\nOption B</textarea></label>
+  <div class="mact"><button class="btn" id="mCancel">Cancel</button><button class="btn pri" id="mSave">Save</button></div>`);
+  $("#mCancel").onclick=closeModal;
+  $("#mSave").onclick=()=>{const q=$("#dQ").value.trim();if(!q)return;S.decisions.push({id:uid(),q,p:$("#dP").value,due:$("#dDue").value,options:$("#dO").value.split("\n").map(s=>s.trim()).filter(Boolean)});closeModal();render();toast("Decision added")};
+}
+function contentModal(){
+  openModal(`<h2>New content idea</h2><label>Title<input type="text" id="cT"></label>
+  <div class="frow"><label>Format<select class="f" id="cF">${["Reel","Post","Carousel","Newsletter","Video","Podcast","Business asset"].map(f=>`<option>${f}</option>`).join("")}</select></label>
+  <label>Project<select class="f" id="cP">${projOpts("content")}</select></label></div>
+  <label>Channel<input type="text" id="cC" value="Instagram"></label>
+  <div class="mact"><button class="btn" id="mCancel">Cancel</button><button class="btn pri" id="mSave">Save</button></div>`);
+  $("#mCancel").onclick=closeModal;
+  $("#mSave").onclick=()=>{const t=$("#cT").value.trim();if(!t)return;S.content.push({id:uid(),title:t,format:$("#cF").value,channel:$("#cC").value,p:$("#cP").value,stage:0});closeModal();render();toast("Idea added")};
+}
+function addMenu(){
+  openModal(`<h2>Add</h2><div class="grid" style="margin-top:14px">
+  <button class="btn" data-add="task" style="text-align:left;border-radius:12px;padding:12px">✓ Task / action</button>
+  <button class="btn" data-add="decision" style="text-align:left;border-radius:12px;padding:12px">◇ Decision</button>
+  <button class="btn" data-add="content" style="text-align:left;border-radius:12px;padding:12px">✎ Content idea or asset</button></div>`);
+}
+function nudgeModal(t){
+  const d=-days(t.since||plus(0));
+  openModal(`<h2>Draft follow-up</h2><p class="muted" style="font-size:13px">Agent draft. Review it, copy it, and send it from your own email.</p>
+  <textarea id="nT" style="min-height:160px">Hi ${esc((t.waitingOn||"there").split(" ")[0])},\n\nJust following up on "${esc(t.title)}". It's been about ${d} day${d===1?"":"s"}, and I'd love to keep this moving. Is there anything you need from me, or a date I can expect an update?\n\nThanks so much,</textarea>
+  <div class="mact"><button class="btn" id="mCancel">Close</button><button class="btn pri" id="mCopy">Copy & mark nudged</button></div>`);
+  $("#mCancel").onclick=closeModal;
+  $("#mCopy").onclick=()=>{try{navigator.clipboard.writeText($("#nT").value)}catch(e){}t.since=plus(0);closeModal();render();toast("Copied. Nudge timer reset")};
+}
+function brief(){
+  const t3=top3(),over=S.tasks.filter(t=>t.state!=="done"&&t.due&&days(t.due)<0);
+  const ds=S.decisions.filter(d=>!d.decided),n=produceNext();
+  const stale=S.tasks.filter(t=>t.state==="waiting"&&t.since&&-days(t.since)>7);
+  openModal(`<span class="eyebrow">Morning brief</span><h2 style="font-size:20px;margin:8px 0 12px">Here's your day.</h2>
+  <p><b>Top 3:</b></p><ol style="margin:0 0 10px;padding-left:20px">${t3.map(t=>`<li>${esc(t.title)} <span class="faint">— ${why(t)}</span></li>`).join("")}</ol>
+  ${over.length?`<p class="over">⚠ ${over.length} overdue: ${over.map(t=>esc(t.title)).join(", ")}</p>`:""}
+  <p><b>${ds.length} decision${ds.length===1?"":"s"}</b> waiting on you${ds[0]?`, starting with “${esc(ds[0].q)}”`:""}.</p>
+  ${stale.length?`<p><b>${stale.length}</b> item${stale.length>1?"s have":" has"} waited 7+ days. Consider a nudge.</p>`:""}
+  ${n?`<p><b>Produce next:</b> ${esc(n.c.title)} (${esc(n.c.format)}).</p>`:""}
+  <div class="mact"><button class="btn pri" id="mCancel">Let's go</button></div>`);
+  $("#mCancel").onclick=closeModal;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-go],[data-tab],[data-done],[data-edit],[data-decide],[data-adv],[data-back],[data-add],[data-nudge],[data-step],#finishReview");
+  if(!el)return;
+  const d=el.dataset;
+  if(d.go){VIEW=d.go;if(d.go==="home")TAB="overview";$("#side").classList.remove("open");closeModal();render();scrollTo(0,0);return}
+  if(d.tab){TAB=d.tab;render();return}
+  if(d.done){const t=S.tasks.find(x=>x.id===d.done);t.state=t.state==="done"?"todo":"done";render();toast(t.state==="done"?"Done ✓ — next action promoted":"Reopened");return}
+  if(d.edit){taskModal(S.tasks.find(x=>x.id===d.edit));return}
+  if(d.decide){const x=S.decisions.find(y=>y.id===d.decide);x.decided=x.options[+d.i];
+    S.tasks.filter(t=>t.state==="blocked"&&t.p===x.p&&/decision/i.test(t.blockedBy||"")).forEach(t=>{t.state="todo";t.blockedBy=""});
+    render();toast("Decided: "+x.decided);return}
+  if(d.adv||d.back){const c=S.content.find(x=>x.id===(d.adv||d.back));c.stage=Math.max(0,Math.min(6,c.stage+(d.adv?1:-1)));render();toast(c.title+" → "+STAGES[c.stage]);return}
+  if(d.add){closeModal();({task:()=>taskModal(null,d.p),decision:decisionModal,content:contentModal})[d.add]();return}
+  if(d.nudge){nudgeModal(S.tasks.find(x=>x.id===d.nudge));return}
+  if(d.step){S.review["c"+d.step]=!S.review["c"+d.step];render();return}
+  if(el.id==="finishReview"){S.reviews.push({date:plus(0),wins:S.review.wins,top3:S.review.top3});S.review={};render();toast("Review saved");return}
+});
+document.addEventListener("change",e=>{
+  const s=e.target.dataset.state;
+  if(s){const t=S.tasks.find(x=>x.id===s);t.state=e.target.value;if(t.state==="waiting"&&!t.since)t.since=plus(0);render();toast("Moved to "+t.state)}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset.rv;if(k){S.review[k]=e.target.value;save()}});
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("#addBtn").onclick=addMenu;
+$("#briefBtn").onclick=brief;
+$("#menuBtn").onclick=()=>$("#side").classList.toggle("open");
+$("#resetBtn").onclick=()=>{if(confirm("Reset all data to the demo set?")){S=seed();VIEW="home";render();toast("Demo data restored")}};
+render();
+</script>
+</body>
+</html>
