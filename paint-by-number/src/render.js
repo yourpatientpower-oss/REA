@@ -1,0 +1,91 @@
+// ---------- turning a picture recipe into shapes, palette and labels ----------
+function buildPicture(id, draw, k) {
+  SH = []; CLIPS = []; CLIPSTACK = []; M = [1, 0, 0, 1, 0, 0]; MS = [];
+  seed(id); draw(k);
+  const used = []; SH.forEach(s => { if (!s.line && !used.includes(s.c)) used.push(s.c); });
+  // keep palettes friendly: merge the least-used colors into their nearest neighbour
+  const MAXC = 16, area = d => { const n = d.match(/-?[\d.]+/g).map(Number); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i + 1 < n.length; i += 2) { x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]); y0 = Math.min(y0, n[i+1]); y1 = Math.max(y1, n[i+1]); } return Math.max(0, Math.min(x1, 1000) - Math.max(x0, 0)) * Math.max(0, Math.min(y1, 1000) - Math.max(y0, 0)); },
+    cnt = c => SH.reduce((t, s) => t + (!s.line && s.c === c ? area(s.d) : 0), 0), hex = c => [1, 3, 5].map(i => parseInt(COLORS[c].slice(i, i + 2), 16));
+  while (used.length > MAXC) {
+    let lo = used[0]; used.forEach(c => { if (cnt(c) < cnt(lo)) lo = c; });
+    const a = hex(lo); let best = null, bd = 1e9; used.forEach(c => { if (c === lo) return; const b = hex(c), d = (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2; if (d < bd) { bd = d; best = c; } });
+    SH.forEach(s => { if (s.c === lo) s.c = best; }); used.splice(used.indexOf(lo), 1);
+  }
+  used.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const num = {}; used.forEach((c, i) => num[c] = i + 1);
+  const regions = [];
+  SH.forEach(s => { if (!s.line) { s.n = num[s.c]; s.ri = regions.length; regions.push(s); } });
+  return { shapes: SH, clips: CLIPS, palette: used, regions };
+}
+const STROKE = '#3b3442';
+function clipDefs(pic, pre) {
+  return pic.clips.map((c, i) => `<clipPath id="${pre}c${i}"><path d="${c.d}"${c.p >= 0 ? ` clip-path="url(#${pre}c${c.p})"` : ''}/></clipPath>`).join('');
+}
+// static svg string (thumbnails). fills: Set of region indexes painted; all=true paints everything
+function picSVG(pic, fills, all, pre) {
+  pre = pre || 'p' + Math.random().toString(36).slice(2, 7);
+  let s = `<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${clipDefs(pic, pre)}<clipPath id="${pre}all"><rect width="1000" height="1000"/></clipPath></defs><rect width="1000" height="1000" fill="#fff"/><g clip-path="url(#${pre}all)">`;
+  pic.shapes.forEach(sh => {
+    const cp = sh.k >= 0 ? ` clip-path="url(#${pre}c${sh.k})"` : '';
+    if (sh.line) s += `<path d="${sh.d}" fill="none" stroke="${STROKE}" stroke-width="${sh.w}" stroke-linecap="round" stroke-linejoin="round"${cp}/>`;
+    else { const f = all || (fills && fills.has(sh.ri)) || (pic.auto && pic.auto.has(sh.ri)) ? COLORS[sh.c] : '#fff'; s += `<path d="${sh.d}" fill="${f}" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"${cp}/>`; }
+  });
+  return s + '</g></svg>';
+}
+// rasterize an id map and find label spots inside every visible piece of every region
+const MAPN = 500, MINR = 11;
+function analyze(pic) {
+  if (pic.labels) return pic;
+  const cv = document.createElement('canvas'); cv.width = cv.height = MAPN;
+  const g = cv.getContext('2d', { willReadFrequently: true }); const sc = MAPN / 1000;
+  g.fillStyle = '#000'; g.fillRect(0, 0, MAPN, MAPN); g.scale(sc, sc); g.lineJoin = 'round'; g.lineCap = 'round';
+  const clipChain = k => { const ch = []; while (k >= 0) { ch.unshift(pic.clips[k]); k = pic.clips[k].p; } ch.forEach(c => g.clip(new Path2D(c.d))); };
+  pic.shapes.forEach(sh => {
+    g.save(); if (sh.k >= 0) clipChain(sh.k);
+    const p = new Path2D(sh.d);
+    if (!sh.line) { const v = sh.ri + 1; g.fillStyle = `rgb(${v & 255},${v >> 8},137)`; g.fill(p); g.lineWidth = 3.2; }
+    else g.lineWidth = sh.w + .6;
+    g.strokeStyle = '#000'; g.stroke(p); g.restore();
+  });
+  const data = g.getImageData(0, 0, MAPN, MAPN).data, N = MAPN * MAPN, id = new Int32Array(N);
+  for (let i = 0; i < N; i++) { const r = data[i*4], gg = data[i*4+1], b = data[i*4+2]; id[i] = b === 137 ? (r | (gg << 8)) : 0; }
+  const D = new Float32Array(N); const W = MAPN;
+  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) { const i = y*W + x; D[i] = (id[i] === 0 || x === 0 || y === 0 || x === W-1 || y === W-1) ? 0 : 1e9; }
+  const S2 = 1.4142;
+  for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y*W + x; if (!D[i]) continue; const v = id[i];
+    const c = (j, w) => { const d = id[j] === v ? D[j] + w : w * .5; if (d < D[i]) D[i] = d; };
+    c(i - 1, 1); c(i - W, 1); c(i - W - 1, S2); c(i - W + 1, S2); }
+  for (let y = W - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) { const i = y*W + x; if (!D[i]) continue; const v = id[i];
+    const c = (j, w) => { const d = id[j] === v ? D[j] + w : w * .5; if (d < D[i]) D[i] = d; };
+    c(i + 1, 1); c(i + W, 1); c(i + W + 1, S2); c(i + W - 1, S2); }
+  // connected pieces
+  const seen = new Uint8Array(N), labels = [], best = new Float32Array(pic.regions.length), stack = new Int32Array(N);
+  for (let i0 = 0; i0 < N; i0++) {
+    if (seen[i0] || !id[i0]) continue;
+    const v = id[i0]; let sp = 0, mx = -1, mi = i0, cnt = 0; stack[sp++] = i0; seen[i0] = 1;
+    while (sp) { const i = stack[--sp]; cnt++; if (D[i] > mx) { mx = D[i]; mi = i; }
+      const x = i % W; const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W];
+      for (const j of nb) if (j >= 0 && j < N && !seen[j] && id[j] === v) { seen[j] = 1; stack[sp++] = j; } }
+    const ri = v - 1; if (ri >= pic.regions.length) continue;
+    const r = mx / sc; if (r > best[ri]) best[ri] = r;
+    if (r >= MINR) labels.push({ ri, x: (mi % W + .5) / sc, y: (Math.floor(mi / W) + .5) / sc, r });
+  }
+  pic.auto = new Set(); pic.regions.forEach((s, i) => { if (best[i] < MINR) pic.auto.add(i); });
+  // keep at most 3 labels per region, biggest first, and drop small extras
+  const byR = {}; labels.sort((a, b) => b.r - a.r).forEach(l => { const a = byR[l.ri] || (byR[l.ri] = []); if (a.length < 3 && (a.length === 0 || l.r > 16)) a.push(l); });
+  pic.labels = [].concat(...Object.values(byR));
+  pic.best = best; pic.idmap = id;
+  pic.paintable = pic.regions.length - pic.auto.size;
+  return pic;
+}
+
+// which region is under a point (picture units). taps on an outline snap to the nearest space
+function regionAt(pic, x, y) {
+  const sc = MAPN / 1000, cx = Math.floor(x * sc), cy = Math.floor(y * sc), id = pic.idmap;
+  for (let r = 0; r <= 7; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+    const px = cx + dx, py = cy + dy; if (px < 0 || py < 0 || px >= MAPN || py >= MAPN) continue;
+    const v = id[py * MAPN + px]; if (v) return v - 1;
+  }
+  return -1;
+}

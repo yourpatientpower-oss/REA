@@ -1,0 +1,276 @@
+// ---------- The workbook app ----------
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const app = $('#app');
+  const STORE = 'ayoc-progress-v1';
+  let state = { p: {}, done: {}, last: null };
+  try { const raw = localStorage.getItem(STORE); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  let saveT = null;
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }, 250); };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const picId = (m, i) => m.key + '-' + (i + 1);
+  const cache = {};
+  function getPic(m, i, withAnalysis) {
+    const id = picId(m, i);
+    let p = cache[id];
+    if (!p) { p = buildPicture(id, m.pics[i][1], i / 19); p.id = id; p.title = m.pics[i][0]; p.month = m; p.index = i; cache[id] = p; }
+    if (withAnalysis) analyze(p);
+    return p;
+  }
+  const fillsOf = id => new Set(state.p[id] || []);
+  const level = i => i < 7 ? 'Easy' : i < 14 ? 'Medium' : 'Detailed';
+  const monthDone = m => m.pics.filter((_, i) => state.done[picId(m, i)]).length;
+  const nowMonth = new Date().getMonth();
+
+  // ---------- routing ----------
+  function route() {
+    const h = (location.hash || '').slice(1);
+    const mm = MONTHS.find(m => m.key === h);
+    const pm = h.match(/^([a-z]{3})-(\d{1,2})$/);
+    stopPaint();
+    if (pm) { const m = MONTHS.find(x => x.key === pm[1]); const i = +pm[2] - 1; if (m && i >= 0 && i < m.pics.length) return paintView(m, i); }
+    if (mm) return monthView(mm);
+    homeView();
+  }
+  const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+  window.addEventListener('hashchange', route);
+
+  // ---------- home ----------
+  function homeView() {
+    document.title = 'A Year of Color';
+    const last = state.last && state.last.match(/^([a-z]{3})-(\d+)$/);
+    let cont = '';
+    if (last) {
+      let m0 = MONTHS.find(x => x.key === last[1]), i0 = +last[2] - 1;
+      if (m0 && state.done[picId(m0, i0)]) { // suggest the next unfinished picture instead
+        for (let k = 1; k <= 240; k++) { const mi = (MONTHS.indexOf(m0) + Math.floor((i0 + k) / 20)) % 12, ii = (i0 + k) % 20; if (!state.done[picId(MONTHS[mi], ii)]) { m0 = MONTHS[mi]; i0 = ii; break; } }
+      }
+      const m = m0;
+      if (m) { const i = i0; const p = getPic(m, i, true); const pct = Math.round(fillsOf(p.id).size / p.paintable * 100);
+        cont = `<a class="continue" href="#${p.id}"><div class="thumb">${picSVG(p, fillsOf(p.id), false, 'ct')}</div><div class="cbody"><span class="eyebrow">${fillsOf(p.id).size ? 'Pick up where you left off' : 'Up next'}</span><strong>${esc(p.title)}</strong><span class="muted">${m.name} · ${state.done[p.id] ? 'Finished' : pct + '% painted'}</span><span class="btn primary">${fillsOf(p.id).size ? 'Keep painting' : 'Start painting'}</span></div></a>`; }
+    }
+    app.innerHTML = `
+      <header class="hero"><div class="wrap">
+        <p class="dedic">Made for Mommy</p>
+        <h1>A Year of Color</h1>
+        <p class="lede">Twenty paint-by-number pictures for every month, with holidays all year long. Tap a color, then tap the spaces with the same number.</p>
+        <p class="sign">love, Shell <span aria-hidden="true">♥</span></p>
+      </div></header>
+      <main class="wrap">
+        ${cont}
+        <details class="howto"${state.last ? '' : ' open'}><summary>How to paint</summary>
+          <ol>
+            <li><b>Pick a color</b> along the bottom. The spaces for that number turn gray.</li>
+            <li><b>Tap a gray space</b> to paint it. If the number doesn't match, nothing gets painted. A note tells you its number.</li>
+            <li><b>Zoom in</b> with two fingers or the <b>+</b> button. Tap <b>Find</b> to jump to a space you missed.</li>
+            <li>Your painting saves by itself. Come back any time.</li>
+          </ol></details>
+        <h2 class="sect">Choose a month</h2>
+        <div class="months">${MONTHS.map((m, mi) => { const d = monthDone(m); return `
+          <a class="month${mi === nowMonth ? ' now' : ''}" href="#${m.key}">
+            <div class="thumb" data-cover="${mi}"></div>
+            <div class="mbody"><span class="mname">${m.name}${mi === nowMonth ? ' <span class="pill">This month</span>' : ''}</span>
+            <span class="muted">${esc(m.theme)}</span>
+            <span class="bar" aria-hidden="true"><i style="width:${d / 20 * 100}%"></i></span>
+            <span class="small">${d} of 20 finished</span></div></a>`; }).join('')}</div>
+      </main>`;
+    // covers drawn progressively
+    let mi = 0;
+    const next = () => { if (mi >= MONTHS.length || !document.querySelector('[data-cover]')) return; const el = document.querySelector(`[data-cover="${mi}"]`); const m = MONTHS[mi]; if (el) el.innerHTML = picSVG(getPic(m, m.cover), null, true, 'cv' + mi); mi++; requestAnimationFrame(next); };
+    requestAnimationFrame(next);
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- month ----------
+  function monthView(m) {
+    document.title = m.name + ' · A Year of Color';
+    const d = monthDone(m);
+    app.innerHTML = `
+      <div class="topbar"><div class="wrap row"><a class="btn ghost" href="#">← All months</a></div></div>
+      <main class="wrap">
+        <div class="mhead"><div><h1>${m.name}</h1><p class="muted">${esc(m.theme)} · ${d} of 20 finished</p></div></div>
+        <div class="pics">${m.pics.map((p, i) => `
+          <a class="pic" href="#${picId(m, i)}"><div class="thumb" data-pi="${i}"><span class="loading">Loading…</span></div>
+          <div class="pbody"><span class="pnum">${i + 1}</span><span class="ptitle">${esc(p[0])}</span>
+          <span class="pmeta"><span class="lvl lvl${level(i)}">${level(i)}</span><span class="status" data-st="${i}"></span></span></div></a>`).join('')}</div>
+        <p class="muted center">Pictures get a little more detailed as you go.</p>
+      </main>`;
+    let i = 0;
+    const next = () => {
+      if (i >= m.pics.length) return; const el = document.querySelector(`[data-pi="${i}"]`); if (!el) return;
+      const p = getPic(m, i, true), f = fillsOf(p.id), st = document.querySelector(`[data-st="${i}"]`);
+      el.innerHTML = picSVG(p, f, !!state.done[p.id], 'mt' + i);
+      st.className = 'status ' + (state.done[p.id] ? 'done' : f.size ? 'going' : 'new');
+      st.textContent = state.done[p.id] ? 'Finished ✓' : f.size ? Math.round(f.size / p.paintable * 100) + '% painted' : 'New';
+      i++; setTimeout(next, 0);
+    };
+    setTimeout(next, 30);
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- painting ----------
+  let P = null; // live paint session
+  function stopPaint() { if (P) { P.cleanup(); P = null; } document.body.classList.remove('painting'); }
+  function paintView(m, i) {
+    const pic = getPic(m, i, true);
+    document.title = pic.title + ' · A Year of Color';
+    document.body.classList.add('painting');
+    state.last = pic.id; save();
+    const fills = fillsOf(pic.id), undo = [];
+    const regionsByColor = pic.palette.map(() => []);
+    pic.regions.forEach((r, ri) => { if (!pic.auto.has(ri)) regionsByColor[r.n - 1].push(ri); });
+    const remaining = n => regionsByColor[n - 1].filter(ri => !fills.has(ri)).length;
+    let sel = 1; while (sel <= pic.palette.length && !remaining(sel)) sel++; if (sel > pic.palette.length) sel = 1;
+
+    app.innerHTML = `
+      <div class="paint">
+        <div class="ptop">
+          <a class="btn ghost back" href="#${m.key}">← ${m.name}</a>
+          <div class="ptitlebox"><strong>${esc(pic.title)}</strong><span class="muted" id="pct"></span></div>
+          <div class="tools">
+            <button class="tool" id="undo" title="Undo"><span aria-hidden="true">↶</span><small>Undo</small></button>
+            <button class="tool" id="find" title="Find a space"><span aria-hidden="true">⌕</span><small>Find</small></button>
+            <button class="tool" id="zout" title="Zoom out"><span aria-hidden="true">−</span><small>Out</small></button>
+            <button class="tool" id="zin" title="Zoom in"><span aria-hidden="true">+</span><small>In</small></button>
+            <button class="tool" id="fit" title="Whole picture"><span aria-hidden="true">⤢</span><small>Whole</small></button>
+            <button class="tool" id="reset" title="Start over"><span aria-hidden="true">⟲</span><small>Restart</small></button>
+          </div>
+        </div>
+        <div class="stage" id="stage"></div>
+        <div class="palette" id="palette" role="toolbar" aria-label="Paint colors"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="sheet" id="sheet" hidden></div>
+      </div>`;
+    const stage = $('#stage'), palEl = $('#palette'), toastEl = $('#toast'), sheet = $('#sheet');
+
+    // build live svg
+    const pre = 'lv';
+    let svg = `<svg id="art" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs>${clipDefs(pic, pre)}
+      <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#e9e6ef"/><rect width="6" height="14" fill="#cfc9da"/></pattern>
+      <clipPath id="${pre}all"><rect width="1000" height="1000"/></clipPath></defs><rect width="1000" height="1000" fill="#fff"/><g clip-path="url(#${pre}all)">`;
+    pic.shapes.forEach(sh => {
+      const cp = sh.k >= 0 ? ` clip-path="url(#${pre}c${sh.k})"` : '';
+      if (sh.line) svg += `<path class="ln" d="${sh.d}" stroke-width="${sh.w}"${cp}/>`;
+      else { const on = pic.auto.has(sh.ri) || fills.has(sh.ri); svg += `<path class="rg" data-i="${sh.ri}" d="${sh.d}" fill="${on ? COLORS[sh.c] : '#fff'}"${cp}/>`; }
+    });
+    svg += `</g><g class="labels">${pic.labels.map(l => { const n = pic.regions[l.ri].n; const fs = Math.min(l.r * (n > 9 ? .8 : 1), 46); return `<text data-l="${l.ri}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${fs.toFixed(1)}"${fills.has(l.ri) || pic.auto.has(l.ri) ? ' class="off"' : ''}>${n}</text>`; }).join('')}</g></svg>`;
+    stage.innerHTML = svg;
+    const art = $('#art'), paths = {}; art.querySelectorAll('.rg').forEach(el => paths[el.dataset.i] = el);
+    const labelsOf = {}; art.querySelectorAll('text[data-l]').forEach(t => (labelsOf[t.dataset.l] = labelsOf[t.dataset.l] || []).push(t));
+
+    // palette
+    const lum = hex => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    palEl.innerHTML = pic.palette.map((c, i) => `<button class="sw" data-n="${i + 1}" style="--c:${COLORS[c]};--t:${lum(COLORS[c]) > .5 ? '#2a2233' : '#fff'}" aria-label="Color ${i + 1}"><span class="n">${i + 1}</span><span class="ck" aria-hidden="true">✓</span><span class="left"></span></button>`).join('');
+    const swEls = [...palEl.querySelectorAll('.sw')];
+    function refreshPalette() {
+      swEls.forEach(b => { const n = +b.dataset.n, r = remaining(n); b.classList.toggle('sel', n === sel); b.classList.toggle('complete', r === 0); b.classList.toggle('none', regionsByColor[n - 1].length === 0); b.querySelector('.left').textContent = r ? r : ''; });
+      const total = pic.paintable, done = [...fills].filter(ri => !pic.auto.has(ri)).length;
+      $('#pct').textContent = `${Math.round(done / total * 100)}% painted · ${total - done} spaces left`;
+    }
+    function highlight() {
+      for (const ri in paths) { const r = pic.regions[ri]; const el = paths[ri]; if (fills.has(+ri) || pic.auto.has(+ri)) continue; el.setAttribute('fill', r.n === sel ? 'url(#hatch)' : '#fff'); }
+    }
+    function select(n, quiet) { sel = n; refreshPalette(); highlight(); const b = swEls[n - 1]; if (b && !quiet) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+    palEl.addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) select(+b.dataset.n); });
+
+    let toastT;
+    function toast(msg, kind) { toastEl.textContent = msg; toastEl.className = 'toast show ' + (kind || ''); clearTimeout(toastT); toastT = setTimeout(() => toastEl.className = 'toast', 2600); }
+
+    function paint(ri) {
+      fills.add(ri); undo.push(ri); paths[ri].setAttribute('fill', COLORS[pic.regions[ri].c]);
+      paths[ri].classList.remove('pop'); void paths[ri].getBBox(); paths[ri].classList.add('pop');
+      (labelsOf[ri] || []).forEach(t => t.classList.add('off'));
+      state.p[pic.id] = [...fills]; save();
+      const n = pic.regions[ri].n;
+      if ([...fills].filter(x => !pic.auto.has(x)).length >= pic.paintable) { refreshPalette(); return finish(); }
+      if (!remaining(n)) {
+        let nx = 0; for (let k = 1; k <= pic.palette.length; k++) { const c = ((n - 1 + k) % pic.palette.length) + 1; if (remaining(c)) { nx = c; break; } }
+        if (nx) { toast(`All the ${n}s are done! Now color ${nx}.`, 'good'); select(nx); }
+      }
+      refreshPalette();
+    }
+    function tapAt(cx, cy) {
+      const pt = art.createSVGPoint(); pt.x = cx; pt.y = cy; const q = pt.matrixTransform(art.getScreenCTM().inverse());
+      const ri = regionAt(pic, q.x, q.y);
+      if (ri < 0) return;
+      if (pic.auto.has(ri) || fills.has(ri)) return;
+      const n = pic.regions[ri].n;
+      if (n === sel) paint(ri);
+      else {
+        const el = paths[ri]; el.classList.remove('nope'); void el.getBBox(); el.classList.add('nope');
+        toast(remaining(sel) ? `That space is number ${n}. You have color ${sel}.` : `That space is number ${n}.`);
+        if (!remaining(sel)) select(n);
+      }
+    }
+    $('#undo').onclick = () => { const ri = undo.pop(); if (ri == null) return toast('Nothing to undo yet.'); fills.delete(ri); state.p[pic.id] = [...fills]; delete state.done[pic.id]; save(); (labelsOf[ri] || []).forEach(t => t.classList.remove('off')); paths[ri].setAttribute('fill', '#fff'); select(pic.regions[ri].n); };
+
+    // ---- zoom & pan ----
+    const V = { x: 0, y: 0, w: 1000 };
+    const apply = () => { V.w = Math.max(110, Math.min(1000, V.w)); const m = V.w * .5; V.x = Math.max(-m, Math.min(1000 - V.w + m, V.x)); V.y = Math.max(-m, Math.min(1000 - V.w + m, V.y)); if (V.w >= 999) { V.x = 0; V.y = 0; } art.setAttribute('viewBox', `${V.x.toFixed(1)} ${V.y.toFixed(1)} ${V.w.toFixed(1)} ${V.w.toFixed(1)}`); art.classList.toggle('zoomed', V.w < 600); };
+    const toSvg = (cx, cy) => { const pt = art.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(art.getScreenCTM().inverse()); };
+    function zoomAround(f, sx, sy) { const nw = Math.max(110, Math.min(1000, V.w * f)); V.x = sx - (sx - V.x) * nw / V.w; V.y = sy - (sy - V.y) * nw / V.w; V.w = nw; apply(); }
+    let anim = null;
+    function animateTo(x, y, w) { cancelAnimationFrame(anim); const s = { ...V }, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 420;
+      const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); V.x = s.x + (x - s.x) * e; V.y = s.y + (y - s.y) * e; V.w = s.w + (w - s.w) * e; apply(); if (k < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); }
+    $('#zin').onclick = () => { const c = [V.x + V.w / 2, V.y + V.w / 2]; const nw = Math.max(110, V.w / 1.6); animateTo(c[0] - nw / 2, c[1] - nw / 2, nw); };
+    $('#zout').onclick = () => { const c = [V.x + V.w / 2, V.y + V.w / 2]; const nw = Math.min(1000, V.w * 1.6); animateTo(c[0] - nw / 2, c[1] - nw / 2, nw); };
+    $('#fit').onclick = () => animateTo(0, 0, 1000);
+    $('#find').onclick = () => {
+      let n = sel; if (!remaining(n)) { for (let k = 1; k <= pic.palette.length; k++) if (remaining(k)) { n = k; break; } select(n); }
+      const left = regionsByColor[n - 1].filter(ri => !fills.has(ri)); if (!left.length) return toast('Everything is painted!');
+      // pick the smallest remaining space (the easiest one to miss)
+      let best = null; pic.labels.forEach(l => { if (left.includes(l.ri) && (!best || l.r < best.r)) best = l; });
+      if (!best) { const b = paths[left[0]].getBBox(); best = { x: b.x + b.width / 2, y: b.y + b.height / 2, ri: left[0], r: 20 }; }
+      const w = Math.max(180, Math.min(520, best.r * 14)); animateTo(best.x - w / 2, best.y - w / 2, w);
+      const el = paths[best.ri]; el.classList.remove('ping'); void el.getBBox(); el.classList.add('ping');
+      toast(`Here's a space for color ${n}.`);
+    };
+    $('#reset').onclick = () => {
+      sheet.hidden = false;
+      sheet.innerHTML = `<div class="card"><h3>Start this picture over?</h3><p>All the paint on “${esc(pic.title)}” will be cleared.</p><div class="row"><button class="btn" id="keep">Keep my painting</button><button class="btn danger" id="wipe">Yes, start over</button></div></div>`;
+      $('#keep').onclick = () => { sheet.hidden = true; };
+      $('#wipe').onclick = () => { delete state.p[pic.id]; delete state.done[pic.id]; save(); sheet.hidden = true; paintView(m, i); };
+    };
+
+    // pointer handling: tap to paint, drag to pan, pinch to zoom
+    const pts = new Map(); let start = null, pinch = null, moved = false;
+    stage.addEventListener('pointerdown', e => { stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, vx: V.x, vy: V.y, t: Date.now() }; moved = false; }
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), w: V.w, c: toSvg((a.x + b.x) / 2, (a.y + b.y) / 2), vx: V.x, vy: V.y }; moved = true; } });
+    stage.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size >= 2 && pinch) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const nw = Math.max(110, Math.min(1000, pinch.w * pinch.d / Math.max(10, d)));
+        V.x = pinch.c.x - (pinch.c.x - pinch.vx) * nw / pinch.w; V.y = pinch.c.y - (pinch.c.y - pinch.vy) * nw / pinch.w; V.w = nw; apply(); return; }
+      if (start && pts.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!moved && Math.hypot(dx, dy) > 10) moved = true;
+        if (moved && V.w < 1000) { const sc = V.w / art.getBoundingClientRect().width * (art.getBoundingClientRect().width / Math.min(art.getBoundingClientRect().width, art.getBoundingClientRect().height)); V.x = start.vx - dx * sc; V.y = start.vy - dy * sc; apply(); } } });
+    const end = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); if (!was) return;
+      if (pts.size === 0) { if (!moved && start && Date.now() - start.t < 900 && e.type === 'pointerup') tapAt(e.clientX, e.clientY); start = null; pinch = null; }
+      else if (pts.size === 1) { const [a] = [...pts.values()]; start = { x: a.x, y: a.y, vx: V.x, vy: V.y, t: 0 }; pinch = null; } };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', e => { e.preventDefault(); const q = toSvg(e.clientX, e.clientY); zoomAround(Math.exp(e.deltaY * .0015), q.x, q.y); }, { passive: false });
+    const onKey = e => { if (e.key === '+' || e.key === '=') $('#zin').click(); else if (e.key === '-') $('#zout').click(); else if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); $('#undo').click(); } else if (/^[1-9]$/.test(e.key) && +e.key <= pic.palette.length) select(+e.key); };
+    window.addEventListener('keydown', onKey);
+
+    // keep the screen awake while painting
+    let lock = null; const wake = () => { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => lock = l).catch(() => {}); } catch (e) {} };
+    wake(); const vis = () => { if (document.visibilityState === 'visible') wake(); }; document.addEventListener('visibilitychange', vis);
+
+    function finish() {
+      state.done[pic.id] = 1; save();
+      const nextI = i + 1 < m.pics.length ? i + 1 : null;
+      const mi = MONTHS.indexOf(m), nm = nextI == null ? MONTHS[(mi + 1) % 12] : m, ni = nextI == null ? 0 : nextI;
+      sheet.hidden = false;
+      sheet.innerHTML = `<div class="card done"><div class="confetti" aria-hidden="true">${Array.from({ length: 18 }, (_, k) => `<i style="--x:${(k * 53) % 100}%;--d:${(k % 6) * .15}s;--c:${COLORS[pic.palette[k % pic.palette.length]]}"></i>`).join('')}</div>
+        <p class="dedic small">Beautiful work, Mommy!</p><h3>You finished “${esc(pic.title)}”</h3>
+        <div class="finished">${picSVG(pic, null, true, 'fin')}</div>
+        <div class="row"><a class="btn" href="#${m.key}">Back to ${m.name}</a><a class="btn primary" href="#${picId(nm, ni)}">Next picture →</a></div></div>`;
+    }
+
+    select(sel, true); apply();
+    P = { cleanup() { window.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', vis); try { lock && lock.release(); } catch (e) {} cancelAnimationFrame(anim); } };
+    if (state.done[pic.id]) setTimeout(() => toast('You finished this one! Tap Restart to paint it again.', 'good'), 300);
+    else if (!fills.size) setTimeout(() => toast(`Start with color ${sel}. The gray spaces are color ${sel}.`), 400);
+  }
+
+  route();
+})();

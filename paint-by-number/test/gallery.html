@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;display:grid;grid-template-columns:repeat(3,600px);gap:4px}svg{width:600px;height:600px;display:block} .l text{font:bold 20px sans-serif}</style>
+<script src="../src/geom.js"></script><script src="../src/bgs.js"></script><script src="../src/motifs_nature.js"></script><script src="../src/motifs_holiday.js"></script><script src="../src/render.js"></script><script src="gallery.js"></script>
+<body><script>
+const mode=location.hash.slice(1)||'color';
+for(const [n,f] of TESTS){ const p=buildPicture(n,f,0.5); const div=document.createElement('div');
+ if(mode==='color') div.innerHTML=picSVG(p,null,true);
+ else { analyze(p); let s=picSVG(p,null,false); s=s.replace('</svg>', p.labels.map(l=>`<text x="${l.x}" y="${l.y}" font-size="${Math.min(l.r,48)}" text-anchor="middle" dominant-baseline="central" fill="#555" font-family="sans-serif">${p.regions[l.ri].n}</text>`).join('')+'</svg>'); div.innerHTML=s; div.title=n+' regions '+p.regions.length+' paintable '+p.paintable+' colors '+p.palette.length; }
+ document.body.appendChild(div);}
+</script>
