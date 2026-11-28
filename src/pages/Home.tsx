@@ -74,10 +74,9 @@ export function Home() {
       <section className="bg-enamel text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:pt-16 md:pb-20">
           <div>
-            <h1 className="text-[2.35rem] sm:text-[3.4rem]">Health insurance paperwork, explained like a friend would.</h1>
+            <h1 className="text-[2.6rem] sm:text-[3.8rem]">Health insurance, in plain English.</h1>
             <p className="mt-5 max-w-xl text-lg text-[#e3eee8]">
-              Paste in a confusing bill, statement or denial letter. We'll tell you what it means, what you owe, and what to do next,
-              including writing your appeal.
+              Paste in a bill or denial letter. We'll explain it, and help you appeal.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/claim" className="btn btn-primary text-lg">
