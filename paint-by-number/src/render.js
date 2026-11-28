@@ -66,9 +66,25 @@ function picSVG(pic, fills, all, pre) {
   return s + '</g></svg>';
 }
 // rasterize an id map and find label spots inside every visible piece of every region
-const MAPN = 500, MINR = 9;
+const MAPN = 1000, MINR = 3;
+// every visible space gets a number; spaces too thin to see or tap are removed from the drawing
 function analyze(pic) {
   if (pic.labels) return pic;
+  analyzeOnce(pic);
+  const tiny = new Set(); pic.regions.forEach((r, i) => { if (pic.best[i] < MINR) tiny.add(r); });
+  if (tiny.size) {
+    pic.shapes = pic.shapes.filter(sh => !tiny.has(sh));
+    const used = []; pic.shapes.forEach(sh => { if (!sh.line && !used.includes(sh.c)) used.push(sh.c); });
+    used.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+    const num = {}; used.forEach((c, i) => num[c] = i + 1);
+    pic.palette = used; pic.regions = [];
+    pic.shapes.forEach(sh => { if (!sh.line) { sh.n = num[sh.c]; sh.ri = pic.regions.length; pic.regions.push(sh); } });
+    analyzeOnce(pic);
+  }
+  pic.auto = new Set(); pic.paintable = pic.regions.length;
+  return pic;
+}
+function analyzeOnce(pic) {
   const cv = document.createElement('canvas'); cv.width = cv.height = MAPN;
   const g = cv.getContext('2d', { willReadFrequently: true }); const sc = MAPN / 1000;
   g.fillStyle = '#000'; g.fillRect(0, 0, MAPN, MAPN); g.scale(sc, sc); g.lineJoin = 'round'; g.lineCap = 'round';
@@ -103,12 +119,11 @@ function analyze(pic) {
     const r = mx / sc; if (r > best[ri]) best[ri] = r;
     if (r >= MINR) labels.push({ ri, x: (mi % W + .5) / sc, y: (Math.floor(mi / W) + .5) / sc, r });
   }
-  pic.auto = new Set(); pic.regions.forEach((s, i) => { if (best[i] < MINR) pic.auto.add(i); });
+
   // keep at most 3 labels per region, biggest first, and drop small extras
-  const byR = {}; labels.sort((a, b) => b.r - a.r).forEach(l => { const a = byR[l.ri] || (byR[l.ri] = []); if (a.length < 3 && (a.length === 0 || l.r > 16)) a.push(l); });
+  const byR = {}; labels.sort((a, b) => b.r - a.r).forEach(l => { const a = byR[l.ri] || (byR[l.ri] = []); if (a.length < 12) a.push(l); });
   pic.labels = [].concat(...Object.values(byR));
   pic.best = best; pic.idmap = id;
-  pic.paintable = pic.regions.length - pic.auto.size;
   return pic;
 }
 

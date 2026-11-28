@@ -130,6 +130,10 @@ body.painting { overflow: hidden; overscroll-behavior: none; }
 .tool span { font-size: 24px; font-weight: 700; }
 .tool small { font-size: 12px; color: var(--muted); font-weight: 700; }
 .tool:active { background: var(--accent-soft); }
+.hint-tog { background: var(--accent-soft); border-color: var(--accent); }
+.hint-tog span { color: var(--accent); }
+.hint-tog.off { background: var(--card); border-color: var(--line); }
+.hint-tog.off span { color: var(--muted); }
 .stage { position: relative; overflow: hidden; touch-action: none; background: #fff; min-height: 0; }
 #art { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
 #art .rg { stroke: #3b3442; stroke-width: 3; stroke-linejoin: round; transition: fill .25s; transform-box: fill-box; transform-origin: center; }
@@ -1919,9 +1923,25 @@ function picSVG(pic, fills, all, pre) {
   return s + '</g></svg>';
 }
 // rasterize an id map and find label spots inside every visible piece of every region
-const MAPN = 500, MINR = 9;
+const MAPN = 1000, MINR = 3;
+// every visible space gets a number; spaces too thin to see or tap are removed from the drawing
 function analyze(pic) {
   if (pic.labels) return pic;
+  analyzeOnce(pic);
+  const tiny = new Set(); pic.regions.forEach((r, i) => { if (pic.best[i] < MINR) tiny.add(r); });
+  if (tiny.size) {
+    pic.shapes = pic.shapes.filter(sh => !tiny.has(sh));
+    const used = []; pic.shapes.forEach(sh => { if (!sh.line && !used.includes(sh.c)) used.push(sh.c); });
+    used.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+    const num = {}; used.forEach((c, i) => num[c] = i + 1);
+    pic.palette = used; pic.regions = [];
+    pic.shapes.forEach(sh => { if (!sh.line) { sh.n = num[sh.c]; sh.ri = pic.regions.length; pic.regions.push(sh); } });
+    analyzeOnce(pic);
+  }
+  pic.auto = new Set(); pic.paintable = pic.regions.length;
+  return pic;
+}
+function analyzeOnce(pic) {
   const cv = document.createElement('canvas'); cv.width = cv.height = MAPN;
   const g = cv.getContext('2d', { willReadFrequently: true }); const sc = MAPN / 1000;
   g.fillStyle = '#000'; g.fillRect(0, 0, MAPN, MAPN); g.scale(sc, sc); g.lineJoin = 'round'; g.lineCap = 'round';
@@ -1956,12 +1976,11 @@ function analyze(pic) {
     const r = mx / sc; if (r > best[ri]) best[ri] = r;
     if (r >= MINR) labels.push({ ri, x: (mi % W + .5) / sc, y: (Math.floor(mi / W) + .5) / sc, r });
   }
-  pic.auto = new Set(); pic.regions.forEach((s, i) => { if (best[i] < MINR) pic.auto.add(i); });
+
   // keep at most 3 labels per region, biggest first, and drop small extras
-  const byR = {}; labels.sort((a, b) => b.r - a.r).forEach(l => { const a = byR[l.ri] || (byR[l.ri] = []); if (a.length < 3 && (a.length === 0 || l.r > 16)) a.push(l); });
+  const byR = {}; labels.sort((a, b) => b.r - a.r).forEach(l => { const a = byR[l.ri] || (byR[l.ri] = []); if (a.length < 12) a.push(l); });
   pic.labels = [].concat(...Object.values(byR));
   pic.best = best; pic.idmap = id;
-  pic.paintable = pic.regions.length - pic.auto.size;
   return pic;
 }
 
@@ -1980,7 +1999,7 @@ function regionAt(pic, x, y) {
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const app = $('#app');
-  const STORE = 'ayoc-progress-v1';
+  const STORE = 'ayoc-progress-v2';
   let state = { p: {}, done: {}, last: null };
   try { const raw = localStorage.getItem(STORE); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
   let saveT = null;
@@ -2071,6 +2090,7 @@ function regionAt(pic, x, y) {
             <li><b>Pick a color</b> along the bottom. The spaces for that number turn gray.</li>
             <li><b>Tap a gray space</b> to paint it. If the number doesn't match, nothing gets painted. A note tells you its number.</li>
             <li><b>Zoom in</b> with two fingers or the <b>+</b> button. Tap <b>Find</b> to jump to a space you missed.</li>
+            <li>Tap <b>Hints</b> to turn the gray shading and tips off for more of a challenge, or back on.</li>
             <li>Your painting saves by itself. Come back any time.</li>
           </ol></details>
         <h2 class="sect">Choose a month</h2>
@@ -2106,7 +2126,7 @@ function regionAt(pic, x, y) {
     let i = 0;
     const next = () => {
       if (i >= m.pics.length) return; const el = document.querySelector(`[data-pi="${i}"]`); if (!el) return;
-      const p = getPic(m, i, true), f = fillsOf(p.id), st = document.querySelector(`[data-st="${i}"]`);
+      const id0 = picId(m, i), p = getPic(m, i, !!(state.p[id0] && state.p[id0].length && !state.done[id0])), f = fillsOf(p.id), st = document.querySelector(`[data-st="${i}"]`);
       el.innerHTML = picSVG(p, f, !!state.done[p.id], 'mt' + i);
       st.className = 'status ' + (state.done[p.id] ? 'done' : f.size ? 'going' : 'new');
       st.textContent = state.done[p.id] ? 'Finished ✓' : f.size ? Math.round(f.size / p.paintable * 100) + '% painted' : 'New';
@@ -2141,6 +2161,7 @@ function regionAt(pic, x, y) {
             <button class="tool" id="zout" title="Zoom out"><span aria-hidden="true">−</span><small>Out</small></button>
             <button class="tool" id="zin" title="Zoom in"><span aria-hidden="true">+</span><small>In</small></button>
             <button class="tool" id="fit" title="Whole picture"><span aria-hidden="true">⤢</span><small>Whole</small></button>
+            <button class="tool hint-tog" id="hints" title="Turn hints on or off" aria-pressed="true"><span aria-hidden="true">✦</span><small id="hintlbl">Hints on</small></button>
             <button class="tool" id="reset" title="Start over"><span aria-hidden="true">⟲</span><small>Restart</small></button>
           </div>
         </div>
@@ -2161,7 +2182,7 @@ function regionAt(pic, x, y) {
       if (sh.line) svg += `<path class="ln" d="${sh.d}" stroke-width="${sh.w}"${cp}/>`;
       else { const on = pic.auto.has(sh.ri) || fills.has(sh.ri); svg += `<path class="rg" data-i="${sh.ri}" d="${sh.d}" fill="${on ? COLORS[sh.c] : '#fff'}"${cp}/>`; }
     });
-    svg += `</g><g class="labels">${pic.labels.map(l => { const n = pic.regions[l.ri].n; const fs = Math.min(l.r * (n > 9 ? .8 : 1), 46); return `<text data-l="${l.ri}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${fs.toFixed(1)}"${fills.has(l.ri) || pic.auto.has(l.ri) ? ' class="off"' : ''}>${n}</text>`; }).join('')}</g></svg>`;
+    svg += `</g><g class="labels">${pic.labels.map(l => { const n = pic.regions[l.ri].n; const fs = Math.min(l.r * (n > 9 ? .78 : 1), 46); return `<text data-l="${l.ri}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${fs.toFixed(1)}"${fills.has(l.ri) || pic.auto.has(l.ri) ? ' class="off"' : ''}>${n}</text>`; }).join('')}</g></svg>`;
     stage.innerHTML = svg;
     const art = $('#art'), paths = {}; art.querySelectorAll('.rg').forEach(el => paths[el.dataset.i] = el);
     const labelsOf = {}; art.querySelectorAll('text[data-l]').forEach(t => (labelsOf[t.dataset.l] = labelsOf[t.dataset.l] || []).push(t));
@@ -2175,8 +2196,11 @@ function regionAt(pic, x, y) {
       const total = pic.paintable, done = [...fills].filter(ri => !pic.auto.has(ri)).length;
       $('#pct').textContent = `${Math.round(done / total * 100)}% painted · ${total - done} spaces left`;
     }
+    const hintsOn = () => state.hints !== false;
+    function showHints() { const on = hintsOn(); const b = $('#hints'); b.setAttribute('aria-pressed', on); b.classList.toggle('off', !on); $('#hintlbl').textContent = on ? 'Hints on' : 'Hints off'; }
     function highlight() {
-      for (const ri in paths) { const r = pic.regions[ri]; const el = paths[ri]; if (fills.has(+ri) || pic.auto.has(+ri)) continue; el.setAttribute('fill', r.n === sel ? 'url(#hatch)' : '#fff'); }
+      const on = hintsOn();
+      for (const ri in paths) { const r = pic.regions[ri]; const el = paths[ri]; if (fills.has(+ri) || pic.auto.has(+ri)) continue; el.setAttribute('fill', on && r.n === sel ? 'url(#hatch)' : '#fff'); }
     }
     function select(n, quiet) { sel = n; refreshPalette(); highlight(); const b = swEls[n - 1]; if (b && !quiet) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
     palEl.addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) select(+b.dataset.n); });
@@ -2206,7 +2230,8 @@ function regionAt(pic, x, y) {
       if (n === sel) paint(ri);
       else {
         const el = paths[ri]; el.classList.remove('nope'); void el.getBBox(); el.classList.add('nope');
-        toast(remaining(sel) ? `That space is number ${n}. You have color ${sel}.` : `That space is number ${n}.`);
+        if (hintsOn()) toast(remaining(sel) ? `That space is number ${n}. You have color ${sel}.` : `That space is number ${n}.`);
+        else toast('That space needs a different color.');
         if (!remaining(sel)) select(n);
       }
     }
@@ -2214,13 +2239,13 @@ function regionAt(pic, x, y) {
 
     // ---- zoom & pan ----
     const V = { x: 0, y: 0, w: 1000 };
-    const apply = () => { V.w = Math.max(110, Math.min(1000, V.w)); const m = V.w * .5; V.x = Math.max(-m, Math.min(1000 - V.w + m, V.x)); V.y = Math.max(-m, Math.min(1000 - V.w + m, V.y)); if (V.w >= 999) { V.x = 0; V.y = 0; } art.setAttribute('viewBox', `${V.x.toFixed(1)} ${V.y.toFixed(1)} ${V.w.toFixed(1)} ${V.w.toFixed(1)}`); art.classList.toggle('zoomed', V.w < 600); };
+    const apply = () => { V.w = Math.max(60, Math.min(1000, V.w)); const m = V.w * .5; V.x = Math.max(-m, Math.min(1000 - V.w + m, V.x)); V.y = Math.max(-m, Math.min(1000 - V.w + m, V.y)); if (V.w >= 999) { V.x = 0; V.y = 0; } art.setAttribute('viewBox', `${V.x.toFixed(1)} ${V.y.toFixed(1)} ${V.w.toFixed(1)} ${V.w.toFixed(1)}`); art.classList.toggle('zoomed', V.w < 600); };
     const toSvg = (cx, cy) => { const pt = art.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(art.getScreenCTM().inverse()); };
-    function zoomAround(f, sx, sy) { const nw = Math.max(110, Math.min(1000, V.w * f)); V.x = sx - (sx - V.x) * nw / V.w; V.y = sy - (sy - V.y) * nw / V.w; V.w = nw; apply(); }
+    function zoomAround(f, sx, sy) { const nw = Math.max(60, Math.min(1000, V.w * f)); V.x = sx - (sx - V.x) * nw / V.w; V.y = sy - (sy - V.y) * nw / V.w; V.w = nw; apply(); }
     let anim = null;
     function animateTo(x, y, w) { cancelAnimationFrame(anim); const s = { ...V }, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 420;
       const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); V.x = s.x + (x - s.x) * e; V.y = s.y + (y - s.y) * e; V.w = s.w + (w - s.w) * e; apply(); if (k < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); }
-    $('#zin').onclick = () => { const c = [V.x + V.w / 2, V.y + V.w / 2]; const nw = Math.max(110, V.w / 1.6); animateTo(c[0] - nw / 2, c[1] - nw / 2, nw); };
+    $('#zin').onclick = () => { const c = [V.x + V.w / 2, V.y + V.w / 2]; const nw = Math.max(60, V.w / 1.6); animateTo(c[0] - nw / 2, c[1] - nw / 2, nw); };
     $('#zout').onclick = () => { const c = [V.x + V.w / 2, V.y + V.w / 2]; const nw = Math.min(1000, V.w * 1.6); animateTo(c[0] - nw / 2, c[1] - nw / 2, nw); };
     $('#fit').onclick = () => animateTo(0, 0, 1000);
     $('#find').onclick = () => {
@@ -2233,6 +2258,7 @@ function regionAt(pic, x, y) {
       const el = paths[best.ri]; el.classList.remove('ping'); void el.getBBox(); el.classList.add('ping');
       toast(`Here's a space for color ${n}.`);
     };
+    $('#hints').onclick = () => { state.hints = !hintsOn(); save(); showHints(); highlight(); toast(hintsOn() ? 'Hints are on. Spaces for your color are shaded gray.' : 'Hints are off. Find the numbers on your own!'); };
     $('#reset').onclick = () => {
       sheet.hidden = false;
       sheet.innerHTML = `<div class="card"><h3>Start this picture over?</h3><p>All the paint on “${esc(pic.title)}” will be cleared.</p><div class="row"><button class="btn" id="keep">Keep my painting</button><button class="btn danger" id="wipe">Yes, start over</button></div></div>`;
@@ -2246,7 +2272,7 @@ function regionAt(pic, x, y) {
       if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, vx: V.x, vy: V.y, t: Date.now() }; moved = false; }
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), w: V.w, c: toSvg((a.x + b.x) / 2, (a.y + b.y) / 2), vx: V.x, vy: V.y }; moved = true; } });
     stage.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pts.size >= 2 && pinch) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const nw = Math.max(110, Math.min(1000, pinch.w * pinch.d / Math.max(10, d)));
+      if (pts.size >= 2 && pinch) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const nw = Math.max(60, Math.min(1000, pinch.w * pinch.d / Math.max(10, d)));
         V.x = pinch.c.x - (pinch.c.x - pinch.vx) * nw / pinch.w; V.y = pinch.c.y - (pinch.c.y - pinch.vy) * nw / pinch.w; V.w = nw; apply(); return; }
       if (start && pts.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!moved && Math.hypot(dx, dy) > 10) moved = true;
         if (moved && V.w < 1000) { const sc = V.w / art.getBoundingClientRect().width * (art.getBoundingClientRect().width / Math.min(art.getBoundingClientRect().width, art.getBoundingClientRect().height)); V.x = start.vx - dx * sc; V.y = start.vy - dy * sc; apply(); } } });
@@ -2285,10 +2311,10 @@ function regionAt(pic, x, y) {
         <div class="row"><a class="btn" href="#${m.key}">Back to ${m.name}</a><a class="btn primary" href="#${picId(nm, ni)}">Next picture →</a></div></div>`;
     }
 
-    select(sel, true); apply();
+    showHints(); select(sel, true); apply();
     P = { cleanup() { window.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', vis); try { lock && lock.release(); } catch (e) {} cancelAnimationFrame(anim); } };
     if (state.done[pic.id]) setTimeout(() => toast('You finished this one! Tap Restart to paint it again.', 'good'), 300);
-    else if (!fills.size) setTimeout(() => toast(`Start with color ${sel}. The gray spaces are color ${sel}.`), 400);
+    else if (!fills.size && hintsOn()) setTimeout(() => toast(`Start with color ${sel}. The gray spaces are color ${sel}.`), 400);
   }
 
   route();

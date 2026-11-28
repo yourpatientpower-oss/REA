@@ -117,6 +117,10 @@ body.painting { overflow: hidden; overscroll-behavior: none; }
 .tool span { font-size: 24px; font-weight: 700; }
 .tool small { font-size: 12px; color: var(--muted); font-weight: 700; }
 .tool:active { background: var(--accent-soft); }
+.hint-tog { background: var(--accent-soft); border-color: var(--accent); }
+.hint-tog span { color: var(--accent); }
+.hint-tog.off { background: var(--card); border-color: var(--line); }
+.hint-tog.off span { color: var(--muted); }
 .stage { position: relative; overflow: hidden; touch-action: none; background: #fff; min-height: 0; }
 #art { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
 #art .rg { stroke: #3b3442; stroke-width: 3; stroke-linejoin: round; transition: fill .25s; transform-box: fill-box; transform-origin: center; }
