@@ -52,10 +52,11 @@
     }
     app.innerHTML = `
       <header class="hero"><div class="wrap">
-        <p class="dedic">Made for Mommy</p>
+        <div class="floaters" aria-hidden="true">${['#e86f86', '#f5cd3d', '#c4aee6', '#5ec4e0', '#f4a1b8', '#5ea85a', '#ee8732', '#e86f86'].map((c, k) => `<i style="--c:${c};--x:${8 + k * 12}%;--d:${(k * 1.3) % 7}s;--s:${.7 + (k % 3) * .25}"></i>`).join('')}</div>
+        <p class="dedic"><span class="write">Made for Mommy</span><svg class="swash" viewBox="0 0 400 30" aria-hidden="true"><path d="M6 20 C 90 6, 180 28, 260 14 S 370 8, 394 18"/></svg></p>
         <h1>A Year of Color</h1>
         <p class="lede">Twenty paint-by-number pictures for every month, with holidays all year long. Tap a color, then tap the spaces with the same number.</p>
-        <p class="sign">love, Shell <span aria-hidden="true">♥</span></p>
+        <p class="sign"><span class="write late">love, Shell</span> <span class="beat" aria-hidden="true">♥</span></p>
       </div></header>
       <main class="wrap">
         ${cont}

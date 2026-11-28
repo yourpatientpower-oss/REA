@@ -44,7 +44,27 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15;
 .hero h1 { font-size: clamp(36px, 6vw, 58px); font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
 .lede { max-width: 60ch; margin: 6px 0 0; font-size: 20px; }
 .sign { font-family: var(--hand); font-size: 34px; margin: 4px 0 0; color: var(--ink); }
-.sign span { color: var(--accent); }
+.sign .beat { color: var(--accent); display: inline-block; }
+/* dedication motion: the words write themselves in, a swash draws underneath, the heart beats and little hearts drift up */
+.hero { position: relative; overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; }
+.write { display: inline-block; animation: write 1.8s cubic-bezier(.6, .1, .3, 1) both; padding-right: .15em; }
+.write.late { animation-delay: 2s; animation-duration: 1.4s; }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
+.dedic { position: relative; width: fit-content; }
+.dedic .write { animation: write 1.8s cubic-bezier(.6, .1, .3, 1) both, sway 6s 2.2s ease-in-out infinite; transform-origin: left bottom; }
+@keyframes sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.5deg) translateY(-2px); } }
+.swash { display: block; width: 100%; height: .4em; margin-top: -.05em; overflow: visible; }
+.swash path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.2s 1.5s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.beat { animation: beat 1.4s 3.4s ease-in-out infinite; }
+@keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+.floaters { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.floaters i { position: absolute; bottom: -30px; left: var(--x); width: 22px; height: 22px; opacity: 0; transform: scale(var(--s)); animation: rise 9s var(--d) ease-in infinite; }
+.floaters i::before, .floaters i::after { content: ""; position: absolute; top: 0; width: 13px; height: 20px; background: var(--c); border-radius: 13px 13px 0 0; }
+.floaters i::before { left: 11px; transform: rotate(-45deg); transform-origin: 0 100%; }
+.floaters i::after { left: -2px; transform: rotate(45deg); transform-origin: 100% 100%; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(var(--s)) rotate(0); } 15% { opacity: .55; } 80% { opacity: .35; } 100% { opacity: 0; transform: translateY(-420px) scale(var(--s)) rotate(25deg); } }
 .sect { font-size: 26px; margin: 28px 0 14px; }
 .continue { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; background: var(--card); border-radius: 22px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 18px; }
 .continue .thumb { border-radius: 14px; overflow: hidden; aspect-ratio: 1; }
@@ -133,7 +153,7 @@ body.painting { overflow: hidden; overscroll-behavior: none; }
 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
 .confetti i { position: absolute; top: -20px; left: var(--x); width: 12px; height: 18px; background: var(--c); border-radius: 3px; animation: fall 2.4s var(--d) ease-in forwards; }
 @keyframes fall { to { transform: translateY(640px) rotate(540deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .confetti { display: none; } #art .rg { transition: none; } .month { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .write, .dedic .write, .beat, .swash path { animation: none; clip-path: none; stroke-dashoffset: 0; } .floaters { display: none; } .confetti { display: none; } #art .rg { transition: none; } .month { transition: none; } }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .continue { grid-template-columns: 96px 1fr; }
