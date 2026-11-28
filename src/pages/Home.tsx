@@ -5,12 +5,12 @@ import { SOURCES } from "../data/stats";
 
 function HeroStack() {
   return (
-    <div className="relative mx-auto w-full max-w-[30rem] pt-16 pb-4 text-ink" aria-hidden="true">
+    <div className="relative mx-auto w-full max-w-[30rem] pt-[6.25rem] pb-4 text-ink" aria-hidden="true">
       {/* back cards, fanned up and out so their titles read */}
-      <div className="index-card absolute top-0 right-0 left-8 h-40 rotate-[3.5deg]">
-        <div className="card-rule px-5 pt-3 pb-2 text-right font-bold">3. Send your appeal</div>
+      <div className="index-card absolute top-0 right-0 left-10 h-40 rotate-[1.5deg]">
+        <div className="card-rule px-5 pt-3 pb-2 font-bold">3. Send your appeal</div>
       </div>
-      <div className="index-card absolute top-7 right-6 left-0 h-40 -rotate-[2.5deg]">
+      <div className="index-card absolute top-[3rem] right-5 left-0 h-40 -rotate-[1.5deg]">
         <div className="card-rule px-5 pt-3 pb-2 font-bold">2. What you owe</div>
       </div>
       {/* front card: a marked-up EOB line */}
