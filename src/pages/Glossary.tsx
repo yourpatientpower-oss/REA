@@ -33,7 +33,7 @@ const COPY = {
 const first = (s: string) => s.normalize("NFD")[0].toUpperCase();
 import { PageHead } from "../components/ui";
 
-const TAB_COLORS = ["bg-mustard", "bg-salmon", "bg-mint", "bg-blueline"];
+const TAB_COLORS = ["bg-mustard", "bg-salmon", "bg-mint", "bg-[#cfe0f3]"];
 
 export function Glossary() {
   const lang = useLang();

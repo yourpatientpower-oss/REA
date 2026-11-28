@@ -193,3 +193,15 @@
     body { background: #fff; }
   }
 }
+
+/* Unlayered on purpose: hosts that inject their own page reset (like the preview viewer)
+   would otherwise win over the layered base styles and leave the page background light. */
+html,
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+html { font-size: 112.5%; }
+body { font-size: 1rem; margin: 0; }

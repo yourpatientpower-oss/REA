@@ -105,7 +105,7 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-ground text-ink">
       <a href="#main" className="sr-only z-50 rounded bg-card px-4 py-2 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t.skip}
       </a>
