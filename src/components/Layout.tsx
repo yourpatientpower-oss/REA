@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { SITE_NAME } from "../site";
+import { ThemePicker } from "./ThemePicker";
 
 const NAV = [
   { to: "/benefits", label: "My benefits" },
@@ -99,6 +100,8 @@ export function Layout() {
       <main id="main" className="flex-1">
         <Outlet />
       </main>
+
+      {import.meta.env.VITE_PREVIEW && <ThemePicker />}
 
       <footer className="no-print mt-20 bg-enamel-deep text-[#d4e3da]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
