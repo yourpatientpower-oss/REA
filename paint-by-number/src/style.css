@@ -150,10 +150,22 @@ body.painting { overflow: hidden; overscroll-behavior: none; }
 .sheet .row { justify-content: center; }
 .finished { width: min(100%, 360px); margin: 0 auto; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
 .finished svg { display: block; width: 100%; height: auto; }
-.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
-.confetti i { position: absolute; top: -20px; left: var(--x); width: 12px; height: 18px; background: var(--c); border-radius: 3px; animation: fall 2.4s var(--d) ease-in forwards; }
-@keyframes fall { to { transform: translateY(640px) rotate(540deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .write, .dedic .write, .beat, .swash path { animation: none; clip-path: none; stroke-dashoffset: 0; } .floaters { display: none; } .confetti { display: none; } #art .rg { transition: none; } .month { transition: none; } }
+/* finish celebration: themed confetti over the whole screen, the card bounces in, the picture shines and sparkles */
+.party { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.party i { position: absolute; top: -60px; left: var(--x); width: var(--sz); height: var(--sz); animation: drift var(--t) var(--d) cubic-bezier(.3, .2, .6, 1) 2 both; filter: drop-shadow(0 1px 1px rgba(40, 40, 80, .35)); }
+.party i svg { width: 100%; height: 100%; display: block; }
+@keyframes drift { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(var(--sw), 55vh) rotate(calc(var(--r) / 2)); } 90% { opacity: 1; } 100% { transform: translate(calc(var(--sw) * -.5), 112vh) rotate(var(--r)); opacity: 0; } }
+.card.done { animation: bounce .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes bounce { from { transform: scale(.6) translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.card.done h3 { animation: rise-in .5s .35s both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+.finished { position: relative; }
+.shine { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .75) 50%, transparent 65%); transform: translateX(-120%); animation: shine 1.4s .5s ease-in-out both, shine 1.4s 4.5s ease-in-out both; }
+@keyframes shine { to { transform: translateX(120%); } }
+.spark { position: absolute; left: var(--sx); top: var(--sy); width: calc(48px * var(--ss)); height: calc(48px * var(--ss)); margin: calc(-24px * var(--ss)); z-index: 3; animation: twinkle 1.8s var(--sd) ease-in-out infinite both; filter: drop-shadow(0 0 4px rgba(255, 230, 120, .9)); }
+.spark svg { width: 100%; height: 100%; display: block; }
+@keyframes twinkle { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 45% { transform: scale(1) rotate(45deg); opacity: 1; } 70% { transform: scale(.4) rotate(70deg); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .write, .dedic .write, .beat, .swash path { animation: none; clip-path: none; stroke-dashoffset: 0; } .floaters { display: none; } .party, .spark, .shine { display: none; } .card.done, .card.done h3 { animation: none; } #art .rg { transition: none; } .month { transition: none; } }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .continue { grid-template-columns: 96px 1fr; }

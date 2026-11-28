@@ -9,6 +9,34 @@
   const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }, 250); };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  const SHAPES = {
+    flake: c => `<svg viewBox="-12 -12 24 24"><g stroke="${c}" stroke-width="2.2" stroke-linecap="round" fill="none">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0-11V11M-3.5-8 0-5 3.5-8M-3.5 8 0 5 3.5 8"/>`).join('')}</g></svg>`,
+    dot: c => `<svg viewBox="-10 -10 20 20"><circle r="8" fill="${c}"/></svg>`,
+    strip: c => `<svg viewBox="-10 -10 20 20"><rect x="-4" y="-9" width="8" height="18" rx="2" fill="${c}"/></svg>`,
+    star: c => `<svg viewBox="-12 -12 24 24"><path d="M0-11 3.2-3.5 11-3.4 4.8 1.6 7 9.5 0 5 -7 9.5-4.8 1.6-11-3.4-3.2-3.5Z" fill="${c}"/></svg>`,
+    heart: c => `<svg viewBox="-12 -12 24 24"><path d="M0 10C-10 3-11-3-8-7c3-3 6-2 8 1 2-3 5-4 8-1 3 4 2 10-8 17Z" fill="${c}"/></svg>`,
+    leaf: c => `<svg viewBox="-12 -12 24 24"><path d="M0-11C8-5 8 5 0 11-8 5-8-5 0-11Z" fill="${c}"/><path d="M0-9V10" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/></svg>`,
+    clover: c => `<svg viewBox="-12 -12 24 24"><g fill="${c}"><circle cx="0" cy="-5" r="5"/><circle cx="-5" cy="2" r="5"/><circle cx="5" cy="2" r="5"/></g><path d="M0 2 3 11" stroke="${c}" stroke-width="2"/></svg>`,
+    egg: c => `<svg viewBox="-12 -12 24 24"><ellipse rx="7.5" ry="10" fill="${c}"/><path d="M-7 0 -3.5-3 0 0 3.5-3 7 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`,
+    flower: c => `<svg viewBox="-12 -12 24 24"><g fill="${c}">${[0, 72, 144, 216, 288].map(a => `<ellipse transform="rotate(${a}) translate(0 -5.5)" rx="3.6" ry="5.5"/>`).join('')}</g><circle r="3" fill="#f5cd3d"/></svg>`,
+    pumpkin: c => `<svg viewBox="-12 -12 24 24"><g fill="${c}"><ellipse cx="-4" cy="2" rx="6" ry="8"/><ellipse cx="4" cy="2" rx="6" ry="8"/><ellipse cx="0" cy="2" rx="5" ry="8.5"/></g><rect x="-1.2" y="-9" width="2.4" height="4" fill="#5e3b24"/></svg>`,
+    spark: c => `<svg viewBox="-12 -12 24 24"><path d="M0-12C1 -3 3-1 12 0 3 1 1 3 0 12-1 3-3 1-12 0-3-1-1-3 0-12Z" fill="${c}" stroke="#f5cd3d" stroke-width=".8"/></svg>`,
+  };
+  const PARTY = {
+    jan: { shapes: ['flake', 'flake', 'star', 'dot'], cols: ['#ffffff', '#cfe8fb', '#a8d5f2', '#c4aee6', '#f5cd3d'], cheer: 'Beautiful work, Mommy!' },
+    feb: { shapes: ['heart', 'heart', 'dot', 'strip'], cols: ['#d8403e', '#f4a1b8', '#e86f86', '#ffffff', '#c43f86'], cheer: 'Beautiful work, Mommy! ♥' },
+    mar: { shapes: ['clover', 'clover', 'dot', 'strip'], cols: ['#5ea85a', '#3e8a4b', '#a9d05b', '#f5cd3d'], cheer: 'Lucky you, Mommy! Beautiful!' },
+    apr: { shapes: ['egg', 'flower', 'dot'], cols: ['#f4a1b8', '#a8d5f2', '#fbe682', '#c4aee6', '#cdebc8'], cheer: 'Beautiful work, Mommy!' },
+    may: { shapes: ['flower', 'flower', 'heart', 'dot'], cols: ['#f4a1b8', '#e86f86', '#c4aee6', '#f5cd3d', '#ffffff'], cheer: 'Beautiful work, Mommy!' },
+    jun: { shapes: ['star', 'dot', 'strip', 'flower'], cols: ['#f5cd3d', '#5ec4e0', '#4a8ed8', '#ee8732', '#ffffff'], cheer: 'Beautiful work, Mommy!' },
+    jul: { shapes: ['star', 'star', 'strip', 'dot'], cols: ['#d8403e', '#ffffff', '#283f86', '#4a8ed8'], cheer: 'Beautiful work, Mommy!' },
+    aug: { shapes: ['star', 'dot', 'strip', 'flower'], cols: ['#5ec4e0', '#94d8c8', '#f5cd3d', '#ee8732', '#f4a1b8'], cheer: 'Beautiful work, Mommy!' },
+    sep: { shapes: ['leaf', 'leaf', 'dot'], cols: ['#ee8732', '#d8403e', '#dfa12a', '#a94a24', '#5ea85a'], cheer: 'Beautiful work, Mommy!' },
+    oct: { shapes: ['pumpkin', 'leaf', 'star', 'dot'], cols: ['#ee8732', '#7f4fbf', '#a9d05b', '#de6420', '#f5cd3d'], cheer: 'Spooktacular, Mommy!' },
+    nov: { shapes: ['leaf', 'leaf', 'dot', 'strip'], cols: ['#ee8732', '#a94a24', '#dfa12a', '#d8403e', '#91603a'], cheer: 'Beautiful work, Mommy!' },
+    dec: { shapes: ['flake', 'flake', 'flake', 'star', 'dot'], cols: ['#ffffff', '#ffffff', '#cfe8fb', '#a8d5f2', '#d8403e', '#5ea85a', '#f5cd3d'], cheer: 'Merry & beautiful, Mommy!' },
+    def: { shapes: ['dot', 'strip', 'star'], cols: ['#e86f86', '#f5cd3d', '#5ec4e0', '#a9d05b'], cheer: 'Beautiful work, Mommy!' },
+  };
   const picId = (m, i) => m.key + '-' + (i + 1);
   const cache = {};
   function getPic(m, i, withAnalysis) {
@@ -258,12 +286,24 @@
 
     function finish() {
       state.done[pic.id] = 1; save();
+      clearTimeout(toastT); toastEl.className = 'toast';
       const nextI = i + 1 < m.pics.length ? i + 1 : null;
       const mi = MONTHS.indexOf(m), nm = nextI == null ? MONTHS[(mi + 1) % 12] : m, ni = nextI == null ? 0 : nextI;
+      const th = PARTY[m.key] || PARTY.def;
+      // full-screen themed confetti, two waves
+      const party = document.createElement('div'); party.className = 'party'; party.setAttribute('aria-hidden', 'true');
+      let html = '';
+      for (let k = 0; k < 70; k++) {
+        const shape = th.shapes[k % th.shapes.length], c = th.cols[(k * 3) % th.cols.length], sz = 16 + Math.random() * 30;
+        html += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--d:${(Math.random() * 2.6).toFixed(2)}s;--t:${(3.8 + Math.random() * 3).toFixed(2)}s;--sz:${sz.toFixed(0)}px;--sw:${(Math.random() * 120 - 60).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg">${SHAPES[shape](c)}</i>`;
+      }
+      party.innerHTML = html; app.querySelector('.paint').appendChild(party);
+      setTimeout(() => party.remove(), 10500);
+      const sparkles = Array.from({ length: 9 }, (_, k) => `<b class="spark" style="--sx:${[12, 82, 50, 24, 74, 40, 90, 8, 62][k]}%;--sy:${[14, 10, 46, 70, 78, 22, 50, 44, 90][k]}%;--sd:${(k * .37).toFixed(2)}s;--ss:${[1, .7, 1.2, .8, 1, .6, .9, .7, .8][k]}">${SHAPES.spark('#fff7c2')}</b>`).join('');
       sheet.hidden = false;
-      sheet.innerHTML = `<div class="card done"><div class="confetti" aria-hidden="true">${Array.from({ length: 18 }, (_, k) => `<i style="--x:${(k * 53) % 100}%;--d:${(k % 6) * .15}s;--c:${COLORS[pic.palette[k % pic.palette.length]]}"></i>`).join('')}</div>
-        <p class="dedic small">Beautiful work, Mommy!</p><h3>You finished “${esc(pic.title)}”</h3>
-        <div class="finished">${picSVG(pic, null, true, 'fin')}</div>
+      sheet.innerHTML = `<div class="card done">
+        <p class="dedic small">${th.cheer}</p><h3>You finished “${esc(pic.title)}”</h3>
+        <div class="finished"><div class="shine"></div>${picSVG(pic, null, true, 'fin')}${sparkles}</div>
         <div class="row"><a class="btn" href="#${m.key}">Back to ${m.name}</a><a class="btn primary" href="#${picId(nm, ni)}">Next picture →</a></div></div>`;
     }
 

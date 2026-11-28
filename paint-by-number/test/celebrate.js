@@ -6,6 +6,6 @@ for(let round=0;round<4;round++){
  const labels=await p.$$eval('#art text:not(.off)',ts=>ts.map(t=>{const r=t.getBoundingClientRect();return {n:+t.textContent,x:r.x+r.width/2,y:r.y+r.height/2}}));
  for(const l of labels){ if(await p.$('.sheet:not([hidden])')) break; await p.click(`.sw[data-n="${l.n}"]`); await p.mouse.click(l.x,l.y); await p.waitForTimeout(30);} }
 await p.waitForSelector('.sheet:not([hidden]) .done');
-await p.waitForTimeout(450); await p.screenshot({path:process.argv[2]});
+await p.waitForTimeout(1300); await p.screenshot({path:process.argv[2]});
 await p.waitForTimeout(2600); await p.screenshot({path:process.argv[3]});
 await b.close();})();
