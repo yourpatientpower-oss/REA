@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T07:50:27+00:00",
+  "title": "Design System: Plainly",
+  "extensions": {
+    "colorMeta": {
+      "enamel": {
+        "role": "primary",
+        "displayName": "Recipe-Tin Enamel",
+        "canonical": "#1e5b4c",
+        "tonalRamp": [
+          "#000f0a",
+          "#092c23",
+          "#204b40",
+          "#376d5e",
+          "#598f7f",
+          "#83b0a2",
+          "#add3c7",
+          "#d9f6ed"
+        ]
+      },
+      "enamel-deep": {
+        "role": "primary",
+        "displayName": "Deep Enamel",
+        "canonical": "#143f34",
+        "tonalRamp": [
+          "#010f0a",
+          "#132a24",
+          "#2a4940",
+          "#446a5f",
+          "#658c80",
+          "#8caea3",
+          "#b4d1c7",
+          "#def4ed"
+        ]
+      },
+      "enamel-soft": {
+        "role": "primary",
+        "displayName": "Washed Enamel",
+        "canonical": "#d6e6dd",
+        "tonalRamp": [
+          "#080d0a",
+          "#202723",
+          "#3b453f",
+          "#58655e",
+          "#79867f",
+          "#9da8a2",
+          "#c2ccc6",
+          "#e9f1ec"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Pale Tin Ground",
+        "canonical": "#e8eeea",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4341",
+          "#5e635f",
+          "#7f8480",
+          "#a2a6a3",
+          "#c6cac8",
+          "#ecefed"
+        ]
+      },
+      "ground-deep": {
+        "role": "neutral",
+        "displayName": "Deeper Ground",
+        "canonical": "#dbe4de",
+        "tonalRamp": [
+          "#090c0a",
+          "#222623",
+          "#3e4440",
+          "#5c635f",
+          "#7d847f",
+          "#a0a7a2",
+          "#c5cbc7",
+          "#ebf0ed"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c2723",
+        "tonalRamp": [
+          "#080c0b",
+          "#202724",
+          "#3b4441",
+          "#596460",
+          "#798681",
+          "#9da8a4",
+          "#c3cbc8",
+          "#e9f0ee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#46554f",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2724",
+          "#3a4540",
+          "#57655f",
+          "#778680",
+          "#9ca9a3",
+          "#c1ccc8",
+          "#e8f1ed"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "#c9d5ce",
+        "tonalRamp": [
+          "#080c0a",
+          "#212723",
+          "#3c4440",
+          "#5a645e",
+          "#7b857f",
+          "#9fa8a2",
+          "#c4cbc7",
+          "#eaf0ed"
+        ]
+      },
+      "rule": {
+        "role": "secondary",
+        "displayName": "Index-Card Red Rule",
+        "canonical": "#c8423a",
+        "tonalRamp": [
+          "#1f0001",
+          "#4b0505",
+          "#7a1714",
+          "#a92f2a",
+          "#d0544b",
+          "#ed8276",
+          "#fcb4ab",
+          "#fee9e6"
+        ]
+      },
+      "rule-deep": {
+        "role": "secondary",
+        "displayName": "Deep Red Rule",
+        "canonical": "#a8342d",
+        "tonalRamp": [
+          "#1e0101",
+          "#4a0706",
+          "#751f1b",
+          "#a23831",
+          "#c95c51",
+          "#e6867b",
+          "#feb3a9",
+          "#fee9e6"
+        ]
+      },
+      "blueline": {
+        "role": "tertiary",
+        "displayName": "Ruled-Line Blue",
+        "canonical": "#cfe0f3",
+        "tonalRamp": [
+          "#070c12",
+          "#1e262f",
+          "#38434f",
+          "#556372",
+          "#768494",
+          "#9aa7b5",
+          "#c0cad6",
+          "#e7eff9"
+        ]
+      },
+      "mustard": {
+        "role": "tertiary",
+        "displayName": "Mustard Tab",
+        "canonical": "#f2c75c",
+        "tonalRamp": [
+          "#110a00",
+          "#302302",
+          "#533f04",
+          "#795d0c",
+          "#a27c02",
+          "#c1a153",
+          "#e1c689",
+          "#feedc5"
+        ]
+      },
+      "salmon": {
+        "role": "tertiary",
+        "displayName": "Salmon Tab",
+        "canonical": "#f2b1a4",
+        "tonalRamp": [
+          "#180503",
+          "#3a1b15",
+          "#5e352d",
+          "#865147",
+          "#aa7267",
+          "#c9978d",
+          "#e8beb5",
+          "#fee9e5"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Mint Tab",
+        "canonical": "#bfe3d0",
+        "tonalRamp": [
+          "#030e08",
+          "#182a21",
+          "#30483c",
+          "#4b695a",
+          "#6c8b7b",
+          "#92ac9e",
+          "#b9cfc3",
+          "#e2f4ea"
+        ]
+      },
+      "pen": {
+        "role": "tertiary",
+        "displayName": "Pen Blue",
+        "canonical": "#1f4fb5",
+        "tonalRamp": [
+          "#00062b",
+          "#051f58",
+          "#183c87",
+          "#2d5bb9",
+          "#4d7ee0",
+          "#78a4f8",
+          "#aecafd",
+          "#e7effe"
+        ]
+      },
+      "highlight": {
+        "role": "tertiary",
+        "displayName": "Yellow Highlighter",
+        "canonical": "#ffe45c",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2500",
+          "#4c4208",
+          "#706112",
+          "#968210",
+          "#b9a542",
+          "#daca7e",
+          "#fcf0b5"
+        ]
+      },
+      "highlight-pink": {
+        "role": "tertiary",
+        "displayName": "Pink Highlighter",
+        "canonical": "#ffc7d4",
+        "tonalRamp": [
+          "#16050a",
+          "#361c23",
+          "#59363f",
+          "#7f535e",
+          "#a2737f",
+          "#c298a2",
+          "#e2bec6",
+          "#fee8ed"
+        ]
+      },
+      "highlight-blue": {
+        "role": "tertiary",
+        "displayName": "Blue Highlighter",
+        "canonical": "#cfe3ff",
+        "tonalRamp": [
+          "#060b14",
+          "#1c2633",
+          "#364354",
+          "#526279",
+          "#73849b",
+          "#98a6bb",
+          "#becadc",
+          "#e5effd"
+        ]
+      },
+      "highlight-peach": {
+        "role": "tertiary",
+        "displayName": "Peach Highlighter",
+        "canonical": "#ffd8a8",
+        "tonalRamp": [
+          "#130900",
+          "#332107",
+          "#553d1b",
+          "#7a5b32",
+          "#9d7c52",
+          "#bca07c",
+          "#ddc5a7",
+          "#ffebd4"
+        ]
+      },
+      "ok": {
+        "role": "neutral",
+        "displayName": "Paid Green",
+        "canonical": "#2a7149",
+        "tonalRamp": [
+          "#000f05",
+          "#032d18",
+          "#194e30",
+          "#30704b",
+          "#53926b",
+          "#7fb391",
+          "#aad6b8",
+          "#d6f9e1"
+        ]
+      },
+      "ok-bg": {
+        "role": "neutral",
+        "displayName": "Paid Wash",
+        "canonical": "#e3f3e9",
+        "tonalRamp": [
+          "#080d09",
+          "#202723",
+          "#3b453f",
+          "#58655d",
+          "#79867e",
+          "#9da8a1",
+          "#c2ccc6",
+          "#e9f1ec"
+        ]
+      },
+      "warn": {
+        "role": "neutral",
+        "displayName": "Partly-Paid Amber",
+        "canonical": "#8a5300",
+        "tonalRamp": [
+          "#140800",
+          "#381e00",
+          "#5d3808",
+          "#875412",
+          "#ab763a",
+          "#c99b6a",
+          "#e8c199",
+          "#feebd8"
+        ]
+      },
+      "warn-bg": {
+        "role": "neutral",
+        "displayName": "Partly-Paid Wash",
+        "canonical": "#fff1cc",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2b2412",
+          "#4a4129",
+          "#6c6042",
+          "#8d8162",
+          "#afa489",
+          "#d1c9b2",
+          "#f5eedc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero and page-head h1 on the green band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings on the ground and result headlines."
+      },
+      "title": {
+        "displayName": "Card Title",
+        "purpose": "Index-card titles beside the red typed numeral."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text at an 18px base."
+      },
+      "label": {
+        "displayName": "Tab Label",
+        "purpose": "Divider tabs."
+      },
+      "typed": {
+        "displayName": "Typewriter",
+        "purpose": "Codes, claim numbers, amounts and pasted documents only."
+      },
+      "hand": {
+        "displayName": "Pen",
+        "purpose": "Margin notes and short asides only."
+      },
+      "stat": {
+        "displayName": "Statistic",
+        "purpose": "Sourced figures with tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(20 40 33 / 0.08), 0 10px 24px -12px rgb(20 63 52 / 0.35)",
+        "purpose": "Every index card at rest."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 2px 4px rgb(20 40 33 / 0.08), 0 18px 32px -14px rgb(20 63 52 / 0.45)",
+        "purpose": "Hovered linked cards, the front hero card, tooltips."
+      },
+      {
+        "name": "primary-press",
+        "value": "0 1px 0 #a8342d, 0 6px 14px -8px rgb(168 52 45 / 0.7)",
+        "purpose": "Red primary button only."
+      },
+      {
+        "name": "blue-ruled-line",
+        "value": "0 7px 0 -5px #cfe0f3",
+        "purpose": "The pale ruled line under the red card rule (drawing, not elevation)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #1f4fb5; outline-offset: 3px",
+        "purpose": "Every focus-visible element."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgb(31 79 181 / 0.2)",
+        "purpose": "Field focus halo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for the deal-in and button press."
+      },
+      {
+        "name": "deal-in",
+        "value": "0.6s ease-settle; from translateY(14px) rotate(-1.2deg) opacity 0",
+        "purpose": "Result cards dealt in once, staggered 60-80ms."
+      },
+      {
+        "name": "state",
+        "value": "0.15s",
+        "purpose": "Color, border and shadow changes on controls."
+      },
+      {
+        "name": "tab-lift",
+        "value": "translateY(-2px) on hover",
+        "purpose": "Glossary letter tabs."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transitions cut to 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one red action that starts the job on a screen.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Explain my claim &rarr;</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0.65rem 1.25rem;border-radius:8px;font-weight:700;line-height:1.2;font-size:18px;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;border:0;cursor:pointer;transition:background-color .15s,transform .15s cubic-bezier(0.16,1,0.3,1),box-shadow .15s;}.ds-btn:active{transform:translateY(1px);}.ds-btn:focus-visible{outline:3px solid var(--color-pen,#1f4fb5);outline-offset:3px;}.ds-btn-primary{background:var(--color-rule,#c8423a);color:#fff;box-shadow:0 1px 0 var(--color-rule-deep,#a8342d),0 6px 14px -8px rgb(168 52 45 / 0.7);}.ds-btn-primary:hover{background:var(--color-rule-deep,#a8342d);}"
+    },
+    {
+      "name": "Green Button",
+      "kind": "button",
+      "refersTo": "button-green",
+      "description": "Strong secondary action on white cards.",
+      "html": "<button class=\"ds-btn ds-btn-green\">Copy letter</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0.65rem 1.25rem;border-radius:8px;font-weight:700;line-height:1.2;font-size:18px;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;border:0;cursor:pointer;transition:background-color .15s,transform .15s cubic-bezier(0.16,1,0.3,1),box-shadow .15s;}.ds-btn:active{transform:translateY(1px);}.ds-btn:focus-visible{outline:3px solid var(--color-pen,#1f4fb5);outline-offset:3px;}.ds-btn-green{background:var(--color-enamel,#1e5b4c);color:#fff;}.ds-btn-green:hover{background:var(--color-enamel-deep,#143f34);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Outlined enamel button for low-stakes moves and resets.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">See the numbers</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0.65rem 1.25rem;border-radius:8px;font-weight:700;line-height:1.2;font-size:18px;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;border:0;cursor:pointer;transition:background-color .15s,transform .15s cubic-bezier(0.16,1,0.3,1),box-shadow .15s;}.ds-btn:active{transform:translateY(1px);}.ds-btn:focus-visible{outline:3px solid var(--color-pen,#1f4fb5);outline-offset:3px;}.ds-btn-quiet{background:#fff;color:var(--color-enamel,#1e5b4c);border:1.5px solid var(--color-enamel,#1e5b4c);}.ds-btn-quiet:hover{background:var(--color-enamel-soft,#d6e6dd);}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input with bold label and hint; pen-blue focus halo, red caret.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-label\">Claim number</span><input class=\"ds-field\" placeholder=\"e.g. 2024-118-0042\"><span class=\"ds-hint\">It's near the top of your statement.</span></label>",
+      "css": ".ds-field-wrap{display:block;max-width:22rem;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;font-size:18px;color:#1c2723;}.ds-label{display:block;font-weight:700;margin-bottom:0.35rem;}.ds-hint{display:block;font-size:0.85em;color:var(--color-ink-soft,#46554f);margin-top:0.3rem;}.ds-field{width:100%;box-sizing:border-box;border:1.5px solid #9fb2a8;background:#fff;border-radius:6px;padding:0.6rem 0.75rem;font:inherit;color:#1c2723;caret-color:var(--color-rule,#c8423a);transition:border-color .15s,box-shadow .15s;}.ds-field::placeholder{color:#66746e;}.ds-field:hover{border-color:var(--color-enamel,#1e5b4c);}.ds-field:focus{outline:none;border-color:var(--color-pen,#1f4fb5);box-shadow:0 0 0 3px rgb(31 79 181 / 0.2);}"
+    },
+    {
+      "name": "Index Card",
+      "kind": "card",
+      "refersTo": "index-card",
+      "description": "Numbered how-to card: red typed numeral, bold title, red rule with a blue ruled line beneath.",
+      "html": "<section class=\"ds-card\"><header class=\"ds-card-head\"><span class=\"ds-card-num\">2.</span><h3>What you owe</h3></header><div class=\"ds-card-body\">You owe <span class=\"ds-typed\">$1,840.00</span> for now, but don't pay it yet.</div></section>",
+      "css": ".ds-card{background:#fff;border-radius:6px;box-shadow:0 1px 2px rgb(20 40 33 / 0.08),0 10px 24px -12px rgb(20 63 52 / 0.35);max-width:26rem;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;font-size:18px;line-height:1.6;color:#1c2723;transition:box-shadow .15s;}.ds-card:hover{box-shadow:0 2px 4px rgb(20 40 33 / 0.08),0 18px 32px -14px rgb(20 63 52 / 0.45);}.ds-card-head{display:flex;align-items:baseline;gap:0.75rem;padding:1rem 1.25rem 0.625rem;border-bottom:2px solid var(--color-rule,#c8423a);box-shadow:0 7px 0 -5px var(--color-blueline,#cfe0f3);}.ds-card-head h3{margin:0;font-size:1.125rem;font-weight:700;line-height:1.15;}.ds-card-num{font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size:1.125rem;color:var(--color-rule,#c8423a);}.ds-card-body{padding:1rem 1.25rem 1.25rem;}.ds-typed{font-family:'Courier Prime','Courier New',monospace;font-weight:700;}"
+    },
+    {
+      "name": "Divider Tabs on a Card",
+      "kind": "custom",
+      "refersTo": "tab",
+      "description": "Recipe-tin divider tabs; the card under the current tab loses its top-left radius.",
+      "html": "<div class=\"ds-tabs\"><a href=\"#\" class=\"ds-tab ds-tab-mint\">Benefits</a><a href=\"#\" class=\"ds-tab ds-tab-mustard\">Claims</a><a href=\"#\" class=\"ds-tab ds-tab-salmon\">Appeals</a></div><div class=\"ds-tabcard\">Paste your statement and we'll mark it up.</div>",
+      "css": ".ds-tabs{display:flex;gap:0.25rem;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;}.ds-tab{display:inline-flex;align-items:center;gap:0.4rem;border-radius:8px 8px 0 0;padding:0.35rem 0.9rem 0.45rem;font-weight:700;font-size:15px;color:#1c2723;text-decoration:none;transition:transform .15s;}.ds-tab:hover{transform:translateY(-2px);}.ds-tab:focus-visible{outline:3px solid var(--color-pen,#1f4fb5);outline-offset:3px;}.ds-tab-mint{background:var(--color-mint,#bfe3d0);}.ds-tab-mustard{background:var(--color-mustard,#f2c75c);}.ds-tab-salmon{background:var(--color-salmon,#f2b1a4);}.ds-tabcard{background:#fff;border-radius:0 6px 6px 6px;padding:1.25rem;max-width:24rem;box-shadow:0 1px 2px rgb(20 40 33 / 0.08),0 10px 24px -12px rgb(20 63 52 / 0.35);font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;font-size:18px;color:#46554f;}"
+    },
+    {
+      "name": "Marked-Up Line with Margin Note",
+      "kind": "custom",
+      "refersTo": "hl-reason",
+      "description": "Typed paperwork with highlighter marks tied to numbered pen-blue notes; focus or hover rings the mark.",
+      "html": "<div class=\"ds-doc\"><pre class=\"ds-doc-text\">Remark: <mark tabindex=\"0\" class=\"ds-hl ds-hl-reason\">No precert<span class=\"ds-num\">1</span></mark>\nYou owe: <mark tabindex=\"0\" class=\"ds-hl ds-hl-owe\">$1,840.00<span class=\"ds-num\">2</span></mark>\nAppeal <mark tabindex=\"0\" class=\"ds-hl ds-hl-deadline\">within 180 days<span class=\"ds-num\">3</span></mark></pre><ol class=\"ds-notes\"><li><span class=\"ds-num\">1</span><span class=\"ds-hand\">No one asked your plan to OK it first. Fixable!</span></li><li><span class=\"ds-num\">2</span><span class=\"ds-hand\">Don't pay this yet.</span></li></ol></div>",
+      "css": ".ds-doc{display:grid;grid-template-columns:minmax(0,1fr) 13rem;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgb(20 40 33 / 0.08),0 10px 24px -12px rgb(20 63 52 / 0.35);max-width:34rem;}.ds-doc-text{margin:0;padding:1.25rem;font-family:'Courier Prime','Courier New',monospace;font-size:15px;line-height:1.85;color:#2c3632;white-space:pre-wrap;}.ds-hl{color:#1c2723;border-radius:2px;padding:0.05em 0.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:box-shadow .15s;}.ds-hl:hover,.ds-hl:focus-visible{outline:none;box-shadow:0 0 0 2px var(--color-pen,#1f4fb5);}.ds-hl-reason{background:linear-gradient(transparent 12%,#ffe45c 12%,#ffe45c 88%,transparent 88%);}.ds-hl-owe{background:linear-gradient(transparent 12%,#ffc7d4 12%,#ffc7d4 88%,transparent 88%);}.ds-hl-deadline{background:linear-gradient(transparent 12%,#cfe3ff 12%,#cfe3ff 88%,transparent 88%);}.ds-num{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:999px;border:1.5px solid #1f4fb5;color:#1f4fb5;font-family:'Atkinson Hyperlegible',sans-serif;font-size:0.7em;font-weight:700;vertical-align:0.15em;margin-left:0.15rem;flex-shrink:0;}.ds-notes{list-style:none;margin:0;padding:1.25rem;border-left:1px dashed #c9d5ce;display:grid;gap:1rem;align-content:start;}.ds-notes li{display:flex;gap:0.6rem;}.ds-hand{font-family:'Kalam','Segoe Print',cursive;font-size:17px;line-height:1.35;color:#1f4fb5;}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky enamel band with bold links; active link is a white pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-brand\">Plainly</a><a href=\"#\" class=\"ds-nav-link\">My benefits</a><a href=\"#\" class=\"ds-nav-link is-active\">Explain a claim</a><a href=\"#\" class=\"ds-nav-link\">Appeal letter</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:0.25rem;background:var(--color-enamel,#1e5b4c);padding:0.75rem 1rem;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;font-size:18px;}.ds-nav-brand{color:#fff;font-weight:700;font-size:1.25rem;text-decoration:none;margin-right:auto;}.ds-nav-link{display:block;border-radius:6px;padding:0.5rem 0.75rem;font-weight:700;text-decoration:none;color:#e3eee8;transition:background-color .15s,color .15s;}.ds-nav-link:hover{background:var(--color-enamel-deep,#143f34);color:#fff;}.ds-nav-link:focus-visible{outline:3px solid #fff;outline-offset:2px;}.ds-nav-link.is-active{background:#fff;color:var(--color-enamel,#1e5b4c);}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "status-chip-ok",
+      "description": "Claim status on result cards.",
+      "html": "<span class=\"ds-chip ds-chip-ok\">Paid</span> <span class=\"ds-chip ds-chip-warn\">Partly paid</span> <span class=\"ds-chip ds-chip-denied\">Denied</span> <span class=\"ds-stamp\">EXAMPLE</span>",
+      "css": ".ds-chip{display:inline-block;border-radius:999px;padding:0.25rem 0.75rem;font-weight:700;font-size:15px;font-family:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;}.ds-chip-ok{background:#e3f3e9;color:#2a7149;}.ds-chip-warn{background:#fff1cc;color:#8a5300;}.ds-chip-denied{background:#fde4e1;color:#a8342d;}.ds-stamp{display:inline-block;font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size:13px;color:#c8423a;border:1px dashed #c8423a;border-radius:4px;padding:0.1rem 0.5rem;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Family Recipe Box",
+    "overview": "Insurance paperwork is handled the way a family recipe box handles a hard dish: every answer is a short, numbered how-to card you can follow. The shell is an enamel-green tin. The work happens on crisp white index cards with a red rule under the title and a pale blue ruled line below it. Sections and letters are split by recipe-tin divider tabs in mustard, salmon, mint and pale blue. On the claim view the visitor's own paperwork comes back marked up: highlighter strokes in the typed text, tied to handwritten notes in pen-blue in the margin.\n\nThe density is calm and generous. The base text is 18px, the tap targets are at least 48px, and each card holds one idea with a number in front of it. The voice of the page is a knowledgeable friend going over your letter with a pen. The world rejects the teal, rounded-card health-app dashboard: no gradient heroes, no glassy panels, no soft pastel blobs, no pill-shaped everything.\n\nThree typefaces each have one job. Atkinson Hyperlegible carries every heading, control and sentence. Courier Prime is the typewriter: codes, claim numbers, typed amounts and pasted documents. Kalam is the pen, and appears only as margin notes and short asides.",
+    "keyCharacteristics": [
+      "Enamel-green band for the header, page heads and footer, over a pale green-grey ground.",
+      "White index cards with a red title rule and a blue ruled line, numbered in red typewriter figures.",
+      "Recipe-tin divider tabs that sit on the top-left corner of a card, which loses that corner's radius.",
+      "Highlighter marks in four kinds, each tied to a numbered pen-blue margin note.",
+      "One dealt-in motion: result cards arrive once, staggered, with a short settle.",
+      "Large type, strong contrast, a thick pen-blue focus ring on everything."
+    ],
+    "rules": [
+      {
+        "name": "The Red Rule Rule",
+        "body": "Red is the rule on the card, the number on the step and the button that starts the job. It never fills a surface larger than a button or a chart mark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stationery-Only Rule",
+        "body": "Mustard, salmon, mint and blueline appear only as tab fills (and blueline as the ruled line). Highlighter colors appear only as highlight marks and their legend. Neither family is used for backgrounds, borders or text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pen Is Blue Rule",
+        "body": "Anything handwritten, anything linked to a note, and every focus ring is pen-blue (#1f4fb5). Blue means \"a person marked this\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Hands Rule",
+        "body": "Atkinson for every word that explains or acts. Courier Prime only for what was typed by an insurer or a form: codes, amounts, claim IDs, pasted documents. Kalam only for notes a friend would write in the margin, never for headings, buttons or any sentence the visitor must rely on.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbered Card Rule",
+        "body": "A how-to card is titled with a red typewriter numeral and a period (\"1.\") followed by the bold title. Numbers mean order; unordered cards carry no number.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cards On A Tin Rule",
+        "body": "Only index cards (and tooltips, which are cards) cast shadows. Bands, tabs, fields and chips are flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every answer on an index card with the red rule and the blue ruled line, and number cards that are steps in red Courier Prime (\"1.\").",
+      "**Do** open each page with the enamel band and pull the first card 2rem up into it.",
+      "**Do** keep red (#c8423a) for the card rule, step numbers, typed codes and the single primary action on a screen.",
+      "**Do** use divider tabs for sections, letters and steps, and square off the card corner the tab sits on.",
+      "**Do** tie every highlight to a numbered pen-blue margin note, and light both up together on hover or focus.",
+      "**Do** set codes, claim numbers, amounts and pasted documents in Courier Prime, and label any sample as EXAMPLE.",
+      "**Do** deal result cards in once with the settle curve, staggered 60 to 80ms, and cut all motion under reduced motion.",
+      "**Do** keep base text at 18px, controls at least 3rem tall, and the 3px pen-blue focus ring visible on everything."
+    ],
+    "donts": [
+      "**Don't** drift toward the teal, rounded-card health-app dashboard: no gradient heroes, glass panels, pastel blobs or large soft radii (keep to 6px and 8px).",
+      "**Don't** use Kalam for headings, buttons, labels or anything the visitor must rely on; it is only for margin notes and asides.",
+      "**Don't** fill backgrounds or set text in the tab colors (mustard, salmon, mint, blueline) or the highlighter colors.",
+      "**Don't** add shadows to bands, tabs, fields or chips, and don't use hard offset shadows anywhere.",
+      "**Don't** tilt cards outside the hero stack and the deal-in settle.",
+      "**Don't** show a statistic without its linked source, or present an example claim without the EXAMPLE label."
+    ]
+  }
+}
