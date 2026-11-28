@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { Bar, BarChart, Cell, LabelList, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { IndexCard, PageHead } from "../components/ui";
 import { SOURCES, type Source } from "../data/stats";
 
@@ -18,7 +18,7 @@ function Cite({ s }: { s: Source }) {
 }
 
 function Big({ value, color = "text-ink" }: { value: string; color?: string }) {
-  return <p className={`font-typed tabular text-[3.2rem] leading-none font-bold sm:text-6xl ${color}`}>{value}</p>;
+  return <p className={`tabular text-[3.2rem] leading-none font-bold tracking-tight sm:text-6xl ${color}`}>{value}</p>;
 }
 
 /* 100 squares: how few denied claims get appealed. */
@@ -47,7 +47,7 @@ export function Numbers() {
       />
       <div className="mx-auto -mt-8 grid max-w-6xl gap-6 px-4 sm:px-6">
         {/* Row 1: denials and appeals */}
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
           <IndexCard title="Denials are common" as="div">
             <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr]">
               <div>
@@ -63,10 +63,9 @@ export function Numbers() {
             <Cite s={SOURCES.kffAca} />
           </IndexCard>
           <IndexCard title="Almost nobody appeals" as="div">
-            <Big value="<1%" />
-            <p className="mt-3">
-              Fewer than 1 in 100 denied in-network claims on HealthCare.gov plans were appealed in 2023. Most people simply pay, or
-              go without care.
+            <p className="text-lg">
+              Of those denied claims, people appealed <strong className="tabular text-3xl">fewer than 1 in 100</strong>. Most simply
+              pay, or go without care.
             </p>
             <Cite s={SOURCES.kffAca} />
           </IndexCard>
@@ -80,23 +79,11 @@ export function Numbers() {
                 Share of people who got a yes, at least in part, after pushing back. Results depend on the plan and the reason for the
                 denial.
               </p>
-              <div className="mt-6 flex items-center gap-5">
-                <div className="relative size-36 shrink-0">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie data={[{ v: 81.7 }, { v: 18.3 }]} dataKey="v" innerRadius="68%" outerRadius="100%" startAngle={90} endAngle={-270} stroke="none" isAnimationActive={false}>
-                        <Cell fill={C.enamel} />
-                        <Cell fill={C.soft} />
-                      </Pie>
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <span className="font-typed absolute inset-0 grid place-items-center text-2xl font-bold text-enamel">82%</span>
-                </div>
-                <p className="text-[0.95rem]">
-                  of appealed prior authorization denials in Medicare Advantage were overturned in whole or in part in 2023. Yet only
-                  about 12% of denials were appealed.
-                </p>
-              </div>
+              <p className="mt-4 max-w-md">
+                In Medicare Advantage, more than 8 in 10 appeals of prior authorization denials won at least in part in 2023. Yet only
+                about 12% of those denials were ever appealed.
+              </p>
+              <p className="font-hand mt-4 max-w-sm text-xl leading-snug text-pen">The people who asked usually got somewhere.</p>
             </div>
             <div className="min-w-0">
               <div className="h-56 w-full" role="img" aria-label="Bar chart. Medicare Advantage prior authorization appeals: 82% overturned. HealthCare.gov plan appeals: 44% overturned. People who disputed a medical bill: 38% had it reduced or removed.">
@@ -106,7 +93,7 @@ export function Numbers() {
                     <YAxis type="category" dataKey="short" width={150} tickLine={false} axisLine={false} tick={{ fill: C.ink, fontSize: 14, fontFamily: "Atkinson Hyperlegible" }} />
                     <Bar dataKey="value" radius={[0, 4, 4, 0]} background={{ fill: C.soft, radius: 4 }} isAnimationActive={false}>
                       {SUCCESS.map((d) => <Cell key={d.name} fill={d.fill} />)}
-                      <LabelList dataKey="value" position="right" formatter={(v: unknown) => `${v}%`} style={{ fill: C.ink, fontFamily: "Courier Prime", fontWeight: 700, fontSize: 16 }} />
+                      <LabelList dataKey="value" position="right" formatter={(v: unknown) => `${v}%`} style={{ fill: C.ink, fontFamily: "Atkinson Hyperlegible", fontWeight: 700, fontSize: 16 }} />
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
@@ -125,29 +112,51 @@ export function Numbers() {
           </div>
         </IndexCard>
 
-        {/* Row 3: knowledge and money */}
-        <div className="grid gap-6 md:grid-cols-3">
-          <IndexCard title="Most don't know their rights" as="div">
-            <Big value="69%" color="text-rule-deep" />
-            <p className="mt-3">of people with a denied claim didn't know they had a legal right to appeal. 85% never filed a formal appeal.</p>
-            <Cite s={SOURCES.kffSurvey} />
+        {/* Row 3: the money question, told as prose with the figures inline */}
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <IndexCard title="How much do people overpay?" as="div">
+            <div className="max-w-[62ch] space-y-4 text-[1.05rem]">
+              <p>
+                Honestly, no one knows the exact total. There's no reliable national count of money people paid that they didn't
+                owe, and we won't make one up. Here's what the research does show.
+              </p>
+              <p>
+                People in the US owed at least <strong className="tabular text-2xl text-rule-deep">$220 billion</strong> in medical
+                debt at the end of 2021, and about 20 million adults owed some of it.
+              </p>
+              <p>
+                Mistakes are part of the problem. Estimates of how many bills or claims contain an error range from about{" "}
+                <strong className="tabular">7%</strong> (American Medical Association claim data, 2013) to{" "}
+                <strong className="tabular">80%</strong> (an industry estimate from billing advocates, who are paid to find errors).
+                Every estimate says it's worth checking yours.
+              </p>
+              <p>
+                And many people pay without knowing they could push back:{" "}
+                <strong className="tabular text-2xl text-rule-deep">69%</strong> of people with a denied claim didn't know they had a
+                legal right to appeal, and 85% never filed one.
+              </p>
+            </div>
+            <div className="grid gap-x-6 sm:grid-cols-2">
+              <Cite s={SOURCES.kffDebt} />
+              <Cite s={SOURCES.kffSurvey} />
+            </div>
           </IndexCard>
-          <IndexCard title="What's at stake" as="div">
-            <Big value="$220B" />
-            <p className="mt-3">That's at least how much medical debt people in the US owed at the end of 2021. About 20 million adults owe some.</p>
-            <Cite s={SOURCES.kffDebt} />
-          </IndexCard>
-          <IndexCard title="Billing mistakes happen" as="div">
-            <p className="font-typed text-4xl leading-tight font-bold">7% to 80%</p>
-            <p className="mt-3">
-              Estimates of how many medical bills or claims contain an error vary widely, depending on who's counting and how. There's
-              no single trusted number, but every estimate says it's worth checking yours.
-            </p>
-            <p className="mt-4 border-t border-dashed border-line pt-3 text-[0.8rem] text-ink-soft">
-              The low end comes from American Medical Association claim data (2013). The high end is an industry estimate from medical
-              billing advocates, who are paid to find errors.
-            </p>
-          </IndexCard>
+          <div className="grid content-start gap-4">
+            <span className="tab self-start bg-mustard">Check your own</span>
+            <div className="index-card -mt-4 rounded-tl-none p-6">
+              <p className="text-lg font-bold">The surest way to know if you overpaid is to check your own paperwork.</p>
+              <ul className="mt-4 grid gap-3">
+                <li>
+                  <Link to="/claim" className="font-bold text-enamel underline">Explain a claim</Link>
+                  <span className="block text-[0.95rem] text-ink-soft">We'll flag duplicates, surprise bills and preventive care that should have been free.</span>
+                </li>
+                <li>
+                  <Link to="/benefits" className="font-bold text-enamel underline">Work out what you should owe</Link>
+                  <span className="block text-[0.95rem] text-ink-soft">Compare the calculator's answer with what you were billed.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
 
         <div className="index-card flex flex-wrap items-center justify-between gap-5 bg-white p-6 sm:p-8">

@@ -125,15 +125,18 @@ function CodeLookup() {
         Codes like CO-50 appear on your EOB to explain a decision. <strong>CO</strong> usually means the provider can't bill you
         for it. <strong>PR</strong> means it's your share.
       </p>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[22rem_1fr]">
-        <div>
+      <div className="mt-6 grid gap-6">
+        <div className="grid gap-4 lg:grid-cols-[22rem_1fr] lg:items-start">
+          <div>
           <label htmlFor="code-q" className="label">Type a code</label>
           <div className="relative">
             <Search aria-hidden="true" className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-ink-soft" />
             <input id="code-q" className="field font-typed pl-10 uppercase" placeholder="CO-197" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div aria-live="polite" className="mt-4">
-            {q && !hit && <p className="text-ink-soft">We don't have that code in our list. Paste your statement above and we'll explain it.</p>}
+          </div>
+          <div aria-live="polite">
+            {!q && <p className="font-hand pt-8 text-xl text-pen">Type a code, or tap one in the table below.</p>}
+            {q && !hit && <p className="pt-8 text-ink-soft">We don't have that code in our list. Paste your statement above and we'll explain it.</p>}
             {hit && (
               <IndexCard title={hit.short} aside={<span className="font-typed font-bold text-rule">{hit.code}</span>} as="div" className="deal-in">
                 <p>{hit.plain}</p>
@@ -143,7 +146,7 @@ function CodeLookup() {
           </div>
         </div>
         <div className="index-card min-w-0 overflow-hidden">
-          <div className="max-h-[26rem] overflow-y-auto">
+          <div className="overflow-x-auto">
             <table className="w-full text-left text-[0.92rem]">
               <caption className="sr-only">Common denial and remark codes</caption>
               <thead className="sticky top-0 bg-white">

@@ -5,35 +5,29 @@ import { SOURCES } from "../data/stats";
 
 function HeroStack() {
   return (
-    <div className="relative mx-auto w-full max-w-[30rem] pt-3 pb-6 text-ink" aria-hidden="true">
-      {/* back cards */}
-      <div className="index-card absolute inset-x-6 top-0 bottom-2 rotate-[4deg]">
-        <div className="card-rule px-5 pt-4 pb-2 font-bold">3. Send your appeal</div>
+    <div className="relative mx-auto w-full max-w-[30rem] pt-16 pb-4 text-ink" aria-hidden="true">
+      {/* back cards, fanned up and out so their titles read */}
+      <div className="index-card absolute top-0 right-0 left-8 h-40 rotate-[3.5deg]">
+        <div className="card-rule px-5 pt-3 pb-2 text-right font-bold">3. Send your appeal</div>
       </div>
-      <div className="index-card absolute inset-x-3 top-1 bottom-4 -rotate-[2.5deg]">
-        <div className="card-rule px-5 pt-4 pb-2 font-bold">2. What you owe</div>
+      <div className="index-card absolute top-7 right-6 left-0 h-40 -rotate-[2.5deg]">
+        <div className="card-rule px-5 pt-3 pb-2 font-bold">2. What you owe</div>
       </div>
       {/* front card: a marked-up EOB line */}
-      <div className="index-card relative mt-10 rotate-[0.6deg] shadow-[var(--shadow-card-lift)]">
-        <div className="card-rule flex items-baseline justify-between px-5 pt-4 pb-2">
+      <div className="index-card relative rotate-[0.6deg] shadow-[var(--shadow-card-lift)]">
+        <div className="card-rule flex items-baseline justify-between gap-3 px-5 pt-4 pb-2">
           <span className="font-bold">1. What happened</span>
           <span className="font-typed text-xs font-bold text-rule">EXAMPLE · CO-197</span>
         </div>
-        <div className="grid grid-cols-[1fr_7.5rem] gap-3 px-4 py-4 sm:grid-cols-[1fr_8.5rem] sm:px-5">
-          <div className="font-typed min-w-0 text-[0.74rem] leading-[1.9] text-[#2c3632] sm:text-[0.78rem]">
-            <div>Service: MRI lumbar spine</div>
+        <div className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_8.5rem]">
+          <div className="font-typed min-w-0 text-[0.78rem] leading-[1.9] whitespace-nowrap text-[#2c3632]">
+            <div>Service: MRI, lower back</div>
             <div>Billed: $1,840.00</div>
-            <div>
-              Remark: <span className="hl hl-reason">Precertification absent</span>
-            </div>
-            <div>
-              Patient resp.: <span className="hl hl-owe">$1,840.00</span>
-            </div>
-            <div>
-              Appeal <span className="hl hl-deadline">within 180 days</span>
-            </div>
+            <div>Remark: <span className="hl hl-reason">No precert</span></div>
+            <div>You owe: <span className="hl hl-owe">$1,840.00</span></div>
+            <div>Appeal <span className="hl hl-deadline">within 180 days</span></div>
           </div>
-          <div className="grid content-start gap-3 border-l border-dashed border-line pl-3">
+          <div className="grid content-start gap-2 border-t border-dashed border-line pt-3 sm:gap-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
             <p className="font-hand text-[0.95rem] leading-snug text-pen">No one asked your plan to OK it first. Fixable!</p>
             <p className="font-hand text-[0.95rem] leading-snug text-pen">Don't pay this yet.</p>
           </div>
@@ -162,13 +156,13 @@ export function Home() {
           <dl className="grid gap-6 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <div className="border-t-2 border-rule pt-3">
               <dt className="sr-only">Denied claims appealed</dt>
-              <dd className="font-typed text-5xl font-bold text-ink">&lt;1%</dd>
+              <dd className="tabular text-5xl font-bold tracking-tight text-ink">&lt;1%</dd>
               <dd className="mt-2 text-ink-soft">of denied in-network claims on HealthCare.gov plans were appealed in 2023.</dd>
               <dd className="mt-2 text-xs text-ink-soft"><a className="underline" href={SOURCES.kffAca.url} target="_blank" rel="noreferrer">Source: KFF</a></dd>
             </div>
             <div className="border-t-2 border-enamel pt-3">
               <dt className="sr-only">Medicare Advantage appeals overturned</dt>
-              <dd className="font-typed text-5xl font-bold text-enamel">82%</dd>
+              <dd className="tabular text-5xl font-bold tracking-tight text-enamel">82%</dd>
               <dd className="mt-2 text-ink-soft">of appealed Medicare Advantage prior authorization denials were overturned in whole or in part (2023).</dd>
               <dd className="mt-2 text-xs text-ink-soft"><a className="underline" href={SOURCES.kffMa.url} target="_blank" rel="noreferrer">Source: KFF</a></dd>
             </div>
