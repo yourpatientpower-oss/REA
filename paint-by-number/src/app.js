@@ -62,6 +62,32 @@
     homeView();
   }
   const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+
+  // ---------- full screen ----------
+  const FS_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FS_OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const root = document.documentElement;
+  const fsOK = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function fsButtons() {
+    document.querySelectorAll('.fs-btn').forEach(b => {
+      b.hidden = !fsOK();
+      b.querySelector('.fsi').innerHTML = fsOn() ? FS_OUT : FS_IN;
+      const short = b.classList.contains('tool'); b.querySelector('.fsl').textContent = fsOn() ? (short ? 'Exit full' : 'Exit full screen') : (short ? 'Full' : 'Full screen');
+      b.setAttribute('aria-pressed', fsOn());
+    });
+  }
+  function toggleFS(onFail) {
+    const fail = () => onFail && onFail();
+    try {
+      const r = fsOn() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+                       : (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (r && r.catch) r.catch(fail);
+    } catch (e) { fail(); }
+  }
+  document.addEventListener('fullscreenchange', fsButtons);
+  document.addEventListener('webkitfullscreenchange', fsButtons);
+  const fsBtnHTML = cls => `<button class="${cls} fs-btn" type="button" hidden><span class="fsi">${FS_IN}</span><small class="fsl">Full screen</small></button>`;
   window.addEventListener('hashchange', route);
 
   // ---------- home ----------
@@ -80,6 +106,7 @@
     }
     app.innerHTML = `
       <header class="hero"><div class="wrap">
+        <div class="herotools">${fsBtnHTML("btn homefs")}</div>
         <div class="floaters" aria-hidden="true">${['#e86f86', '#f5cd3d', '#c4aee6', '#5ec4e0', '#f4a1b8', '#5ea85a', '#ee8732', '#e86f86'].map((c, k) => `<i style="--c:${c};--x:${8 + k * 12}%;--d:${(k * 1.3) % 7}s;--s:${.7 + (k % 3) * .25}"></i>`).join('')}</div>
         <p class="dedic"><span class="write">Made for Mommy</span><svg class="swash" viewBox="0 0 400 30" aria-hidden="true"><path d="M6 20 C 90 6, 180 28, 260 14 S 370 8, 394 18"/></svg></p>
         <h1>A Year of Color</h1>
@@ -109,6 +136,7 @@
     let mi = 0;
     const next = () => { if (mi >= MONTHS.length || !document.querySelector('[data-cover]')) return; const el = document.querySelector(`[data-cover="${mi}"]`); const m = MONTHS[mi]; if (el) el.innerHTML = picSVG(getPic(m, m.cover), null, true, 'cv' + mi); mi++; requestAnimationFrame(next); };
     requestAnimationFrame(next);
+    fsButtons(); app.querySelector('.homefs').onclick = e => toggleFS(() => { e.currentTarget.querySelector('.fsl').textContent = 'Not available here'; });
     window.scrollTo(0, 0);
   }
 
@@ -164,6 +192,7 @@
             <button class="tool" id="zout" title="Zoom out"><span aria-hidden="true">−</span><small>Out</small></button>
             <button class="tool" id="zin" title="Zoom in"><span aria-hidden="true">+</span><small>In</small></button>
             <button class="tool" id="fit" title="Whole picture"><span aria-hidden="true">⤢</span><small>Whole</small></button>
+            ${fsBtnHTML('tool')}
             <button class="tool hint-tog" id="hints" title="Turn hints on or off" aria-pressed="true"><span aria-hidden="true">✦</span><small id="hintlbl">Hints on</small></button>
             <button class="tool" id="reset" title="Start over"><span aria-hidden="true">⟲</span><small>Restart</small></button>
           </div>
@@ -314,6 +343,7 @@
         <div class="row"><a class="btn" href="#${m.key}">Back to ${m.name}</a><a class="btn primary" href="#${picId(nm, ni)}">Next picture →</a></div></div>`;
     }
 
+    fsButtons(); app.querySelector('.paint .fs-btn').onclick = () => toggleFS(() => toast('Full screen isn\'t available here. Try adding the page to your Home Screen.'));
     showHints(); select(sel, true); apply();
     P = { cleanup() { window.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', vis); try { lock && lock.release(); } catch (e) {} cancelAnimationFrame(anim); } };
     if (state.done[pic.id]) setTimeout(() => toast('You finished this one! Tap Restart to paint it again.', 'good'), 300);
