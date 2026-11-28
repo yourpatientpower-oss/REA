@@ -25,3 +25,23 @@ out = root / 'dist'; out.mkdir(exist_ok=True)
 (out / 'workbook.html').write_text(head + body)
 (out / 'A-Year-of-Color.html').write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + home_icon + head + '</head><body>\n' + body + '</body></html>\n')
 print('built', len(head + body) // 1024, 'KB')
+
+# GitHub Pages site (served from /docs at the repository root)
+import json, shutil
+site = root.parent / 'docs'; site.mkdir(exist_ok=True)
+for n in (180, 192, 512): shutil.copy(root / 'icon' / f'icon-{n}.png', site / f'icon-{n}.png')
+(site / '.nojekyll').write_text('')
+(site / 'manifest.json').write_text(json.dumps({
+  'name': 'A Year of Color', 'short_name': 'Year of Color', 'start_url': './', 'scope': './', 'display': 'standalone',
+  'background_color': '#f6f3fa', 'theme_color': '#f6f3fa',
+  'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, indent=2))
+site_icon = '''<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="A Year of Color">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f3fa">
+'''
+(site / 'index.html').write_text('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + site_icon + head + '</head><body>\n' + body + '</body></html>\n')
+print('site', site)
