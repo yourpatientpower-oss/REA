@@ -12,6 +12,9 @@ export async function askHelper<T extends AiRequest["task"]>(
   req: Extract<AiRequest, { task: T }>,
   signal?: AbortSignal,
 ): Promise<ResultFor<T>> {
+  if (import.meta.env.VITE_PREVIEW) {
+    throw new HelperError("This is a preview, so the AI helper is switched off. It works once the site is deployed with an API key.");
+  }
   let res: Response;
   try {
     res = await fetch("/api/ai", {

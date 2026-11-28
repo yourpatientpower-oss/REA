@@ -1,5 +1,8 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { PreviewRouter } from "./PreviewRouter";
+
+const Router = import.meta.env.VITE_PREVIEW ? PreviewRouter : BrowserRouter;
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Benefits } from "./pages/Benefits";
@@ -11,7 +14,7 @@ import { About, NotFound } from "./pages/About";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -24,6 +27,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
