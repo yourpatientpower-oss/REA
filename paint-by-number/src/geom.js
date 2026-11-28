@@ -13,7 +13,7 @@ const COLORS = {
 const ORDER = Object.keys(COLORS);
 
 let SH = [], CLIPS = [], CLIPSTACK = [], M = [1,0,0,1,0,0], MS = [];
-let rnd = Math.random;
+let rnd = Math.random, PSTYLE = 'glass';
 function seed(str) {
   let h = 1779033703 ^ str.length;
   for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }

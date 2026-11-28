@@ -58,7 +58,7 @@ function sband(top, bot) { // smooth band
 }
 
 // ---------- backgrounds ----------
-function solid(c) { F(rect(-20, -20, 1040, 1040), c); }
+function solid(c) { PSTYLE = 'soft'; F(rect(-20, -20, 1040, 1040), c); }
 function sunburst(cx, cy, o) {
   const rings = o.rings, segs = o.segs, cols = o.cols;
   for (let j = rings.length - 1; j >= 0; j--) {

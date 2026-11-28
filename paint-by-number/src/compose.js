@@ -3,15 +3,17 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const kn = (a, b, k) => Math.round(lerp(a, b, k));
 // stained-glass sunburst behind a centerpiece. pairs: [['lemon','yellow'], ['sky','ice'], ...]
 function burstBg(cx, cy, pairs, k, o = {}) {
+  PSTYLE = 'glass';
   const nr = kn(2, 4, k) + (o.extra || 0), radii = [o.r0 ?? 130];
   for (let i = 1; i < nr; i++) radii.push(radii[i - 1] + (o.step ?? lerp(240, 150, k)));
   const segs = radii.map((r, i) => i === 0 && o.solidCenter ? 1 : kn(8, 12, k) + i * kn(2, 6, k));
   sunburst(cx, cy, { rings: radii, segs, cols: radii.map((r, i) => cyc(pairs, i)), rot: o.rot });
 }
-const mosaicBg = (cols, k, box) => mosaic(...(box || [0, 0, 1000, 1000]), kn(3, 7, k), cols, { min: lerp(190, 85, k) });
+const mosaicBg = (cols, k, box) => (PSTYLE = 'glass', mosaic)(...(box || [0, 0, 1000, 1000]), kn(3, 7, k), cols, { min: lerp(190, 85, k) });
 const frameK = (cols, k, gem, o = {}) => frame(Object.assign({ cols, n: kn(3, 8, k), gem }, o));
 function dotsBg(c, dotFn, n, minD, avoid) { solid(c); scatter(n, minD, (x, y, i) => dotFn(x, y, i), avoid); }
 function skyScene(o) {
+  PSTYLE = 'soft';
   F(rect(-20, -20, 1040, 1040), o.sky || 'sky');
   if (o.rings) sunsetRings(o.rings[0], o.rings[1], o.rings[2], o.rings[3]);
   if (o.sun) sun(o.sun[0], o.sun[1], o.sun[2], o.sun[3] || 'yellow', o.sun[4], o.sun[5]);

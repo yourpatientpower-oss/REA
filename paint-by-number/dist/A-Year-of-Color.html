@@ -169,7 +169,7 @@ const COLORS = {
 const ORDER = Object.keys(COLORS);
 
 let SH = [], CLIPS = [], CLIPSTACK = [], M = [1,0,0,1,0,0], MS = [];
-let rnd = Math.random;
+let rnd = Math.random, PSTYLE = 'glass';
 function seed(str) {
   let h = 1779033703 ^ str.length;
   for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
@@ -341,7 +341,7 @@ function sband(top, bot) { // smooth band
 }
 
 // ---------- backgrounds ----------
-function solid(c) { F(rect(-20, -20, 1040, 1040), c); }
+function solid(c) { PSTYLE = 'soft'; F(rect(-20, -20, 1040, 1040), c); }
 function sunburst(cx, cy, o) {
   const rings = o.rings, segs = o.segs, cols = o.cols;
   for (let j = rings.length - 1; j >= 0; j--) {
@@ -1337,20 +1337,125 @@ function quiltBlock(x, y, s, type, c1, c2, c3) {
   else { F(rect(x, y, s, s), c1); F(poly([[x, y], [x + h, y + h], [x, y + s]]), c2); F(poly([[x + s, y], [x + h, y + h], [x + s, y + s]]), c2); }
 }
 
+// ---------- More animals ----------
+function fox(o = {}) {
+  const c = o.c || 'orange', d = o.dark || 'rust';
+  const tail = tube([[30, 96], [104, 84], [134, 20], [112, -40]], 56, 30);
+  filled(tail, c, () => F(circ(112, -46, 34), 'snow'));
+  F(smooth([[-52, 104], [-62, 30], [-32, -30], [32, -30], [62, 30], [52, 104]]), c);
+  F(smooth([[-24, 100], [-30, 20], [0, -24], [30, 20], [24, 100]]), 'cream');
+  F(rrect(-44, 70, 24, 40, 10), d); F(rrect(20, 70, 24, 40, 10), d);
+  [1, -1].forEach(s => at(0, 0, [s, 1], () => { F(poly([[22, -92], [52, -150], [62, -84]]), c); F(poly([[32, -96], [52, -134], [56, -92]]), 'chocolate'); }));
+  F(smooth([[-66, -92], [0, -116], [66, -92], [54, -52], [0, -18], [-54, -52]]), c);
+  [1, -1].forEach(s => at(0, 0, [s, 1], () => F(smooth([[60, -78], [36, -48], [0, -20], [22, -58]]), 'snow')));
+  F(ell(-24, -72, 7, 9), 'black'); F(ell(24, -72, 7, 9), 'black'); F(ell(0, -26, 10, 7), 'black');
+}
+function squirrel(c = 'caramel') {
+  const tail = smooth([[-20, 84], [-96, 64], [-128, -20], [-104, -112], [-50, -134], [-18, -96], [-52, -62], [-62, 0], [-20, 44]]);
+  filled(tail, c, () => F(smooth(shrink([[-20, 84], [-96, 64], [-128, -20], [-104, -112], [-50, -134], [-18, -96], [-52, -62], [-62, 0], [-20, 44]], .6, [-70, -20])), 'tan'));
+  F(ell(14, 40, 50, 62), c); F(ell(28, 52, 26, 42), 'cream');
+  F(poly([[14, -70], [20, -104], [40, -72]]), c);
+  F(circ(36, -38, 40), c); F(circ(52, -46, 6), 'black'); F(circ(76, -30, 6), 'chocolate');
+  F(ell(20, 104, 34, 10), c); at(52, 16, .38, () => acorn());
+}
+function puppy(o = {}) {
+  const c = o.c || 'tan', e = o.ear || 'brown', sp = o.spot || 'brown';
+  F(smooth([[-54, 104], [-64, 30], [-40, -20], [40, -20], [64, 30], [54, 104]]), c);
+  F(ell(0, 60, 30, 40), o.chest || 'cream');
+  F(ell(-30, 104, 22, 12), c); F(ell(30, 104, 22, 12), c);
+  if (o.collar !== false) { F(tube([[-40, -14], [0, -2], [40, -14]], 14), o.collar || 'red'); F(circ(0, 10, 10), 'gold'); }
+  F(ell(0, -66, 60, 52), c);
+  F(circ(24, -74, 18), sp);
+  [1, -1].forEach(s => at(0, 0, [s, 1], () => F(smooth([[48, -104], [76, -86], [80, -20], [62, -10], [44, -60]]), e)));
+  F(ell(0, -44, 30, 22), o.muzzle || 'cream');
+  F(circ(-22, -76, 7), 'black'); F(circ(22, -76, 7), 'black'); F(ell(0, -54, 12, 8), 'black');
+  F(smooth([[-10, -32], [10, -32], [8, -14], [0, -10], [-8, -14]]), 'pink');
+  if (o.hat) { F(smooth([[-56, -100], [0, -152], [70, -136], [86, -100], [56, -104]]), o.hat); F(circ(90, -100, 14), 'snow'); F(rrect(-62, -112, 124, 22, 11), 'snow'); }
+  if (o.bandana) F(poly([[-44, -14], [44, -14], [0, 40]]), o.bandana);
+}
+function frog(c = 'green', b = 'lime') {
+  F(ell(-62, 70, 40, 22), c); F(ell(62, 70, 40, 22), c);
+  F(ell(0, 20, 84, 70), c); F(ell(0, 40, 54, 44), b);
+  [-40, 40].forEach(x => { F(circ(x, -46, 30), c); F(circ(x, -48, 20), 'snow'); F(circ(x, -46, 10), 'black'); });
+  L(arcLine(0, -6, 40, 20, 160), 3);
+  F(circ(-46, 2, 8), 'pink'); F(circ(46, 2, 8), 'pink');
+  [-1, 1].forEach(s => F(ell(s * 40, 92, 20, 10), c));
+}
+function duck(o = {}) {
+  const c = o.c || 'snow', w = o.wing || 'silver';
+  F(poly([[-72, -10], [-108, -34], [-92, 6]]), c);
+  F(smooth([[-80, 0], [-50, -34], [20, -30], [70, -10], [70, 30], [30, 54], [-40, 50], [-80, 30]]), c);
+  F(smooth([[-50, 0], [-10, -16], [30, 0], [10, 26], [-40, 24]]), w);
+  F(circ(52, -58, 32), o.head || c);
+  F(smooth([[76, -60], [110, -54], [112, -42], [78, -42]]), 'orange');
+  F(circ(60, -66, 6), 'black');
+  if (o.water) F(sband(waves(36, 6, 2, 0, -120, 130), waves(70, 6, 2, 0, -120, 130)), o.water);
+}
+function hedgehog(c = 'brown', face = 'tan') {
+  const pts = []; for (let i = 0; i <= 16; i++) { const a = 180 + i * 180 / 16; pts.push(pol(i % 2 ? 100 : 76, a, 0, 30)); }
+  F(poly([[-100, 40], ...pts, [100, 40]]), c);
+  const pts2 = []; for (let i = 0; i <= 12; i++) { const a = 180 + i * 180 / 12; pts2.push(pol(i % 2 ? 72 : 54, a + 7, 0, 30)); }
+  F(poly([[-70, 40], ...pts2, [70, 40]]), o_sh());
+  function o_sh() { return 'chocolate'; }
+  F(smooth([[30, 50], [40, -10], [80, -4], [124, 26], [116, 44], [60, 56]]), face);
+  F(circ(126, 32, 9), 'black'); F(circ(78, 14, 6), 'black');
+  F(ell(-60, 52, 18, 9), face); F(ell(40, 58, 18, 9), face);
+}
+function polarBear(o = {}) {
+  const c = o.c || 'snow';
+  F(circ(-50, -86, 20), c); F(circ(50, -86, 20), c); F(circ(-50, -86, 10), 'silver'); F(circ(50, -86, 10), 'silver');
+  F(ell(0, 40, 76, 72), c); F(ell(-40, 104, 30, 16), c); F(ell(40, 104, 30, 16), c);
+  F(ell(-62, 30, 22, 40), c); F(ell(62, 30, 22, 40), c);
+  F(circ(0, -50, 58), c); F(ell(0, -30, 28, 20), o.muzzle || 'ice');
+  F(circ(-22, -60, 6), 'black'); F(circ(22, -60, 6), 'black'); F(ell(0, -38, 10, 7), 'black');
+  if (o.scarf) { F(tube([[-50, -6], [0, 8], [50, -6]], 18), o.scarf); F(poly([[20, 0], [40, 0], [46, 50], [26, 50]]), o.scarf); }
+}
+function flamingo(c = 'pink', c2 = 'rose') {
+  L(polyline([[0, 50], [-4, 160]]), 4); L(polyline([[10, 48], [30, 100], [6, 110]]), 4);
+  F(smooth([[-70, 10], [-30, -30], [40, -30], [60, 0], [30, 50], [-30, 50]]), c);
+  F(smooth([[-50, 0], [-10, -20], [30, -10], [10, 20], [-30, 24]]), c2);
+  F(tube([[40, -10], [60, -60], [30, -110], [40, -150]], 18, 14), c);
+  F(circ(48, -156, 20), c); F(smooth([[62, -160], [90, -150], [86, -126], [70, -140]]), 'charcoal'); F(circ(46, -162, 4), 'black');
+}
+function peacock(o = {}) {
+  const n = o.n || 11, cols = o.cols || ['teal', 'green'];
+  for (let i = 0; i < n; i++) { const a = -180 + i * 180 / (n - 1); const [x, y] = pol(170, a, 0, 40);
+    F(leafP(0, 40, x, y, 44, .9), cyc(cols, i));
+    const [ex, ey] = pol(130, a, 0, 40); F(ell(ex, ey, 22, 22), 'gold'); F(circ(ex, ey, 14), 'blue'); F(circ(ex, ey, 7), 'navy'); }
+  F(smooth([[-30, 120], [-36, 40], [-10, -40], [10, -40], [36, 40], [30, 120]]), 'royal');
+  F(circ(0, -60, 26), 'royal'); F(circ(-8, -64, 5), 'black'); F(poly([[-22, -60], [-40, -54], [-22, -50]]), 'gold');
+  [-10, 0, 10].forEach(x => { L(polyline([[x * .6, -84], [x, -110]]), 2); F(circ(x, -114, 5), 'teal'); });
+}
+function dolphin(c = 'blue', b = 'sky') {
+  const body = smooth([[-120, 30], [-60, -30], [20, -50], [90, -36], [130, -20], [96, -6], [40, 10], [-40, 40], [-100, 50]]);
+  F(poly([[-110, 36], [-160, 10], [-150, 40], [-160, 70]]), c);
+  F(smooth([[-10, -40], [0, -90], [30, -46]]), c);
+  filled(body, c, () => F(sband([[-140, 40], [0, 0], [140, -10]], [[-140, 80], [0, 60], [140, 40]]), b));
+  F(smooth([[-10, 20], [10, 60], [30, 16]]), c); F(circ(80, -30, 5), 'black');
+}
+function swan(c = 'snow', w = 'ice') {
+  F(smooth([[-90, 20], [-60, -20], [20, -20], [70, 0], [60, 40], [-60, 44]]), c);
+  F(smooth([[-70, 10], [-20, -40], [30, -20], [0, 20], [-50, 26]]), w);
+  F(tube([[50, 0], [30, -50], [50, -100], [70, -118]], 22, 16), c);
+  F(circ(70, -122, 18), c); F(poly([[86, -126], [112, -118], [86, -112]]), 'orange'); F(circ(74, -128, 4), 'black');
+}
+
 // ---------- composition helpers ----------
 const lerp = (a, b, k) => a + (b - a) * k;
 const kn = (a, b, k) => Math.round(lerp(a, b, k));
 // stained-glass sunburst behind a centerpiece. pairs: [['lemon','yellow'], ['sky','ice'], ...]
 function burstBg(cx, cy, pairs, k, o = {}) {
+  PSTYLE = 'glass';
   const nr = kn(2, 4, k) + (o.extra || 0), radii = [o.r0 ?? 130];
   for (let i = 1; i < nr; i++) radii.push(radii[i - 1] + (o.step ?? lerp(240, 150, k)));
   const segs = radii.map((r, i) => i === 0 && o.solidCenter ? 1 : kn(8, 12, k) + i * kn(2, 6, k));
   sunburst(cx, cy, { rings: radii, segs, cols: radii.map((r, i) => cyc(pairs, i)), rot: o.rot });
 }
-const mosaicBg = (cols, k, box) => mosaic(...(box || [0, 0, 1000, 1000]), kn(3, 7, k), cols, { min: lerp(190, 85, k) });
+const mosaicBg = (cols, k, box) => (PSTYLE = 'glass', mosaic)(...(box || [0, 0, 1000, 1000]), kn(3, 7, k), cols, { min: lerp(190, 85, k) });
 const frameK = (cols, k, gem, o = {}) => frame(Object.assign({ cols, n: kn(3, 8, k), gem }, o));
 function dotsBg(c, dotFn, n, minD, avoid) { solid(c); scatter(n, minD, (x, y, i) => dotFn(x, y, i), avoid); }
 function skyScene(o) {
+  PSTYLE = 'soft';
   F(rect(-20, -20, 1040, 1040), o.sky || 'sky');
   if (o.rings) sunsetRings(o.rings[0], o.rings[1], o.rings[2], o.rings[3]);
   if (o.sun) sun(o.sun[0], o.sun[1], o.sun[2], o.sun[3] || 'yellow', o.sun[4], o.sun[5]);
@@ -1426,10 +1531,10 @@ MONTHS.push({ key: 'jan', name: 'January', theme: 'New Year & Winter', cover: 4,
   ['Midnight Clock', k => { burstBg(500, 500, [['navy'], ['midnight', 'navy']], k, { r0: 290, solidCenter: true }); at(500, 500, 3.2, () => clockFace()); frameK(['gold', 'mustard'], k); }],
   ['Cozy Cocoa', k => { mosaicBg(['lilac', 'lavender', 'pink'], k); at(500, 560, 3.2, () => mug('red', { band: 'snow', heart: 'red' })); frameK(['red', 'crimson'], k, 'snow'); }],
   ['Cardinal in the Snow', k => { skyScene({ sky: 'ice', hills: [[800, 'snow', 26]] }); branch([[-40, 640], [300, 600], [650, 560], [1040, 520]], 40); at(840, 520, 1, () => holly(0, 0, 1)); at(470, 470, 2.4, () => cardinal()); snowfall(6, (x, y) => x > 230 && x < 760 && y > 250, [80, 80, 920, 460]); frameK(['silver', 'snow'], k, 'red'); }],
-  ['Party Hats', k => { burstBg(500, 900, [['lemon', 'yellow'], ['pink', 'blush']], k, { rot: 180 }); [[260, 520, 'purple', 'yellow', -15], [500, 440, 'teal', 'pink', 0], [740, 520, 'red', 'lemon', 15]].forEach(([x, y, a, b, r]) => at(x, y, 1.7, r, () => partyHat(a, b))); frameK(['purple', 'violet'], k, 'gold'); }],
+  ['Polar Bear Family', k => { skyScene({ sky: 'sky', clouds: [[220, 170, 110], [800, 220, 90]], hills: [[600, 'ice', 30], [760, 'snow', 26]] }); at(380, 600, 2.2, () => polarBear({ scarf: 'red' })); at(700, 720, 1.3, () => polarBear({ scarf: 'blue' })); snowfall(kn(2, 4, k), (x, y) => y > 330, [80, 80, 920, 300]); frameK(['blue', 'sky'], k, 'snow'); }],
   ['Penguin Pals', k => { burstBg(500, 300, [['ice', 'sky'], ['aqua', 'sky']], k); snowHill(780); at(340, 600, 2, () => penguin({ scarf: 'red' })); at(660, 620, 1.8, () => penguin({ hat: 'blue', scarf: 'blue' })); frameK(['navy', 'blue'], k, 'snow'); }],
   ['Warm Mittens', k => { mosaicBg(['sky', 'ice', 'lavender'], k); L(curve([[60, 200], [500, 330], [940, 200]]), 4); at(330, 520, 2.2, -10, () => mitten('red', 'snow', 'snow')); at(670, 520, [-2.2, 2.2], -10, () => mitten('green', 'snow', 'red')); frameK(['red', 'green'], k, 'snow'); }],
-  ['New Year Toast', k => { solid('midnight'); at(250, 260, 1.2, () => firework(['gold', 'pink', 'aqua'], kn(8, 12, k))); at(760, 240, 1, () => firework(['lemon', 'violet', 'red'], kn(8, 12, k))); at(400, 620, 2.6, -14, () => champagne()); at(600, 620, 2.6, 14, () => champagne()); frameK(['gold', 'mustard'], k, 'snow'); }],
+  ['Fox in the Snow', k => { skyScene({ sky: 'lilac', hills: [[560, 'snow', 30], [760, 'ice', 30]] }); [[140, 520], [860, 500], [740, 620]].forEach(p => at(p[0], p[1], 1, () => pine('forest', 'leaf'))); at(440, 640, 2.2, () => fox()); snowfall(kn(3, 5, k), (x, y) => Math.abs(x - 470) < 260, [80, 80, 920, 420]); frameK(['rust', 'orange'], k, 'snow'); }],
   ['Dove of Peace', k => { skyScene({ sky: 'sky', rings: [500, 820, [180, 300, 420, 560].slice(0, kn(2, 4, k)), ['yellow', 'lemon', 'peach', 'blush']], hills: [[760, 'green', 30], [850, 'leaf', 30]] }); at(470, 420, 2.4, () => dove()); frameK(['blue', 'royal'], k, 'snow'); }],
   ['Snowflake Window', k => { burstBg(500, 500, [['ice', 'sky'], ['lilac', 'lavender'], ['sky', 'aqua']], k, { r0: 120 }); at(500, 500, 3.6, () => snowflake('blue', 'sky', 'navy')); frameK(['navy', 'royal'], k, 'snow'); }],
   ['Winter Cabin', k => { skyScene({ sky: 'navy', moon: [800, 180, 70, 'lemon'], hills: [[620, 'snow', 40], [800, 'ice', 30]] }); starsSky(kn(4, 7, k), ['lemon', 'yellow'], (x, y) => x > 700 && y < 280); at(300, 600, .9, () => pine('forest', 'leaf')); at(820, 640, 1.1, () => pine('pine', 'forest')); at(540, 760, 1.6, () => cabin({ snow: true })); frameK(['brown', 'caramel'], k); }],
@@ -1454,11 +1559,11 @@ MONTHS.push({ key: 'feb', name: 'February', theme: "Valentine's Day & Presidents
   ['Lovebirds', k => { skyScene({ sky: 'blush', hills: [[860, 'pink', 20]] }); branch([[-40, 620], [500, 580], [1040, 620]], 40); at(500, 450, 2.4, () => lovebirds()); scatter(kn(3, 6, k), 160, (x, y, i) => F(heartP(x, y, 34), cyc(['red', 'rose'], i)), (x, y) => y > 220 && y < 680 && Math.abs(x - 500) < 330, [90, 90, 910, 820]); frameK(['rose', 'pink'], k, 'red'); }],
   ['Box of Chocolates', k => { solid('pink'); scatter(kn(4, 8, k), 150, (x, y, i) => F(heartP(x, y, 30), cyc(['blush', 'rose'], i)), outside(500, 500, 400)); at(500, 520, 3, () => heartBox()); at(500, 260, 1.2, () => bow('gold')); frameK(['crimson', 'wine'], k, 'gold'); }],
   ['A Rose for You', k => { mosaicBg(['blush', 'pink', 'lilac', 'snow'], k); at(500, 520, 3.4, () => rose({ c1: 'red', c2: 'crimson' })); frameK(['leaf', 'green'], k, 'red'); }],
-  ['Lock and Key', k => { burstBg(500, 500, [['lemon', 'yellow'], ['blush', 'pink']], k); at(500, 520, 3.2, () => lockKey('gold')); frameK(['rose', 'red'], k, 'gold'); }],
+  ['Puppy Love', k => { solid('blush'); scatter(kn(4, 7, k), 170, (x, y, i) => F(heartP(x, y, 40), cyc(['red', 'pink', 'rose'], i)), (x, y) => Math.abs(x - 500) < 300 && y > 200); at(500, 600, 2.4, () => puppy({ collar: 'red' })); at(640, 760, 1, () => heart('red', 60)); frameK(['rose', 'pink'], k, 'red'); }],
   ['Liberty Bell', k => { burstBg(500, 600, [['sky', 'ice'], ['blush', 'snow'], ['sky', 'snow']], k, { r0: 160 }); bunting(-20, 1020, 90, 90, 8, ['red', 'snow', 'blue'], ['blue', 'snow']); at(500, 600, 2.6, () => libertyBell()); frameK(['navy', 'red'], k, 'snow'); }],
   ['Heart Quilt', k => { const n = kn(3, 4, k), w = 916 / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { quiltBlock(42 + i * w, 42 + j * w, w, (i + j) % 4, cyc(['pink', 'lilac'], i + j), cyc(['blush', 'lavender'], i), 'snow'); F(heartP(42 + i * w + w / 2, 42 + j * w + w / 2, w * .26), cyc(['red', 'rose'], i + j)); } frameK(['rose', 'pink'], k, 'red'); }],
   ['Stars and Stripes Hat', k => { solid('sky'); starsSky(kn(5, 8, k), ['snow', 'lemon'], (x, y) => Math.abs(x - 500) < 300 && y > 260, [70, 70, 930, 930]); at(500, 540, 3, () => topHat('blue', 'red', { stars: 'snow' })); at(500, 500, 1, () => F(starP(0, 0, 50, 22, 5), 'snow')); frameK(['red', 'snow'], k, 'blue'); }],
-  ['Heart Balloons', k => { skyScene({ sky: 'sky', clouds: [[200, 200, 110], [820, 260, 90]] }); [[330, 400, 'red'], [500, 320, 'pink'], [670, 400, 'rose'], [420, 520, 'magenta'], [600, 520, 'red']].slice(0, kn(3, 5, k)).forEach(([x, y, c]) => { L(curve([[x, y + 80], [500, 760]]), 2); at(x, y, 1, () => F(heartP(0, 0, 90), c)); }); at(500, 790, .7, () => bow('red')); frameK(['pink', 'rose'], k, 'red'); }],
+  ['Flamingo Sweethearts', k => { skyScene({ sky: 'sky', sun: [500, 300, 90, 'yellow', 'lemon'], hills: [[700, 'aqua', 14, 3], [820, 'blue', 14, 3]] }); at(360, 560, [-1.8, 1.8], () => flamingo('pink', 'rose')); at(640, 560, 1.8, () => flamingo('pink', 'magenta')); F(heartP(500, 230, 50), 'red'); frameK(['pink', 'rose'], k, 'red'); }],
   ['Valentine Bouquet', k => { mosaicBg(['lilac', 'blush', 'snow'], k); bouquet(500, 440, 2, [() => rose({ leaves: false }), () => tulip('pink', 'rose', false), () => rose({ c1: 'pink', c2: 'rose', leaves: false }), () => flower({ pc: 'lavender', cc: 'yellow' })], k); F(poly([[420, 620], [580, 620], [530, 900], [470, 900]]), 'blush'); at(500, 660, 1.2, () => bow('red')); frameK(['crimson', 'rose'], k, 'gold'); }],
   ['Heart Mandala', k => { solid('blush'); mandala(500, 500, [{ r: 440, n: kn(12, 16, k), type: 'arch', cols: ['pink', 'rose'] }, { r: 360, n: 1, type: 'x', cols: [], disc: [330, 'lilac'] }, { r: 330, n: 10, type: 'heart', w: 44, cols: ['red', 'magenta'] }, { r: 250, n: 1, type: 'x', cols: [], disc: [240, 'snow'] }, { r: 240, n: kn(8, 12, k), type: 'petal', cols: ['lavender', 'violet'], r0: 110 }], () => { F(circ(500, 500, 110), 'pink'); F(heartP(500, 505, 70), 'red'); }); frameK(['rose', 'crimson'], k, 'gold'); }],
   ['Kente Heart', k => { solid('cream'); scatter(kn(4, 8, k), 150, (x, y, i) => F(starP(x, y, 30, 13, 5), cyc(['gold', 'green', 'red'], i)), outside(500, 500, 420)); filled(heartP(500, 500, 360), 'gold', () => kentePattern(130, 140, 740, 720, k, ['gold', 'green', 'red', 'black'])); frameK(['black', 'green', 'red'], k, 'gold'); }],
@@ -1475,8 +1580,8 @@ MONTHS.push({ key: 'mar', name: 'March', theme: "St. Patrick's Day & Spring", co
   ['Leprechaun Hat', k => { mosaicBg(['mint', 'lime', 'sage'], k); at(500, 520, 3, () => topHat('green', 'forest', { buckle: 'gold' })); at(700, 340, 1, () => shamrock()); frameK(['forest', 'green'], k, 'gold'); }],
   ['Rainbow Day', k => { skyScene({ sky: 'sky' }); rainbow(500, 720, 460, ['red', 'orange', 'yellow', 'green', 'blue', 'purple'], 52); cloud(170, 700, 140); cloud(830, 700, 140); F(hill(waves(860, 20, 1)), 'green'); scatter(kn(2, 5, k), 140, (x, y) => at(x, y, .4, () => shamrock()), null, [100, 900, 900, 940]); frameK(['blue', 'sky'], k, 'yellow'); }],
   ['Spring Tulips', k => { solid('ice'); [[280, 'red', 'crimson', -8], [500, 'yellow', 'gold', 0], [720, 'pink', 'rose', 8]].forEach(([x, a, b, r]) => at(x, 560, 2, r, () => tulip(a, b))); F(hill(waves(880, 14, 1)), 'green'); frameK(['leaf', 'green'], k, 'pink'); }],
-  ['Daffodils', k => { burstBg(500, 500, [['lemon', 'cream'], ['mint', 'lemon']], k); [[330, 400], [670, 400], [500, 680]].forEach(p => at(p[0], p[1], 1.5, () => daffodil())); frameK(['yellow', 'gold'], k, 'leaf'); }],
-  ['Shamrock Field', k => { solid('lemon'); scatter(kn(6, 9, k), 250, (x, y, i) => at(x, y, 1.1, rr(-30, 30), () => shamrock(cyc(['green', 'leaf', 'lime'], i), cyc(['leaf', 'forest'], i)))); frameK(['forest', 'green'], k, 'gold'); }],
+  ['Duck Pond', k => { skyScene({ sky: 'sky', clouds: [[240, 160, 100]], hills: [[460, 'lime', 24], [560, 'green', 20]] }); F(ell(500, 740, 440, 190), 'aqua'); F(ell(500, 750, 340, 130), 'sky'); at(380, 720, 1.4, () => duck({ c: 'snow', water: 'aqua' })); [[600, 760], [700, 780], [800, 760]].forEach(p => at(p[0], p[1], .6, () => duck({ c: 'yellow', wing: 'gold', water: 'aqua' }))); [[120, 900], [880, 900]].forEach(p => at(p[0], p[1], .9, () => daffodil())); frameK(['leaf', 'green'], k, 'yellow'); }],
+  ['Frog in the Clover', k => { solid('lemon'); scatter(kn(5, 8, k), 200, (x, y, i) => at(x, y, .9, rr(-30, 30), () => shamrock(cyc(['green', 'leaf', 'lime'], i), 'forest')), (x, y) => Math.abs(x - 500) < 260 && y > 300); F(ell(500, 760, 300, 70), 'leaf'); at(500, 620, 2.2, () => frog()); frameK(['forest', 'green'], k, 'gold'); }],
   ['Ladybug on a Leaf', k => { mosaicBg(['mint', 'lemon', 'sage'], k); at(500, 520, 4, -30, () => leaf('green', 180, 60)); at(520, 440, 2, 20, () => ladybug()); frameK(['red', 'crimson'], k, 'black'); }],
   ["Robin's Nest", k => { skyScene({ sky: 'sky', clouds: [[200, 180, 100]] }); branch([[-40, 700], [500, 660], [1040, 700]], 50); at(500, 640, 2.4, () => nest('aqua')); at(700, 380, [-1.6, 1.6], () => robin()); frameK(['brown', 'caramel'], k, 'aqua'); }],
   ['Kite Day', k => { skyScene({ sky: 'sky', clouds: [[240, 260, 90], [780, 520, 80]], hills: [[760, 'lime', 30], [860, 'green', 30]] }); at(320, 360, 1.4, -10, () => kite()); at(700, 260, 1.1, 12, () => kite(['purple', 'pink', 'yellow', 'teal'])); frameK(['blue', 'sky'], k, 'yellow'); }],
@@ -1497,7 +1602,7 @@ MONTHS.push({ key: 'apr', name: 'April', theme: 'Easter & Spring Showers', cover
   ['Little Chick', k => { solid('sky'); F(hill(waves(820, 20, 1)), 'lime'); at(500, 520, 2.6, () => chick({ tuft: true })); frame({ plain: true, cols: ['yellow'] }); }],
   ['Easter Bunny', k => { burstBg(500, 500, [['mint', 'lemon'], ['blush', 'mint']], k); at(500, 560, 2.8, () => bunny({ c: 'snow', belly: 'blush' })); frameK(['pink', 'rose'], k, 'yellow'); }],
   ['Spring Lamb', k => { skyScene({ sky: 'sky', clouds: [[220, 200, 110], [780, 180, 90]], hills: [[700, 'lime', 26], [820, 'green', 26]] }); at(480, 560, 2.6, () => lamb()); frameK(['green', 'leaf'], k, 'snow'); }],
-  ['Three Eggs', k => { mosaicBg(['lemon', 'mint', 'blush'], k); [[260, 'pink', 1], [500, 'sky', 3], [740, 'lemon', 2]].forEach(([x, c, s]) => at(x, 520, 1.8, () => egg({ c, style: s, b: ['purple', 'rose', 'teal'] }))); frameK(['purple', 'lavender'], k, 'yellow'); }],
+  ['Hedgehog in the Garden', k => { skyScene({ sky: 'sky', clouds: [[200, 170, 100], [780, 150, 90]], hills: [[580, 'lime', 24], [720, 'green', 24]] }); at(460, 700, 2.2, () => hedgehog()); [[160, 800], [820, 790], [760, 560]].forEach((p, i) => at(p[0], p[1], 1, () => cyc([() => tulip('pink'), () => tulip('purple', 'violet'), () => daisy()], i)())); at(180, 360, .8, () => egg({ c: 'sky', style: 1 })); frameK(['caramel', 'brown'], k, 'pink'); }],
   ['Easter Basket', k => { burstBg(500, 600, [['lemon', 'cream'], ['lilac', 'blush']], k); at(500, 600, 2.4, () => basket({ eggs: [{ c: 'pink' }, { style: 1, c: 'sky' }, { style: 2, c: 'lemon' }, { style: 3, c: 'lilac' }], bow: 'pink' })); frameK(['rose', 'pink'], k, 'yellow'); }],
   ['April Showers', k => { solid('lilac'); at(500, 230, 1, () => cloud(0, 0, 280, 'silver')); scatter(kn(6, 10, k), 120, (x, y) => at(x, y, .7, drop), (x, y) => (Math.abs(x - 500) < 320 && y < 360), [70, 330, 930, 650]); F(hill(waves(780, 20, 1)), 'green'); [[200, 'red'], [400, 'yellow'], [600, 'pink'], [800, 'purple']].forEach(([x, c]) => at(x, 820, 1, () => tulip(c))); frameK(['purple', 'violet'], k, 'aqua'); }],
   ['Our Earth', k => { solid('midnight'); starsSky(kn(5, 9, k), ['lemon', 'snow'], outside(500, 500, 340), [70, 70, 930, 930]); at(500, 500, 3.2, () => globe()); [[0, 180], [60, 140], [-60, 220]].forEach(([a, r], i) => at(...pol(r * 2.2, a + 90, 500, 500), 1.2, a, () => leaf(cyc(['green', 'leaf'], i), 90, 30))); frameK(['blue', 'green'], k, 'snow'); }],
@@ -1509,7 +1614,7 @@ MONTHS.push({ key: 'apr', name: 'April', theme: 'Easter & Spring Showers', cover
   ['Egg Hunt', k => { skyScene({ sky: 'sky', sun: [800, 170, 70], hills: [[450, 'lime', 30], [620, 'green', 30], [800, 'leaf', 30]] }); at(220, 420, 1, () => roundTree()); scatter(kn(5, 9, k), 150, (x, y, i) => at(x, y, .75, rr(-20, 20), () => egg({ c: cyc(['pink', 'sky', 'lemon', 'lilac', 'mint'], i), style: i % 5, b: ['purple', 'rose', 'teal'] })), null, [100, 560, 900, 900]); frameK(['lavender', 'purple'], k, 'yellow'); }],
   ['Easter Cross Window', k => { burstBg(500, 450, [['lemon', 'cream'], ['sky', 'ice'], ['lilac', 'lavender']], k, { r0: 160, solidCenter: true }); F(poly([[460, 180], [540, 180], [540, 330], [660, 330], [660, 410], [540, 410], [540, 760], [460, 760], [460, 410], [340, 410], [340, 330], [460, 330]]), 'gold'); [[300, 760, -15], [700, 760, 15]].forEach(([x, y, r]) => at(x, y, 1.4, r, () => lily())); F(hill(waves(900, 10, 1)), 'green'); frameK(['purple', 'violet'], k, 'gold'); }],
   ['Spring Butterfly', k => { burstBg(500, 500, [['mint', 'lime'], ['sky', 'ice'], ['lemon', 'mint']], k, { r0: 120 }); at(500, 520, 3.4, () => butterfly({ w1: 'purple', w2: 'pink', w3: 'yellow', w4: 'aqua', detail: true })); frameK(['purple', 'violet'], k, 'pink'); }],
-  ['Easter Mandala', k => { solid('lemon'); autoMandala(500, 500, 440, ['pink', 'lilac', 'mint', 'sky', 'lavender', 'peach'], k, () => at(500, 500, 1, () => egg({ c: 'snow', b: ['pink', 'purple', 'teal'] }))); frameK(['lavender', 'pink'], k, 'yellow'); }],
+  ['Peacock in Bloom', k => { solid('mint'); at(500, 560, 2.4, () => peacock({ n: kn(9, 13, k) })); [[160, 860], [840, 860]].forEach(p => at(p[0], p[1], .9, () => lily())); frameK(['teal', 'royal'], k, 'gold'); }],
   ['Cherry Blossoms', k => { burstBg(760, 760, [['sky', 'ice'], ['lilac', 'sky']], k); cherryBranch(k); at(780, 760, 1.2, () => bluebird()); frameK(['rose', 'pink'], k, 'snow'); }],
   ['Easter Sampler', k => { grid(4, ['mint', 'lilac', 'lemon'], [() => egg(), () => chick(), () => bunny(), () => tulip('red'), () => lamb(), () => egg({ style: 1, c: 'sky' }), () => basket({ eggs: [{}, { style: 1 }, { style: 2 }, { style: 3 }] }), () => lily(), () => butterfly(), () => egg({ style: 2, c: 'peach' }), () => umbrella(['pink', 'purple']), () => daffodil(), () => nest(), () => egg({ style: 3 }), () => globe(), () => kite()], 1.1, { inner: ['snow', 'blush'] }); frameK(['purple', 'pink'], k, 'yellow'); }],
   ['Spring Garden Cottage', k => { skyScene({ sky: 'sky', clouds: [[180, 150, 100], [820, 170, 80]], hills: [[480, 'sage', 26]] }); at(220, 420, .9, () => pine('forest', 'leaf')); at(620, 520, 1.6, () => house({ wall: 'cream', roof: 'rust', shutter: 'leaf', door: 'teal', tiles: 'orange', bricks: 'sand' })); F(hill(waves(600, 16, 1)), 'green'); F(poly([[460, 1000], [540, 1000], [600, 600], [580, 600]]), 'stone'); fence(640, 'snow', 12, 100); scatter(kn(6, 11, k), 120, (x, y, i) => at(x, y, .55, () => cyc([() => rose({ c1: 'pink', c2: 'rose' }), () => daisy(), () => flower({ pc: 'lavender', cc: 'yellow' }), () => tulip('red')], i)()), (x, y) => Math.abs(x - 520) < 60, [80, 780, 920, 930]); at(150, 800, 1, () => bunny({ c: 'tan', belly: 'cream' })); frameK(['leaf', 'green', 'pink'], k, 'yellow'); }],
@@ -1520,13 +1625,13 @@ MONTHS.push({ key: 'may', name: 'May', theme: "Mother's Day & May Flowers", cove
   ['A Flower for Mom', k => { solid('blush'); at(500, 470, 3.2, () => flower({ n: 6, pc: ['pink', 'rose'], cc: 'yellow', round: .9 })); frame({ plain: true, cols: ['rose'] }); }],
   ['Tea for Two', k => { solid('mint'); at(500, 520, 2.8, () => teapot('sky', 'pink')); frame({ plain: true, cols: ['teal'] }); }],
   ["Mom's Teacup", k => { burstBg(500, 500, [['blush', 'pink'], ['lilac', 'blush']], k); at(500, 540, 3, () => teacup('snow', 'rose')); frameK(['rose', 'pink'], k, 'gold'); }],
-  ['Sunday Hat', k => { mosaicBg(['lilac', 'blush', 'lavender'], k); at(500, 520, 2.8, () => sunHat('wheat', 'pink', 'rose')); frameK(['purple', 'lavender'], k, 'pink'); }],
+  ['Mama Duck and Ducklings', k => { skyScene({ sky: 'sky', clouds: [[260, 160, 110]], hills: [[480, 'green', 24]] }); F(rect(-20, 560, 1040, 480), 'aqua'); at(320, 640, 1.8, () => duck({ c: 'snow', water: 'sky' })); [[560, 700], [700, 720], [840, 700]].forEach(p => at(p[0], p[1], .7, () => duck({ c: 'yellow', wing: 'gold', water: 'sky' }))); [[140, 920], [500, 930], [860, 920]].forEach(p => at(p[0], p[1], .8, () => { F(ell(0, 0, 90, 30), 'leaf'); F(circ(0, -10, 24), 'pink'); })); frameK(['teal', 'aqua'], k, 'pink'); }],
   ['Flower Vase', k => { burstBg(500, 900, [['lemon', 'cream'], ['mint', 'lemon']], k, { rot: 180 }); at(500, 680, 2, () => vase('blue', 'sky')); [[380, 360, 'pink'], [500, 300, 'yellow'], [620, 360, 'purple']].forEach(([x, y, c], i) => { L(curve([[x, y + 60], [500, 520]]), 3); at(x, y, 1, () => flower({ pc: c, cc: i === 1 ? 'orange' : 'yellow' })); }); frameK(['blue', 'royal'], k, 'yellow'); }],
   ['Fiesta Banners', k => { solid('lemon'); papelPicado(40, 960, 90, 6, ['pink', 'teal', 'orange', 'purple', 'lime', 'red']); at(500, 600, 2.4, () => cactus('green', 'pink')); F(hill(waves(860, 14, 1)), 'tan'); frameK(['red', 'orange'], k, 'yellow'); }],
   ['Blooming Cactus', k => { burstBg(500, 600, [['peach', 'apricot'], ['lemon', 'peach']], k); F(poly([[360, 760], [640, 760], [610, 900], [390, 900]]), 'rust'); F(rect(340, 730, 320, 40), 'orange'); at(500, 520, 2, () => cactus('leaf', 'magenta')); frameK(['teal', 'seafoam'], k, 'orange'); }],
   ['Hummingbird', k => { mosaicBg(['sky', 'ice', 'mint'], k); at(720, 640, 1.6, () => hibiscus('pink', 'rose')); at(400, 420, 2.2, () => hummingbird()); frameK(['teal', 'aqua'], k, 'rose'); }],
   ['Memorial Day Poppies', k => { skyScene({ sky: 'ice' }); usFlag(200, 140, 600, 360, 18); F(hill(waves(640, 20, 1)), 'green'); [[180, 760], [390, 820], [610, 780], [820, 830], [500, 660]].forEach(p => at(p[0], p[1], 1.3, () => poppy())); frameK(['navy', 'red'], k, 'snow'); }],
-  ['Hearts and Flowers', k => { solid('lilac'); at(500, 500, 1, () => F(heartP(0, 0, 360), 'pink')); bouquet(500, 470, 1.6, [() => rose({ c1: 'red', c2: 'crimson', leaves: false }), () => daisy(), () => flower({ pc: 'lavender' })], k); frameK(['rose', 'pink'], k, 'red'); }],
+  ['Flowers for Mom', k => { solid('lilac'); at(420, 620, 2.2, () => puppy({ c: 'snow', ear: 'charcoal', spot: 'charcoal', collar: 'pink' })); bouquet(680, 420, 1, [() => rose({ leaves: false }), () => daisy(), () => flower({ pc: 'pink' })], k); F(heartP(220, 260, 60), 'rose'); frameK(['pink', 'rose'], k, 'red'); }],
   ['Bee and Blossoms', k => { burstBg(500, 500, [['lemon', 'yellow'], ['mint', 'lemon']], k); [[260, 300], [740, 320], [280, 720], [720, 700]].forEach((p, i) => at(p[0], p[1], 1.2, () => flower({ pc: cyc(['pink', 'lavender', 'peach'], i), cc: 'yellow' }))); at(500, 500, 2, () => bee()); frameK(['gold', 'yellow'], k, 'black'); }],
   ['May Basket', k => { mosaicBg(['blush', 'lilac', 'mint'], k); at(500, 640, 2.4, () => basket({ c: 'tan', bow: 'pink' })); [[360, 400, 'rose'], [500, 340, 'yellow'], [640, 400, 'purple']].forEach(([x, y, c]) => at(x, y, 1, () => flower({ pc: c, cc: 'gold' }))); frameK(['pink', 'rose'], k, 'yellow'); }],
   ['Rose Garden', k => { solid('mint'); scatter(kn(5, 9, k), 250, (x, y, i) => at(x, y, 1.15, rr(0, 70), () => rose(cyc([{}, { c1: 'pink', c2: 'rose' }, { c1: 'yellow', c2: 'gold' }, { c1: 'peach', c2: 'apricot' }], i)))); frameK(['leaf', 'green'], k, 'pink'); }],
@@ -1555,8 +1660,8 @@ MONTHS.push({ key: 'jun', name: 'June', theme: "Father's Day & Juneteenth", cove
   ['Hot Air Balloons', k => { skyScene({ sky: 'sky', clouds: [[200, 760, 120], [800, 820, 100]], hills: [[900, 'green', 16]] }); at(330, 380, 1.7, () => hotAirBalloon(['red', 'yellow', 'blue'])); at(720, 520, 1.3, () => hotAirBalloon(['purple', 'pink', 'teal'], { band: 'lemon' })); frameK(['blue', 'sky'], k, 'yellow'); }],
   ['Juneteenth Celebration', k => { solid('midnight'); [[230, 260, ['red', 'gold', 'snow']], [770, 240, ['aqua', 'snow', 'red']]].forEach(([x, y, c]) => at(x, y, 1.2, () => firework(c, kn(8, 12, k)))); F(rect(240, 460, 520, 340), 'red'); F(new Pb().m(240, 680).c(400, 600, 600, 600, 760, 680).l(760, 460).l(240, 460).z(), 'blue'); at(500, 600, 1.1, () => juneteenthStar()); L(polyline([[240, 460], [240, 960]]), 6); frameK(['red', 'blue'], k, 'snow'); }],
   ['Lake Cabin', k => { skyScene({ sky: 'peach', rings: [740, 560, [120, 220, 330], ['yellow', 'apricot', 'peach']], hills: [[520, 'forest', 30], [620, 'leaf', 20]] }); at(320, 560, 1.4, () => cabin({ roof: 'pine' })); [[140, 560], [560, 540], [880, 560]].forEach(p => at(p[0], p[1], .8, () => pine('pine', 'forest'))); F(hill(waves(700, 10, 3)), 'blue'); F(hill(waves(800, 12, 3, 1)), 'royal'); at(700, 760, .9, () => sailboat({ hull: 'brown' })); frameK(['brown', 'caramel'], k, 'gold'); }],
-  ["Dad's Coffee Mug", k => { mosaicBg(['sky', 'ice', 'sand'], k); at(500, 540, 3, () => mug('navy', { band: 'sky', drink: 'chocolate', marsh: false })); at(470, 620, .9, () => sailboat()); frameK(['navy', 'blue'], k, 'gold'); }],
-  ['Summer Sun Mandala', k => { solid('sky'); autoMandala(500, 500, 440, ['yellow', 'orange', 'lemon', 'peach', 'red', 'gold'], k, () => at(500, 500, .6, () => sun(0, 0, 100, 'yellow', 'orange'))); frameK(['orange', 'yellow'], k, 'red'); }],
+  ['Papa and Pup', k => { skyScene({ sky: 'sky', clouds: [[200, 170, 100], [800, 150, 80]], hills: [[600, 'lime', 24], [760, 'green', 24]] }); at(380, 640, 2.2, () => puppy({ c: 'caramel', ear: 'chocolate', spot: 'chocolate', collar: 'navy' })); at(700, 760, 1.2, () => puppy({ c: 'tan', collar: 'sky' })); at(820, 420, 1, () => roundTree()); frameK(['navy', 'blue'], k, 'gold'); }],
+  ['Dolphins at Play', k => { skyScene({ sky: 'sky', sun: [820, 170, 70, 'yellow', 'lemon'], clouds: [[220, 170, 100]] }); F(hill(waves(520, 16, 3)), 'aqua'); F(hill(waves(640, 16, 3, 1)), 'blue'); F(hill(waves(780, 16, 3, 2)), 'royal'); at(340, 470, 1.6, -20, () => dolphin('blue', 'sky')); at(680, 560, [-1.3, 1.3], -15, () => dolphin('teal', 'seafoam')); frameK(['blue', 'teal'], k, 'yellow'); }],
   ['Butterfly and Hibiscus', k => { burstBg(500, 500, [['mint', 'seafoam'], ['lemon', 'mint'], ['seafoam', 'sky']], k); [[240, 760], [760, 760]].forEach(p => at(p[0], p[1], 1.5, () => hibiscus('pink', 'rose'))); at(500, 400, 2.4, () => butterfly({ w1: 'orange', w2: 'yellow', w3: 'red', w4: 'snow', detail: true })); frameK(['teal', 'green'], k, 'orange'); }],
   ["Father's Day Sampler", k => { grid(3, ['sky', 'sand'], [() => necktie(), () => sailboat(), () => mug('navy', { marsh: false }), () => fish(), () => grill(), () => at(0, 0, .55, () => lighthouse()), () => star('gold', 90), () => hotAirBalloon(), () => at(0, 0, .8, () => cabin())], 1.2, { inner: ['snow', 'ice'] }); frameK(['navy', 'blue'], k, 'gold'); }],
   ['Strawberry Picnic', k => { skyScene({ sky: 'sky', clouds: [[200, 160, 100], [800, 170, 80]], hills: [[460, 'green', 24]] }); at(200, 380, 1.2, () => roundTree()); F(poly([[60, 600], [940, 600], [1040, 1020], [-40, 1020]]), 'snow'); clip(poly([[60, 600], [940, 600], [1040, 1020], [-40, 1020]]), () => { for (let j = 0; j < 5; j++) for (let i = -1; i < 11; i++) if ((i + j) % 2) F(rect(i * 100 + j * 10 - 40, 600 + j * 90, 100, 90), 'red'); }); at(330, 720, 1.4, () => picnicBasket()); at(700, 700, 1.1, () => lemonade()); [[540, 860], [620, 900], [860, 880]].forEach(p => at(p[0], p[1], .55, () => strawberry())); frameK(['red', 'crimson'], k, 'snow'); }],
@@ -1578,7 +1683,7 @@ MONTHS.push({ key: 'jul', name: 'July', theme: 'Fourth of July', cover: 3, pics:
   ['Hot Air Balloon', k => { skyScene({ sky: 'sky', clouds: [[200, 300, 110], [820, 220, 90], [700, 800, 110]] }); at(480, 480, 2.4, () => hotAirBalloon(['red', 'snow', 'blue'], { band: 'snow' })); frameK(['navy', 'red'], k, 'snow'); }],
   ['Picnic Day', k => { skyScene({ sky: 'sky', clouds: [[220, 160, 110]], hills: [[440, 'green', 24]] }); bunting(-20, 1020, 260, 60, 7, ['red', 'snow', 'blue']); F(poly([[60, 560], [940, 560], [1040, 1020], [-40, 1020]]), 'snow'); clip(poly([[60, 560], [940, 560], [1040, 1020], [-40, 1020]]), () => { for (let j = 0; j < 5; j++) for (let i = -1; i < 11; i++) if ((i + j) % 2) F(rect(i * 100 + j * 10 - 40, 560 + j * 100, 100, 100), 'blue'); }); at(300, 720, 1.3, () => picnicBasket()); at(700, 720, 1.3, () => watermelon()); frameK(['red', 'blue'], k, 'snow'); }],
   ['Sparkler Night', k => { solid('midnight'); [[200, 240, ['red', 'snow', 'blue']], [500, 180, ['gold', 'red', 'snow']], [800, 260, ['blue', 'snow', 'red']]].forEach(([x, y, c]) => at(x, y, 1.1, () => firework(c, kn(8, 12, k)))); skyline(920, ['navy', 'plum', 'charcoal', 'royal'], k); frameK(['red', 'snow', 'blue'], k, 'gold'); }],
-  ['Patriotic Mandala', k => { solid('ice'); autoMandala(500, 500, 440, ['red', 'blue', 'snow', 'navy', 'sky', 'crimson'], k, () => F(starP(500, 500, 80, 34, 5), 'gold')); frameK(['navy', 'red'], k, 'snow'); }],
+  ['Patriotic Puppy', k => { skyScene({ sky: 'sky', clouds: [[200, 200, 90]], hills: [[760, 'green', 20]] }); bunting(-20, 1020, 90, 80, 8, ['red', 'snow', 'blue'], ['blue', 'snow']); at(460, 640, 2.4, () => puppy({ c: 'snow', ear: 'brown', spot: 'brown', collar: false, bandana: 'red' })); L(polyline([[760, 360], [760, 900]]), 5); usFlag(762, 370, 150, 100, 6, { stars: 2, starCols: 2 }); frameK(['red', 'snow', 'blue'], k, 'gold'); }],
   ['Star-Spangled Window', k => { burstBg(500, 500, [['red', 'snow'], ['blue', 'sky'], ['snow', 'red'], ['sky', 'navy']], k, { r0: 220, solidCenter: true, extra: 1 }); F(starP(500, 500, 210, 90, 5), 'snow'); F(starP(500, 500, 110, 48, 5), 'gold'); frameK(['navy', 'blue'], k, 'snow'); }],
   ['Patriotic Porch', k => { skyScene({ sky: 'sky', clouds: [[200, 150, 100], [820, 170, 80]], hills: [[700, 'green', 20]] }); at(500, 640, 2, () => house({ wall: 'snow', roof: 'navy', shutter: 'red', door: 'red', tiles: 'blue' })); bunting(-20, 1020, 80, 70, 8, ['red', 'snow', 'blue'], ['blue', 'snow']); L(polyline([[820, 380], [820, 760]]), 5); usFlag(822, 390, 130, 90, 6, { stars: 2, starCols: 2 }); fence(780, 'snow', 10, 110); F(rect(-20, 900, 1040, 140), 'leaf'); frameK(['red', 'snow', 'blue'], k, 'gold'); }],
   ['Lemonade Stand', k => { skyScene({ sky: 'sky', sun: [820, 160, 70, 'yellow', 'lemon'], hills: [[760, 'green', 20]] }); F(rect(180, 520, 640, 300), 'yellow'); clip(rect(180, 520, 640, 300), () => { for (let i = 0; i < 8; i++) F(rect(180 + i * 80, 520, 40, 300), 'snow'); }); F(rect(150, 480, 700, 50), 'red'); F(rect(180, 260, 20, 230), 'brown'); F(rect(800, 260, 20, 230), 'brown'); bunting(170, 830, 260, 40, 6, ['red', 'snow', 'blue']); at(380, 420, .8, () => lemonade()); at(620, 420, .8, () => lemonade('pink')); frameK(['yellow', 'gold'], k, 'red'); }],
@@ -1599,10 +1704,10 @@ MONTHS.push({ key: 'aug', name: 'August', theme: 'Summer at the Beach', cover: 1
   ['Beach Crab', k => { burstBg(500, 500, [['sand', 'wheat'], ['aqua', 'sky']], k); at(500, 520, 2.6, () => crab()); frameK(['red', 'orange'], k, 'sand'); }],
   ['Palm Tree Sunset', k => { skyScene({ sky: 'peach', rings: [500, 640, [120, 210, 310, 420].slice(0, kn(2, 4, k)), ['yellow', 'apricot', 'orange', 'pink']], hills: [[640, 'purple', 10, 3], [740, 'plum', 10, 3]] }); F(hill(waves(860, 20, 1)), 'sand'); at(300, 560, 2.2, () => palm()); frameK(['orange', 'pink'], k, 'yellow'); }],
   ['Summer Sunflower', k => { mosaicBg(['sky', 'ice', 'lemon'], k); at(500, 480, 3, () => sunflower()); frameK(['gold', 'yellow'], k, 'brown'); }],
-  ['Cool Lemonade', k => { burstBg(500, 500, [['lemon', 'cream'], ['mint', 'lemon']], k); at(500, 540, 2.6, () => lemonade()); frameK(['yellow', 'gold'], k, 'pink'); }],
+  ['Flamingo Beach', k => { skyScene({ sky: 'peach', rings: [500, 560, [110, 200], ['yellow', 'apricot']] }); F(hill(waves(600, 10, 3)), 'aqua'); F(hill(waves(720, 16, 1)), 'sand'); at(420, 640, 2, () => flamingo()); at(760, 560, 1.2, () => palm()); at(200, 860, .7, () => shell()); frameK(['pink', 'orange'], k, 'yellow'); }],
   ['Under the Sea', k => { solid('aqua'); F(hill(waves(820, 20, 1)), 'sand'); [[160, 760, 'pink'], [840, 760, 'orange']].forEach(([x, y, c]) => F(tube([[x, 840], [x - 20, 700], [x + 10, 600], [x - 10, 520]], 40, 20), c)); at(420, 420, 1.6, () => fish({ c: 'yellow', s: 'blue' })); at(700, 300, [-1.2, 1.2], () => fish({ c: 'orange' })); at(560, 860, .8, () => starfish()); at(300, 870, .7, () => shell('peach', 'pink')); frameK(['teal', 'blue'], k, 'sand'); }],
   ['Sailboat Sunset', k => { skyScene({ sky: 'peach', rings: [500, 560, [110, 190, 280], ['yellow', 'apricot', 'pink']] }); F(hill(waves(560, 8, 3)), 'blue'); F(hill(waves(680, 10, 3, 1)), 'royal'); F(hill(waves(800, 10, 3, 2)), 'navy'); at(500, 520, 1.8, () => sailboat({ hull: 'charcoal', sail: 'cream', sail2: 'lemon', stripe: 'red' })); frameK(['orange', 'pink'], k, 'yellow'); }],
-  ['Ocean Mandala', k => { solid('ice'); autoMandala(500, 500, 440, ['aqua', 'teal', 'seafoam', 'blue', 'sky', 'navy'], k, () => at(500, 500, .9, () => starfish('orange', 'yellow'))); frameK(['teal', 'blue'], k, 'sand'); }],
+  ['Dolphin Splash', k => { solid('aqua'); F(hill(waves(600, 20, 2)), 'blue'); F(hill(waves(760, 20, 2, 1)), 'royal'); at(500, 440, 2.4, -25, () => dolphin('navy', 'sky')); scatter(kn(3, 6, k), 110, (x, y) => F(circ(x, y, 20), 'ice'), (x, y) => Math.abs(x - 500) < 320 && Math.abs(y - 440) < 180, [80, 80, 920, 560]); at(220, 860, .8, () => fish({ c: 'yellow' })); at(780, 880, .8, () => fish({ c: 'orange' })); frameK(['blue', 'teal'], k, 'sand'); }],
   ['Beach Butterfly', k => { burstBg(500, 500, [['sky', 'aqua'], ['seafoam', 'sky'], ['lemon', 'seafoam']], k); at(500, 500, 3.2, () => butterfly({ w1: 'teal', w2: 'aqua', w3: 'orange', w4: 'yellow', detail: true })); frameK(['teal', 'seafoam'], k, 'orange'); }],
   ['Hibiscus Window', k => { burstBg(500, 500, [['lemon', 'yellow'], ['mint', 'seafoam'], ['peach', 'blush']], k, { r0: 230, solidCenter: true }); at(500, 500, 2.6, () => hibiscus('red', 'crimson', 'yellow')); [[200, 200], [800, 200], [200, 800], [800, 800]].forEach((p, i) => at(p[0], p[1], 1.2, i * 90 + 45, () => leaf('leaf', 140, 46))); frameK(['teal', 'green'], k, 'red'); }],
   ['Ice Cream Social', k => { mosaicBg(['blush', 'mint', 'lemon'], k); [[300, 'pink', 'mint'], [500, 'chocolate', 'lemon'], [700, 'mint', 'pink']].forEach(([x, a, b], i) => at(x, 640 - (i === 1 ? 60 : 0), 1.4, () => iceCream([a, b]))); frameK(['pink', 'mint'], k, 'red'); }],
@@ -1626,9 +1731,9 @@ MONTHS.push({ key: 'sep', name: 'September', theme: 'Back to School & Early Fall
   ["Grandma's Quilt", k => { const n = kn(3, 5, k), w = 916 / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) quiltBlock(42 + i * w, 42 + j * w, w, (i + 2 * j) % 4, cyc(['rose', 'teal', 'gold', 'lavender'], i + j), cyc(['cream', 'blush', 'mint'], i), cyc(['red', 'blue'], j)); frameK(['plum', 'rose'], k, 'gold'); }],
   ['Labor Day Cookout', k => { skyScene({ sky: 'sky', clouds: [[200, 220, 100], [800, 280, 80]], hills: [[700, 'green', 20]] }); bunting(-20, 1020, 90, 90, 8, ['red', 'snow', 'blue'], ['blue', 'snow']); at(360, 620, 2, () => grill()); at(720, 700, 1.2, () => lemonade()); frameK(['red', 'blue'], k, 'gold'); }],
   ['Harvest Corn and Wheat', k => { burstBg(500, 900, [['lemon', 'cream'], ['peach', 'lemon']], k, { rot: 180 }); [[320, -20], [500, 0], [680, 20]].forEach(([x, r]) => at(x, 560, 2.2, r, () => wheat())); [[240, 640, -25], [760, 640, 25]].forEach(([x, y, r]) => at(x, y, 1.6, r, () => cornEar())); frameK(['gold', 'mustard'], k, 'brown'); }],
-  ['Forest Mushrooms', k => { skyScene({ sky: 'mint', hills: [[700, 'green', 26], [820, 'leaf', 26]] }); [[300, 640, 1.8, 'red'], [620, 600, 2.3, 'orange'], [800, 760, 1.4, 'rust']].forEach(([x, y, s, c]) => at(x, y, s, () => mushroom(c))); at(300, 280, 1.2, () => snail()); frameK(['brown', 'caramel'], k, 'red'); }],
+  ['Squirrel and Acorns', k => { skyScene({ sky: 'sky', clouds: [[760, 150, 100]], hills: [[700, 'olive', 24], [820, 'green', 24]] }); branch([[-40, 640], [500, 600], [1040, 640]], 50); at(480, 460, 2, () => squirrel()); [[200, 820], [380, 860], [700, 840]].forEach(p => at(p[0], p[1], .7, () => acorn())); [[140, 300], [860, 360]].forEach(p => at(p[0], p[1], .8, rr(0, 60), () => oakLeaf('orange'))); frameK(['brown', 'caramel'], k, 'orange'); }],
   ['Harvest Moon Owl', k => { skyScene({ sky: 'navy', moon: [500, 360, 260, 'gold', 400] }); F(circ(500, 360, 250), 'gold'); starsSky(kn(3, 6, k), ['lemon'], outside(500, 360, 280)); branch([[-40, 760], [500, 720], [1040, 760]], 50); at(500, 560, 2, () => owl()); frameK(['brown', 'rust'], k, 'gold'); }],
-  ['Autumn Mandala', k => { solid('cream'); autoMandala(500, 500, 440, ['orange', 'red', 'gold', 'rust', 'brown', 'yellow'], k, () => at(500, 500, .9, () => mapleLeaf('red'))); frameK(['rust', 'orange'], k, 'gold'); }],
+  ['Fox in the Leaves', k => { skyScene({ sky: 'lemon', hills: [[640, 'gold', 26], [780, 'orange', 26]] }); at(160, 540, 1.3, () => roundTree('orange', 'gold')); at(840, 500, 1.3, () => roundTree('red', 'orange')); at(480, 660, 2.1, () => fox()); scatter(kn(4, 7, k), 120, (x, y, i) => at(x, y, .45, rr(0, 90), () => mapleLeaf(cyc(['red', 'orange', 'gold'], i))), (x, y) => Math.abs(x - 500) < 200, [80, 840, 920, 930]); frameK(['rust', 'orange'], k, 'gold'); }],
   ['Red Barn', k => { skyScene({ sky: 'sky', clouds: [[200, 170, 100]], hills: [[520, 'lime', 24], [660, 'green', 24]] }); at(520, 640, 1.8, () => barn()); at(180, 620, 1.2, () => roundTree('orange', 'gold')); at(860, 640, 1.1, () => roundTree('red', 'orange')); fence(720, 'snow', 10, 100); F(rect(-20, 860, 1040, 200), 'wheat'); frameK(['red', 'brown'], k, 'gold'); }],
   ['Back to School Sampler', k => { grid(3, ['sky', 'lemon'], [() => apple('red'), () => pencil(), () => schoolhouse(), () => books(), () => owl(), () => acorn(), () => mapleLeaf(), () => sunflower(), () => teacup()], 1.1, { inner: ['snow', 'cream'] }); frameK(['red', 'gold'], k, 'snow'); }],
   ['Balloons over the Valley', k => { skyScene({ sky: 'sky', clouds: [[160, 300, 90], [860, 160, 80]], hills: [[640, 'gold', 26], [760, 'orange', 26], [880, 'rust', 26]] }); [[300, 300, 1.4, ['red', 'yellow', 'orange']], [640, 420, 1.1, ['purple', 'teal', 'lemon']], [800, 220, .8, ['blue', 'snow', 'red']]].forEach(([x, y, s, c]) => at(x, y, s, () => hotAirBalloon(c))); frameK(['orange', 'gold'], k, 'red'); }],
@@ -1650,8 +1755,8 @@ MONTHS.push({ key: 'oct', name: 'October', theme: 'Halloween', cover: 11, pics: 
   ['Owl and the Moon', k => { skyScene({ sky: 'midnight', moon: [700, 260, 160, 'lemon', 80] }); starsSky(kn(4, 7, k), ['lemon', 'snow'], outside(700, 260, 200)); branch([[-40, 760], [300, 700], [1040, 640]], 50); at(380, 520, 2, () => owl({ c: 'brown', belly: 'tan', wing: 'chocolate' })); frameK(['purple', 'plum'], k, 'orange'); }],
   ['Haunted House', k => { skyScene({ sky: 'purple', moon: [800, 200, 90, 'lemon'] }); F(hill(waves(760, 30, 1)), 'plum'); at(450, 700, 1.8, () => hauntedHouse()); at(160, 240, .9, () => bat()); at(820, 520, .8, () => bat()); F(hill(waves(880, 16, 1, 2)), 'charcoal'); frameK(['orange', 'black'], k, 'lime'); }],
   ['Scarecrow', k => { skyScene({ sky: 'sky', sun: [820, 170, 60, 'yellow'], hills: [[620, 'gold', 20], [760, 'wheat', 20]] }); at(500, 470, 2.2, () => scarecrow()); [[180, 850], [820, 860]].forEach(p => at(p[0], p[1], 1.1, () => pumpkin({ leaf: false }))); frameK(['orange', 'brown'], k, 'gold'); }],
-  ['Trick-or-Treat Candy', k => { solid('lilac'); scatter(kn(6, 9, k), 210, (x, y, i) => at(x, y, .9, rr(-30, 30), () => i % 3 === 0 ? candyCorn() : (F(poly([[-70, -20], [-40, 0], [-70, 20]]), cyc(['red', 'orange', 'purple', 'lime'], i)), F(poly([[70, -20], [40, 0], [70, 20]]), cyc(['red', 'orange', 'purple', 'lime'], i)), F(ell(0, 0, 46, 30), cyc(['orange', 'purple', 'lime', 'red'], i)))), null, [130, 130, 870, 870]); frameK(['orange', 'purple'], k, 'lime'); }],
-  ['Halloween Mandala', k => { solid('lemon'); autoMandala(500, 500, 440, ['orange', 'purple', 'lime', 'plum', 'pumpkin', 'charcoal'], k, () => at(500, 500, .7, () => pumpkin({ face: 'yellow', leaf: false }))); frameK(['purple', 'orange'], k, 'black'); }],
+  ['Hedgehog and Pumpkins', k => { skyScene({ sky: 'peach', rings: [760, 300, [90, 160], ['yellow', 'apricot']], hills: [[620, 'olive', 20], [760, 'brown', 20]] }); at(420, 760, 2, () => hedgehog()); [[180, 820, 1.3], [780, 780, 1.6]].forEach(([x, y, s]) => at(x, y, s, () => pumpkin())); frameK(['orange', 'brown'], k, 'gold'); }],
+  ['Fox in the Pumpkin Patch', k => { skyScene({ sky: 'purple', moon: [780, 220, 110, 'lemon', 600] }); F(circ(780, 220, 100), 'lemon'); F(hill(waves(600, 24, 1)), 'plum'); at(420, 660, 2, () => fox()); [[150, 880, 1.1], [760, 840, 1.5], [560, 920, .9]].forEach(([x, y, s]) => at(x, y, s, () => pumpkin({ face: 'yellow', leaf: false }))); frameK(['orange', 'purple'], k, 'black'); }],
   ['Cat on the Fence', k => { skyScene({ sky: 'navy', moon: [500, 400, 280, 'gold', 600] }); F(circ(500, 400, 270), 'gold'); fence(560, 'brown', 9, 160); at(500, 450, 1.4, () => cat({ c: 'charcoal', eye: 'yellow' })); F(rect(-20, 720, 1040, 300), 'plum'); [[180, 860], [800, 860]].forEach(p => at(p[0], p[1], 1, () => pumpkin({ face: 'yellow', leaf: false }))); frameK(['orange', 'purple'], k, 'black'); }],
   ["Witch's Broom Night", k => { skyScene({ sky: 'midnight', moon: [700, 300, 200, 'lemon', 600] }); F(circ(700, 300, 190), 'lemon'); starsSky(kn(4, 8, k), ['lemon', 'snow'], outside(700, 300, 220)); at(420, 500, 2, -10, () => broom()); at(470, 330, 1.6, () => witchHat()); F(hill(waves(820, 30, 1)), 'plum'); at(220, 800, .8, () => hauntedHouse()); frameK(['purple', 'plum'], k, 'orange'); }],
   ['Halloween Sampler', k => { grid(4, ['lavender', 'peach'], [() => pumpkin(), () => ghost(), () => bat(), () => witchHat(), () => candyCorn(), () => cauldron(), () => cat(), () => pumpkin({ face: 'yellow' }), () => owl(), () => at(0, 0, .6, () => hauntedHouse()), () => spider(), () => broom(), () => moon(0, 0, 80, 'lemon'), () => mushroom('purple'), () => scarecrow(), () => mapleLeaf('orange')], 1, { inner: ['snow', 'lemon'] }); frameK(['orange', 'purple'], k, 'black'); }],
@@ -1668,14 +1773,14 @@ MONTHS.push({ key: 'nov', name: 'November', theme: 'Thanksgiving & Veterans Day'
   ['Autumn Apple', k => { burstBg(500, 500, [['lemon', 'peach'], ['wheat', 'lemon']], k); at(500, 520, 3, () => apple('red', { leaf: 'orange' })); frameK(['red', 'rust'], k, 'gold'); }],
   ['Veterans Day', k => { solid('ice'); usFlag(150, 140, 700, 420, 22, { stars: kn(3, 4, k), starCols: kn(4, 5, k) }); F(hill(waves(680, 20, 1)), 'green'); [[220, 820], [500, 780], [780, 820]].forEach(p => at(p[0], p[1], 1.2, () => poppy())); frameK(['navy', 'red'], k, 'snow'); }],
   ['Cornucopia', k => { burstBg(500, 500, [['wheat', 'cream'], ['peach', 'wheat']], k); at(500, 520, 2.3, () => cornucopia()); frameK(['brown', 'caramel'], k, 'orange'); }],
-  ['Indian Corn', k => { solid('cream'); [[340, -15, ['red', 'gold', 'purple']], [500, 0, ['gold', 'orange', 'yellow']], [660, 15, ['purple', 'red', 'cream']]].forEach(([x, r, kc]) => at(x, 520, 2, r, () => cornEar({ kernels: kc }))); frameK(['rust', 'gold'], k, 'brown'); }],
+  ["Squirrel's Harvest", k => { skyScene({ sky: 'sky', clouds: [[200, 160, 100]], hills: [[640, 'gold', 24], [780, 'wheat', 24]] }); at(450, 640, 2.2, () => squirrel('rust')); at(760, 700, 1.4, () => cornEar()); at(160, 820, 1.1, () => pumpkin({ leaf: false })); frameK(['rust', 'gold'], k, 'brown'); }],
   ['Autumn Wreath', k => { mosaicBg(['cream', 'wheat', 'peach'], k); at(500, 480, 3.4, () => wreath({ cols: ['orange', 'red', 'gold', 'rust'], berry: 'brown', bowc: 'rust' })); frameK(['orange', 'red'], k, 'gold'); }],
   ['Harvest Gourds', k => { burstBg(500, 700, [['lemon', 'cream'], ['sage', 'mint']], k); [[300, 620, 'yellow', 'green'], [520, 560, 'orange', 'yellow'], [720, 640, 'cream', 'green']].forEach(([x, y, a, b]) => at(x, y, 1.7, () => gourd(a, b))); at(520, 820, 1.4, () => pumpkin({ leaf: false })); frameK(['green', 'olive'], k, 'orange'); }],
   ['The Mayflower', k => { skyScene({ sky: 'sky', clouds: [[200, 160, 110], [820, 200, 90]] }); F(hill(waves(720, 14, 3)), 'blue'); at(500, 600, 1.9, () => pilgrimShip()); F(hill(waves(820, 14, 3, 1)), 'royal'); F(hill(waves(900, 14, 3, 2)), 'navy'); frameK(['navy', 'brown'], k, 'gold'); }],
   ['Scarecrow in the Field', k => { skyScene({ sky: 'sky', clouds: [[760, 170, 100]], hills: [[600, 'gold', 20], [720, 'wheat', 20]] }); at(420, 480, 2, () => scarecrow()); [[160, 760], [820, 720], [700, 880]].forEach(p => at(p[0], p[1], 1.2, () => wheat())); at(820, 400, [-1, 1], () => bird({ body: 'charcoal', belly: 'gray', wing: 'black', beak: 'gold' })); frameK(['orange', 'brown'], k, 'gold'); }],
   ['Thankful Heart', k => { solid('cream'); const pts = []; for (let i = 0; i < 26; i++) { const t = i / 26 * Math.PI * 2; pts.push([500 + 16 * Math.pow(Math.sin(t), 3) * 22, 470 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 22]); } pts.forEach((p, i) => at(p[0], p[1], .55, i * 47, () => (i % 2 ? mapleLeaf : oakLeaf)(cyc(['orange', 'red', 'gold', 'rust'], i)))); at(500, 470, 1.2, () => acorn()); frameK(['rust', 'orange'], k, 'gold'); }],
   ['Autumn Tree', k => { skyScene({ sky: 'sky', clouds: [[200, 160, 90]], hills: [[800, 'gold', 20]] }); F(tube([[500, 960], [500, 600], [470, 450]], 80, 40), 'brown'); F(tube([[500, 620], [640, 470]], 36, 18), 'brown'); F(tube([[490, 560], [360, 440]], 34, 16), 'brown'); [[500, 330, 220, 'orange'], [320, 420, 140, 'red'], [690, 410, 150, 'gold'], [420, 260, 120, 'rust'], [600, 250, 120, 'pumpkin']].forEach(([x, y, r, c]) => F(bumpy(x, y, r, r * .8, 6, .12), c)); scatter(kn(3, 6, k), 110, (x, y, i) => at(x, y, .35, rr(0, 90), () => mapleLeaf(cyc(['red', 'orange', 'gold'], i))), null, [80, 840, 920, 940]); frameK(['rust', 'orange'], k, 'gold'); }],
-  ['Turkey Mandala', k => { solid('lemon'); autoMandala(500, 500, 440, ['orange', 'red', 'gold', 'brown', 'rust', 'wheat'], k, () => at(500, 520, .9, () => turkey())); frameK(['brown', 'orange'], k, 'gold'); }],
+  ['Swans on the Autumn Pond', k => { skyScene({ sky: 'sky', clouds: [[760, 160, 100]], hills: [[480, 'gold', 24]] }); [[150, 460, 'orange', 'gold'], [860, 440, 'red', 'orange']].forEach(([x, y, a, b]) => at(x, y, 1.3, () => roundTree(a, b))); F(rect(-20, 560, 1040, 480), 'blue'); F(hill(waves(680, 10, 3)), 'sky'); at(380, 720, 1.8, () => swan()); at(680, 780, [-1.3, 1.3], () => swan()); frameK(['rust', 'orange'], k, 'gold'); }],
   ['Harvest Table', k => { mosaicBg(['cream', 'peach', 'wheat'], k, [0, 0, 1000, 560]); F(rect(-20, 560, 1040, 480), 'brown'); F(rect(-20, 560, 1040, 50), 'caramel'); at(500, 540, 1.6, () => pie({ lattice: true, fill: 'crimson' })); at(220, 560, 1.4, () => pumpkin({ leaf: false })); at(790, 540, 1.1, () => apple('red')); at(870, 600, .9, () => pear('yellow')); [[200, 900], [500, 920], [800, 900]].forEach(p => at(p[0], p[1], .7, () => mapleLeaf(pick(['orange', 'red', 'gold'])))); frameK(['brown', 'rust'], k, 'gold'); }],
   ['Barn and Hay', k => { skyScene({ sky: 'sky', clouds: [[220, 170, 100], [800, 140, 80]], hills: [[520, 'gold', 24], [640, 'olive', 20]] }); at(560, 640, 1.8, () => barn()); [[160, 760], [300, 800]].forEach(p => { F(rrect(p[0] - 90, p[1] - 60, 180, 120, 30), 'wheat'); L(polyline([[p[0] - 90, p[1]], [p[0] + 90, p[1]]]), 2.5); }); F(rect(-20, 860, 1040, 200), 'gold'); at(840, 860, 1.2, () => pumpkin({ leaf: false })); frameK(['red', 'brown'], k, 'gold'); }],
   ['Thanksgiving Sampler', k => { grid(4, ['cream', 'peach'], [() => turkey(), () => pie(), () => mapleLeaf(), () => acorn(), () => cornucopia(), () => apple('red'), () => pumpkin(), () => cornEar(), () => wreath({ cols: ['orange', 'red', 'gold'] }), () => gourd(), () => wheat(), () => scarecrow(), () => oakLeaf(), () => pear(), () => at(0, 0, .6, () => pilgrimShip()), () => sunflower()], 1, { inner: ['snow', 'lemon'] }); frameK(['brown', 'orange'], k, 'gold'); }],
@@ -1689,14 +1794,14 @@ MONTHS.push({ key: 'dec', name: 'December', theme: 'Christmas & Kwanzaa', cover:
   ['Candy Cane', k => { solid('ice'); at(500, 520, 3.6, () => candyCane()); frame({ plain: true, cols: ['red'] }); }],
   ['Christmas Tree', k => { solid('sky'); F(hill(waves(860, 16, 1)), 'snow'); at(500, 520, 2.4, () => xtree({ garland: 'gold', nOrn: kn(5, 9, k) })); frameK(['red', 'forest'], k, 'gold'); }],
   ['Kwanzaa Kinara', k => { burstBg(500, 560, [['lemon', 'gold'], ['cream', 'lemon']], k, { r0: 160 }); at(500, 560, 2.3, () => kinara()); frameK(['red', 'black', 'green'], k, 'gold'); }],
-  ['Wrapped Gift', k => { mosaicBg(['mint', 'ice', 'blush'], k); at(500, 560, 3, () => gift({ c: 'red', ribbon: 'gold', dots: 'snow' })); frameK(['red', 'green'], k, 'gold'); }],
+  ["Puppy's Christmas", k => { solid('ice'); at(500, 560, 2.4, () => puppy({ hat: 'red', collar: 'green' })); [[200, 820, 'red', 'gold'], [800, 820, 'green', 'red']].forEach(([x, y, c, r]) => at(x, y, .9, () => gift({ c, ribbon: r }))); snowfall(kn(3, 5, k), (x, y) => Math.abs(x - 500) < 260, [80, 80, 920, 500]); frameK(['red', 'green'], k, 'gold'); }],
   ['Christmas Stocking', k => { burstBg(500, 500, [['ice', 'snow'], ['mint', 'ice']], k); at(480, 520, 3, () => stocking({ pat: 'snow' })); frameK(['red', 'forest'], k, 'snow'); }],
   ['Jolly Santa', k => { burstBg(500, 500, [['sky', 'ice'], ['blush', 'snow']], k); at(500, 540, 3, () => santa()); frameK(['red', 'snow'], k, 'gold'); }],
   ['Rudolph', k => { mosaicBg(['ice', 'sky', 'lilac'], k); at(500, 580, 2.6, () => reindeer({ scarf: 'green' })); frameK(['red', 'green'], k, 'gold'); }],
   ['Gingerbread Man', k => { burstBg(500, 500, [['blush', 'snow'], ['mint', 'blush']], k); at(500, 520, 3.4, () => gingerbreadMan()); frameK(['red', 'snow'], k, 'green'); }],
   ['Kwanzaa Unity Cup', k => { solid('cream'); kentePattern(42, 42, 916, 200, k, ['gold', 'green', 'red', 'black']); kentePattern(42, 758, 916, 200, k, ['gold', 'red', 'green', 'black']); at(500, 500, 2.4, () => unityCup()); frameK(['black', 'gold'], k, 'red'); }],
   ['Holiday Wreath', k => { solid('cream'); at(500, 480, 3.6, () => wreath({ n: kn(14, 18, k) })); frameK(['red', 'forest'], k, 'gold'); }],
-  ['Bells and Holly', k => { burstBg(500, 500, [['ice', 'snow'], ['lemon', 'cream']], k); at(380, 540, 2, -15, () => bell()); at(620, 540, 2, 15, () => bell()); at(500, 320, 1.8, () => bow('red')); at(500, 290, 1.4, () => holly()); frameK(['red', 'forest'], k, 'gold'); }],
+  ['Polar Bear Holiday', k => { skyScene({ sky: 'navy', moon: [800, 180, 70, 'lemon'], hills: [[620, 'snow', 30]] }); starsSky(kn(3, 6, k), ['lemon', 'snow'], (x, y) => x > 700 && y < 280); at(300, 560, 1.3, () => xtree({ garland: 'gold' })); at(600, 680, 2, () => polarBear({ scarf: 'red' })); at(820, 860, .8, () => gift({ c: 'green', ribbon: 'red' })); frameK(['red', 'forest'], k, 'snow'); }],
   ['Kwanzaa Harvest', k => { const n = kn(4, 6, k); mkekaPattern(42, 600, 916, 358, n, ['red', 'black', 'green', 'gold']); solid_part(); function solid_part() { F(rect(42, 42, 916, 558), 'cream'); } at(500, 480, 2.4, () => fruitBasket()); [[150, 200], [850, 200]].forEach(p => at(p[0], p[1], .8, () => cornEar())); frameK(['red', 'black', 'green'], k, 'gold'); }],
   ['Gingerbread House', k => { skyScene({ sky: 'navy' }); starsSky(kn(4, 7, k), ['lemon', 'snow'], (x, y) => Math.abs(x - 500) < 280); snowHill(820); at(500, 640, 2.2, () => gingerHouse()); [[140, 800], [860, 800]].forEach(p => at(p[0], p[1], 1.1, () => candyCane())); frameK(['red', 'snow'], k, 'green'); }],
   ['Christmas Star Window', k => { burstBg(500, 500, [['navy', 'midnight'], ['blue', 'navy'], ['royal', 'blue']], k, { r0: 260, solidCenter: true }); F(starP(500, 500, 240, 100, 8, -90), 'gold'); F(starP(500, 500, 140, 60, 8, -67.5), 'yellow'); F(circ(500, 500, 50), 'lemon'); frameK(['gold', 'mustard'], k, 'snow'); }],
@@ -1710,7 +1815,7 @@ MONTHS.push({ key: 'dec', name: 'December', theme: 'Christmas & Kwanzaa', cover:
 // ---------- turning a picture recipe into shapes, palette and labels ----------
 function buildPicture(id, draw, k) {
   SH = []; CLIPS = []; CLIPSTACK = []; M = [1, 0, 0, 1, 0, 0]; MS = [];
-  seed(id); draw(k); addDetail(k);
+  PSTYLE = 'glass'; seed(id); draw(k); addDetail(k, PSTYLE);
   const used = []; SH.forEach(s => { if (!s.line && !used.includes(s.c)) used.push(s.c); });
   // keep palettes friendly: merge the least-used colors into their nearest neighbour
   const MAXC = 16, area = d => { const n = d.match(/-?[\d.]+/g).map(Number); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i + 1 < n.length; i += 2) { x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]); y0 = Math.min(y0, n[i+1]); y1 = Math.max(y1, n[i+1]); } return Math.max(0, Math.min(x1, 1000) - Math.max(x0, 0)) * Math.max(0, Math.min(y1, 1000) - Math.max(y0, 0)); },
@@ -1729,12 +1834,12 @@ function buildPicture(id, draw, k) {
 const STROKE = '#3b3442';
 // ---------- detail pass: split big plain spaces into stained-glass facets ----------
 const SHADE = { blush: 'pink', pink: 'blush', rose: 'pink', red: 'crimson', crimson: 'red', wine: 'crimson', magenta: 'rose', peach: 'apricot', apricot: 'peach', orange: 'apricot', pumpkin: 'orange', rust: 'pumpkin',
-  cream: 'lemon', lemon: 'cream', yellow: 'lemon', gold: 'yellow', mustard: 'gold', mint: 'sage', lime: 'green', green: 'lime', leaf: 'green', forest: 'leaf', pine: 'forest', sage: 'mint', olive: 'sage',
+  cream: 'sand', lemon: 'cream', yellow: 'lemon', gold: 'yellow', mustard: 'gold', mint: 'sage', lime: 'green', green: 'lime', leaf: 'green', forest: 'leaf', pine: 'forest', sage: 'mint', olive: 'sage',
   seafoam: 'mint', teal: 'seafoam', aqua: 'sky', ice: 'sky', sky: 'ice', blue: 'sky', royal: 'blue', navy: 'royal', midnight: 'navy', lilac: 'lavender', lavender: 'lilac', violet: 'lavender', purple: 'violet', plum: 'purple',
   sand: 'wheat', wheat: 'sand', tan: 'wheat', caramel: 'tan', brown: 'caramel', chocolate: 'brown', snow: 'ice', silver: 'snow', gray: 'silver', stone: 'sand' };
 function bboxOf(d) { const n = d.match(/-?[\d.]+/g).map(Number); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i + 1 < n.length; i += 2) { x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]); y0 = Math.min(y0, n[i+1]); y1 = Math.max(y1, n[i+1]); } return [Math.max(x0, -10), Math.max(y0, -10), Math.min(x1, 1010), Math.min(y1, 1010)]; }
 function scaleD(d, cx, cy, f) { let i = 0; return d.replace(/-?[\d.]+/g, v => { const r = (i++ % 2 ? cy + (v - cy) * f : cx + (v - cx) * f); return f1(r); }); }
-function addDetail(k) {
+function addDetail(k, style) {
   k = .35 + .65 * k;
   const src = SH, out = [];
   M = [1, 0, 0, 1, 0, 0]; MS = [];
@@ -1746,7 +1851,11 @@ function addDetail(k) {
     CLIPS.push({ d: s.d, p: s.k }); const ci = CLIPS.length - 1;
     SH = []; CLIPSTACK = [ci];
     const sh = SHADE[s.c], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-    if (A >= 200000) mosaic(b[0], b[1], w, h, kn(2, 5, k), [s.c, sh], { min: lerp(180, 95, k) });
+    if (style === 'soft') {
+      if (A >= 200000) { const n = kn(3, 6, k); for (let i = 1; i < n; i += 2) { const y0 = b[1] + h * i / n, y1 = b[1] + h * (i + 1) / n; F(sband(waves(y0, 14, 1.2, i, b[0] - 40, b[2] + 40), waves(y1, 14, 1.2, i + 1, b[0] - 40, b[2] + 40)), sh); } }
+      else if (A >= 40000) F(scaleD(s.d, cx, cy, .55), sh);
+    }
+    else if (A >= 200000) mosaic(b[0], b[1], w, h, kn(2, 5, k), [s.c, sh], { min: lerp(180, 95, k) });
     else {
       const n = A > 50000 && k > .2 ? 2 * kn(2, 4, k) : 0, rot = rr(0, 360);
       for (let i = 0; i < n; i++) F(sector(cx, cy, 0, Math.hypot(w, h), rot + i * 360 / n, rot + (i + 1) * 360 / n), i % 2 ? sh : s.c);

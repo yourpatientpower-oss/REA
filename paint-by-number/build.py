@@ -3,7 +3,7 @@
 import pathlib
 root = pathlib.Path(__file__).parent
 src = root / 'src'
-order = ['geom', 'bgs', 'motifs_nature', 'motifs_holiday', 'compose', 'months_a', 'months_b', 'months_c', 'render', 'app']
+order = ['geom', 'bgs', 'motifs_nature', 'motifs_holiday', 'motifs_animals', 'compose', 'months_a', 'months_b', 'months_c', 'render', 'app']
 js = '\n'.join((src / f'{n}.js').read_text() for n in order).replace('</script', '<\\/script')
 css = (src / 'style.css').read_text()
 head = '''<title>A Year of Color</title>

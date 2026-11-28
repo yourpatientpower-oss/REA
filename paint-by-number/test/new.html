@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;display:grid;grid-template-columns:repeat(5,360px);gap:4px;font:12px sans-serif}svg{width:360px;height:360px;display:block}</style>
+<script src="../src/geom.js"></script><script src="../src/bgs.js"></script><script src="../src/motifs_nature.js"></script><script src="../src/motifs_holiday.js"></script><script src="../src/motifs_animals.js"></script><script src="../src/compose.js"></script><script src="../src/months_a.js"></script><script src="../src/months_b.js"></script><script src="../src/months_c.js"></script><script src="../src/render.js"></script>
+<body><script>
+const want=decodeURIComponent(location.hash.slice(1)).split("|");const mode="color";
+const all=[];MONTHS.forEach(mm=>mm.pics.forEach((x,i)=>{if(want.includes(x[0]))all.push([mm.key,i,x]);}));
+all.forEach(([mk,i,[t,f]])=>{ let p; const div=document.createElement('div');
+ try{ p=buildPicture(mk+i,f,i/19);}catch(e){div.textContent='ERROR '+t+': '+e.message; document.body.appendChild(div); console.log('ERROR',t,e.message); return;}
+ if(mode==='num'){analyze(p); let s=picSVG(p,null,false); s=s.replace('</svg>',p.labels.map(l=>`<text x="${l.x}" y="${l.y}" font-size="${Math.min(l.r,44)}" text-anchor="middle" dominant-baseline="central" fill="#555">${p.regions[l.ri].n}</text>`).join('')+'</svg>'); div.innerHTML=s; div.title=`${i+1} ${t}: regions ${p.regions.length} paint ${p.paintable} colors ${p.palette.length}`;}
+ else div.innerHTML=picSVG(p,null,true);
+ document.body.appendChild(div);});
+</script>
