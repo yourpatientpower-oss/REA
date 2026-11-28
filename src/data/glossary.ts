@@ -68,3 +68,13 @@ export function findTerm(nameOrId: string): Term | undefined {
   const key = nameOrId.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   return TERM_BY_ID.get(key) ?? GLOSSARY.find((g) => g.aka?.toLowerCase().includes(nameOrId.toLowerCase()));
 }
+
+import { GLOSSARY_ES } from "./glossary.es";
+import type { Lang } from "../prefs";
+
+/** The term in the visitor's language (falls back to English). */
+export function localize(t: Term, lang: Lang): Term {
+  if (lang === "en") return t;
+  const es = GLOSSARY_ES[t.id];
+  return es ? { ...t, ...es } : t;
+}

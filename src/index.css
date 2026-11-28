@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* Recipe-box world: enamel-green shell, white index cards with a red top rule,
+/* Recipe-box world in Ocean & coral: deep-teal shell, white index cards with a red top rule,
    recipe-tin divider tabs, pen-blue notes and highlighter on the claim view. */
 @theme {
-  --color-enamel: #1e5b4c;
-  --color-enamel-deep: #143f34;
-  --color-enamel-soft: #d6e6dd;
-  --color-ground: #e8eeea;
-  --color-ground-deep: #dbe4de;
+  --color-enamel: #0b5563;
+  --color-enamel-deep: #073f49;
+  --color-enamel-soft: #d3e8ec;
+  --color-ground: #e9f1f3;
+  --color-ground-deep: #dbe7ea;
   --color-card: #ffffff;
-  --color-ink: #1c2723;
-  --color-ink-soft: #46554f;
-  --color-line: #c9d5ce;
-  --color-rule: #c8423a;
-  --color-rule-deep: #a8342d;
+  --color-ink: #172629;
+  --color-ink-soft: #435559;
+  --color-line: #c6d8dc;
+  --color-rule: #c23a4e;
+  --color-rule-deep: #9f2d3f;
   --color-blueline: #cfe0f3;
   --color-mustard: #f2c75c;
   --color-salmon: #f2b1a4;
@@ -26,15 +26,57 @@
   --color-ok-bg: #e3f3e9;
   --color-warn: #8a5300;
   --color-warn-bg: #fff1cc;
+  --color-danger-bg: #fde4e1;
+  --color-error-bg: #fff4f2;
+  --color-note-bg: #eef3ff;
+  --color-line-strong: #a3bcc3;
+  --color-doc: #2a3639;
+  --color-on-shell: #e2f0f3;
+  --color-on-shell-soft: #c6e0e6;
+  --color-muted: #66746e;
+  --color-enamel-ink: #0b5563;
 
   --font-sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-typed: "Courier Prime", "Courier New", ui-monospace, monospace;
   --font-hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
 
-  --shadow-card: 0 1px 2px rgb(20 40 33 / 0.08), 0 10px 24px -12px rgb(20 63 52 / 0.35);
-  --shadow-card-lift: 0 2px 4px rgb(20 40 33 / 0.08), 0 18px 32px -14px rgb(20 63 52 / 0.45);
+  --shadow-card: 0 1px 2px rgb(8 40 46 / 0.08), 0 10px 24px -12px rgb(8 63 73 / 0.35);
+  --shadow-card-lift: 0 2px 4px rgb(8 40 46 / 0.08), 0 18px 32px -14px rgb(8 63 73 / 0.45);
 
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* Dark mode: same world at night. The shell stays enamel, cards become deep slate-green
+   stock, and the accents lighten so they keep their contrast. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-enamel: #0d4a56;
+  --color-enamel-deep: #08191d;
+  --color-enamel-soft: #163940;
+  --color-ground: #10181a;
+  --color-ground-deep: #172225;
+  --color-card: #1a2629;
+  --color-ink: #e3eef0;
+  --color-ink-soft: #a6b9bd;
+  --color-line: #2e4146;
+  --color-line-strong: #465f66;
+  --color-rule: #c23a4e;
+  --color-rule-deep: #f48b9a;
+  --color-blueline: #2c4566;
+  --color-pen: #9bb7ff;
+  --color-ok: #7fd3a1;
+  --color-ok-bg: #1c3a2a;
+  --color-warn: #f2c46b;
+  --color-warn-bg: #3a2f14;
+  --color-danger-bg: #3d1f1c;
+  --color-error-bg: #2c1a18;
+  --color-note-bg: #1f2b45;
+  --color-doc: #d2dfe2;
+  --color-muted: #8d9b95;
+  --color-enamel-ink: #86d2df;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-card-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 32px -14px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
@@ -65,7 +107,7 @@
     border-radius: 4px;
   }
   input, textarea, select { caret-color: var(--color-rule); }
-  input::placeholder, textarea::placeholder { color: #66746e; }
+  input::placeholder, textarea::placeholder { color: var(--color-muted); }
   * { scrollbar-color: #9fb3a9 transparent; }
   .tabular { font-variant-numeric: tabular-nums; }
 }
@@ -84,15 +126,15 @@
   }
   .field {
     width: 100%;
-    border: 1.5px solid #9fb2a8;
-    background: #fff;
+    border: 1.5px solid var(--color-line-strong);
+    background: var(--color-card);
     border-radius: 6px;
     padding: 0.6rem 0.75rem;
     font: inherit;
     color: var(--color-ink);
     transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .field:hover { border-color: var(--color-enamel); }
+  .field:hover { border-color: var(--color-enamel-ink); }
   .field:focus { outline: none; border-color: var(--color-pen); box-shadow: 0 0 0 3px rgb(31 79 181 / 0.2); }
   .field[aria-invalid="true"] { border-color: var(--color-rule); }
   .label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
@@ -111,23 +153,24 @@
   .btn-primary:hover:not(:disabled) { background: var(--color-rule-deep); }
   .btn-green { background: var(--color-enamel); color: #fff; }
   .btn-green:hover:not(:disabled) { background: var(--color-enamel-deep); }
-  .btn-quiet { background: #fff; color: var(--color-enamel); border: 1.5px solid var(--color-enamel); }
+  .btn-quiet { background: var(--color-card); color: var(--color-enamel-ink); border: 1.5px solid var(--color-enamel-ink); }
   .btn-quiet:hover:not(:disabled) { background: var(--color-enamel-soft); }
 
   /* Recipe-tin divider tab */
   .tab {
     display: inline-flex; align-items: center; gap: 0.4rem;
     border-radius: 8px 8px 0 0; padding: 0.35rem 0.9rem 0.45rem;
-    font-weight: 700; font-size: 0.85rem; color: var(--color-ink);
+    font-weight: 700; font-size: 0.85rem; color: #172629;
   }
 
   /* Highlighter marks on the marked-up claim */
-  .hl { border-radius: 2px; padding: 0.05em 0.1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: box-shadow 0.15s; cursor: default; }
+  .hl { color: #172629; border-radius: 2px; padding: 0.05em 0.1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: box-shadow 0.15s; cursor: default; }
   .hl-reason { background: linear-gradient(transparent 12%, var(--color-highlight) 12%, var(--color-highlight) 88%, transparent 88%); }
   .hl-owe { background: linear-gradient(transparent 12%, var(--color-highlight-pink) 12%, var(--color-highlight-pink) 88%, transparent 88%); }
   .hl-deadline { background: linear-gradient(transparent 12%, var(--color-highlight-blue) 12%, var(--color-highlight-blue) 88%, transparent 88%); }
   .hl-issue { background: linear-gradient(transparent 12%, #ffd8a8 12%, #ffd8a8 88%, transparent 88%); }
   .hl.is-active { box-shadow: 0 0 0 2px var(--color-pen); }
+  .hl .note-num { color: #1f4fb5; border-color: #1f4fb5; }
   .note-num {
     display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 999px;
     border: 1.5px solid var(--color-pen); color: var(--color-pen);

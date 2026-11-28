@@ -53,7 +53,7 @@ a "Re:" line with the member ID, claim number and date of service, a greeting, t
 (for Medicare or Medicare Advantage, say the next level of appeal instead of external review),
 then "Sincerely," and the person's name.
 Where a needed detail is missing, put a short bracketed placeholder like [Claim number] instead of inventing it.
-Only output the letter.`;
+Only output the letter (and, when asked, its translation).`;
 
 function appealPrompt(a: AppealInput): string {
   const coverage: Record<AppealInput["coverage_type"], string> = {
@@ -86,25 +86,62 @@ function appealPrompt(a: AppealInput): string {
   ].join("\n");
 }
 
+const SPANISH = `
+
+Write every part of your answer in Spanish (neutral Latin American Spanish, using "usted"), in the same plain, warm style.
+Keep any quote copied from the paperwork exactly as it appears, in its original language.`;
+
+const SPANISH_LETTER = `
+
+The person reads Spanish. Write the letter itself in English, because that is what the insurer will read.
+After the letter, add a line that says "--- Traducción al español (solo para usted, no la envíe) ---" and then a full Spanish translation of the letter.`;
+
+const ERR = {
+  en: {
+    method: "Use POST.",
+    nokey: "The AI helper isn't set up yet. The site owner needs to add an API key.",
+    bad: "That request was missing something or was too long. Please check what you entered and try again.",
+    claim: "We couldn't read that paperwork. Try pasting just the part about the claim, or use the form instead.",
+    benefits: "We couldn't summarize that text. Try pasting the cost table from your Summary of Benefits.",
+    appeal: "We couldn't write that letter. Please check the details and try again.",
+    busy: "Lots of people are using the helper right now. Please wait a minute and try again.",
+    api: "The helper had trouble answering. Please try again in a moment.",
+    other: "Something went wrong on our end. Please try again.",
+  },
+  es: {
+    method: "Use POST.",
+    nokey: "El asistente de IA todavía no está configurado. El dueño del sitio debe agregar una clave de API.",
+    bad: "A la solicitud le faltaba algo o era demasiado larga. Revise lo que escribió e inténtelo de nuevo.",
+    claim: "No pudimos leer esos papeles. Pegue solo la parte del reclamo o use el formulario.",
+    benefits: "No pudimos resumir ese texto. Pegue la tabla de costos de su Resumen de Beneficios.",
+    appeal: "No pudimos escribir esa carta. Revise los datos e inténtelo de nuevo.",
+    busy: "Mucha gente está usando el asistente ahora. Espere un minuto e inténtelo de nuevo.",
+    api: "El asistente tuvo problemas para responder. Inténtelo de nuevo en un momento.",
+    other: "Algo salió mal de nuestro lado. Inténtelo de nuevo.",
+  },
+};
+
 function text(msg: Anthropic.Message): string {
   return msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");
+  const e = ERR[(req.body as { lang?: string } | undefined)?.lang === "es" ? "es" : "en"];
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "Use POST." });
+    return res.status(405).json({ error: e.method });
   }
   if (!process.env.ANTHROPIC_API_KEY) {
-    return res.status(503).json({ error: "The AI helper isn't set up yet. The site owner needs to add an API key." });
+    return res.status(503).json({ error: e.nokey });
   }
 
   const parsed = RequestSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "That request was missing something or was too long. Please check what you entered and try again." });
+    return res.status(400).json({ error: e.bad });
   }
   const body = parsed.data;
+  const es = body.lang === "es";
 
   try {
     if (body.task === "claim") {
@@ -112,11 +149,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         model: MODEL,
         max_tokens: 16000,
         output_config: { effort: "medium", format: zodOutputFormat(ClaimExplanationSchema) },
-        system: CLAIM_SYSTEM,
+        system: CLAIM_SYSTEM + (es ? SPANISH : ""),
         messages: [{ role: "user", content: `Here is my insurance paperwork:\n\n<paperwork>\n${body.text}\n</paperwork>` }],
       });
       if (msg.stop_reason === "refusal" || !msg.parsed_output) {
-        return res.status(422).json({ error: "We couldn't read that paperwork. Try pasting just the part about the claim, or use the form instead." });
+        return res.status(422).json({ error: e.claim });
       }
       return res.status(200).json({ result: msg.parsed_output });
     }
@@ -126,11 +163,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         model: MODEL,
         max_tokens: 16000,
         output_config: { effort: "medium", format: zodOutputFormat(BenefitsSummarySchema) },
-        system: BENEFITS_SYSTEM,
+        system: BENEFITS_SYSTEM + (es ? SPANISH : ""),
         messages: [{ role: "user", content: `Here is text from my plan documents:\n\n<plan>\n${body.text}\n</plan>` }],
       });
       if (msg.stop_reason === "refusal" || !msg.parsed_output) {
-        return res.status(422).json({ error: "We couldn't summarize that text. Try pasting the cost table from your Summary of Benefits." });
+        return res.status(422).json({ error: e.benefits });
       }
       return res.status(200).json({ result: msg.parsed_output });
     }
@@ -140,23 +177,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       model: MODEL,
       max_tokens: 16000,
       output_config: { effort: "medium" },
-      system: APPEAL_SYSTEM,
+      system: APPEAL_SYSTEM + (es ? SPANISH_LETTER : ""),
       messages: [{ role: "user", content: appealPrompt(input) }],
     });
     const letter = text(msg);
     if (msg.stop_reason === "refusal" || !letter) {
-      return res.status(422).json({ error: "We couldn't write that letter. Please check the details and try again." });
+      return res.status(422).json({ error: e.appeal });
     }
     return res.status(200).json({ result: { letter } });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) {
-      return res.status(429).json({ error: "Lots of people are using the helper right now. Please wait a minute and try again." });
+      return res.status(429).json({ error: e.busy });
     }
     if (err instanceof Anthropic.APIError) {
       console.error("Claude API error", err.status);
-      return res.status(502).json({ error: "The helper had trouble answering. Please try again in a moment." });
+      return res.status(502).json({ error: e.api });
     }
     console.error("Unexpected error");
-    return res.status(500).json({ error: "Something went wrong on our end. Please try again." });
+    return res.status(500).json({ error: e.other });
   }
 }

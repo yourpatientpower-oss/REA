@@ -55,3 +55,34 @@ export const EXAMPLE_RESULT: ClaimExplanation = {
     denial_reason: "CO-197 Precertification/authorization/notification absent",
   },
 };
+
+/* The same example explained in Spanish. Quotes stay in English because they must match the
+   (English) statement text the highlights point at. */
+export const EXAMPLE_RESULT_ES: ClaimExplanation = {
+  ...EXAMPLE_RESULT,
+  headline: "Le negaron la resonancia magnética porque nadie le pidió a su plan que la aprobara antes.",
+  what_happened:
+    "Su plan quería aprobar esta resonancia antes de que se la hicieran. Ese paso se llama autorización previa. El centro de imágenes envió el reclamo, pero el plan no tenía ninguna aprobación registrada, así que no pagó nada.",
+  what_you_owe: {
+    amount: "$1,840.00",
+    explanation:
+      "El estado de cuenta dice que los $1,840 completos son suyos, pero espere antes de pagar. Las negaciones por falta de aprobación son de las más fáciles de arreglar, y el centro de imágenes quizá pueda pedir la aprobación después.",
+  },
+  looks_off: [
+    { issue: "Pedir la aprobación quizá le tocaba al proveedor", why: "Normalmente es el consultorio del médico el que pide la autorización previa. Si no lo hizo, un proveedor dentro de la red a menudo no puede cobrárselo a usted." },
+    { issue: "La cantidad permitida dice $0.00", why: "Es normal en una negación completa, pero significa que el plan nunca evaluó el precio. Pregunte cuánto permitiría si se aprueba." },
+  ],
+  next_steps: [
+    "Llame a Lakeside Imaging Center y pregunte si pidieron la autorización previa para esta resonancia.",
+    "Pídale al consultorio de su médico que solicite una autorización retroactiva a Evergreen Choice.",
+    "Pídale al centro de imágenes que detenga el cobro mientras se resuelve.",
+    "Si el plan sigue diciendo que no, envíe una apelación dentro de los 180 días desde el 04/18/2026.",
+  ],
+  highlights: [
+    { quote: "CO-197 Precertification/authorization/notification absent", kind: "reason", note: "Nadie le pidió a su plan que lo aprobara antes. Tiene arreglo." },
+    { quote: "Patient responsibility: $1,840.00", kind: "owe", note: "No pague todavía. Pida que detengan el cobro." },
+    { quote: "Allowed amount: $0.00", kind: "issue", note: "El plan nunca puso precio. Es por la negación." },
+    { quote: "within 180 days", kind: "deadline", note: "Su fecha límite: más o menos a mediados de octubre de 2026." },
+  ],
+  double_check: "Llame al número de su tarjeta del seguro para confirmar la fecha límite de la apelación y la dirección a donde enviarla.",
+};

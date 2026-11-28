@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Info, ShieldCheck } from "lucide-react";
-import { findTerm } from "../data/glossary";
+import { findTerm, localize } from "../data/glossary";
+import { useLang, useT } from "../prefs";
 
 /* ---------- Index card ---------- */
 export function IndexCard({
@@ -26,7 +27,7 @@ export function IndexCard({
       {title && (
         <header className="card-rule flex items-baseline gap-3 px-5 pt-4 pb-2.5 sm:px-6">
           {num !== undefined && (
-            <span aria-hidden="true" className="font-typed text-lg font-bold text-rule">
+            <span aria-hidden="true" className="font-typed text-lg font-bold text-rule-deep">
               {num}.
             </span>
           )}
@@ -45,7 +46,7 @@ export function PageHead({ title, lead, children }: { title: string; lead: React
     <div className="bg-enamel text-white">
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20">
         <h1 className="max-w-3xl text-[2.1rem] sm:text-5xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-[#e3eee8]">{lead}</p>
+        <p className="mt-4 max-w-2xl text-lg text-on-shell">{lead}</p>
         {children}
       </div>
     </div>
@@ -54,7 +55,9 @@ export function PageHead({ title, lead, children }: { title: string; lead: React
 
 /* ---------- Glossary term with a tap/hover definition ---------- */
 export function Term({ id, children }: { id: string; children?: ReactNode }) {
-  const term = findTerm(id);
+  const lang = useLang();
+  const found = findTerm(id);
+  const term = found && localize(found, lang);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const tipId = useId();
@@ -93,12 +96,12 @@ export function Term({ id, children }: { id: string; children?: ReactNode }) {
         <span
           role="tooltip"
           id={tipId}
-          className="absolute top-full left-1/2 z-40 mt-2 block w-[min(19rem,80vw)] -translate-x-1/2 rounded-md bg-white p-4 text-left text-[0.9rem] leading-snug font-normal text-ink shadow-[var(--shadow-card-lift)] ring-1 ring-line"
+          className="absolute top-full left-1/2 z-40 mt-2 block w-[min(19rem,80vw)] -translate-x-1/2 rounded-md bg-card p-4 text-left text-[0.9rem] leading-snug font-normal text-ink shadow-[var(--shadow-card-lift)] ring-1 ring-line"
         >
           <span className="card-rule mb-2 block pb-1.5 font-bold">{term.term}{term.aka ? ` (${term.aka})` : ""}</span>
           <span className="block">{term.definition}</span>
           <Link to={`/glossary#${term.id}`} className="mt-2 inline-block font-bold text-pen underline">
-            See an example
+            {lang === "es" ? "Ver un ejemplo" : "See an example"}
           </Link>
         </span>
       )}
@@ -108,33 +111,36 @@ export function Term({ id, children }: { id: string; children?: ReactNode }) {
 
 /* ---------- Notices ---------- */
 export function Disclaimer({ className = "" }: { className?: string }) {
+  const text = useT({
+    en: "This site gives general information, not legal or medical advice. For help, contact your insurer, your state's insurance department, or a patient advocate.",
+    es: "Este sitio da información general, no consejos legales ni médicos. Para obtener ayuda, comuníquese con su aseguradora, con el departamento de seguros de su estado o con un defensor del paciente.",
+  });
   return (
     <p className={`flex gap-3 rounded-md bg-ground-deep px-4 py-3 text-[0.9rem] text-ink-soft ${className}`}>
-      <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-enamel" />
-      <span>
-        This site gives general information, not legal or medical advice. For help, contact your insurer, your state's insurance
-        department, or a patient advocate.
-      </span>
+      <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-enamel-ink" />
+      <span>{text}</span>
     </p>
   );
 }
 
 export function PrivacyNote({ className = "" }: { className?: string }) {
+  const text = useT({
+    en: "We don't save what you paste. It's used once to write your answer, then it's gone. Please remove your Social Security number first.",
+    es: "No guardamos lo que pega. Se usa una sola vez para escribir su respuesta y luego se borra. Antes de pegar, quite su número de Seguro Social.",
+  });
   return (
     <p className={`flex gap-3 text-[0.9rem] text-ink-soft ${className}`}>
       <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ok" />
-      <span>
-        We don't save what you paste. It's used once to write your answer, then it's gone. Please remove your Social Security
-        number first.
-      </span>
+      <span>{text}</span>
     </p>
   );
 }
 
 export function ErrorNote({ children }: { children: ReactNode }) {
+  const title = useT({ en: "That didn't work.", es: "No funcionó." });
   return (
-    <div role="alert" className="rounded-md border-2 border-rule bg-[#fff4f2] px-4 py-3 text-[0.95rem]">
-      <strong className="block text-rule-deep">That didn't work.</strong>
+    <div role="alert" className="rounded-md border-2 border-rule bg-error-bg px-4 py-3 text-[0.95rem]">
+      <strong className="block text-rule-deep">{title}</strong>
       {children}
     </div>
   );

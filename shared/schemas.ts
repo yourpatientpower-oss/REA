@@ -74,9 +74,10 @@ export const AppealInputSchema = z.object({
 });
 export type AppealInput = z.infer<typeof AppealInputSchema>;
 
+const Lang = z.enum(["en", "es"]).default("en");
 export const RequestSchema = z.discriminatedUnion("task", [
-  z.object({ task: z.literal("claim"), text: z.string().max(20000) }),
-  z.object({ task: z.literal("benefits"), text: z.string().min(20).max(30000) }),
-  z.object({ task: z.literal("appeal"), input: AppealInputSchema }),
+  z.object({ task: z.literal("claim"), text: z.string().max(20000), lang: Lang }),
+  z.object({ task: z.literal("benefits"), text: z.string().min(20).max(30000), lang: Lang }),
+  z.object({ task: z.literal("appeal"), input: AppealInputSchema, lang: Lang }),
 ]);
-export type AiRequest = z.infer<typeof RequestSchema>;
+export type AiRequest = z.input<typeof RequestSchema>;
