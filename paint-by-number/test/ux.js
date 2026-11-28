@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+const S=process.argv[2];
+(async()=>{const b=await chromium.launch();const u='file:///home/user/REA/paint-by-number/dist/A-Year-of-Color.html';
+const p=await b.newPage({viewport:{width:820,height:1180}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(u+'#dec-19');await p.waitForTimeout(1200);await p.screenshot({path:S+'/u_closed.png'});
+const dots=await p.$$eval('circle.dot.show',x=>x.length), nums=await p.$$eval('text.num:not(.tiny):not(.off)',x=>x.length);console.log('fit view: dots',dots,'readable numbers',nums);
+await p.click('#toolsbtn');await p.waitForTimeout(500);await p.screenshot({path:S+'/u_open.png'});
+console.log('drawer open:',await p.$eval('#drawer',d=>d.classList.contains('open')));
+await p.waitForTimeout(5400);console.log('auto-hidden after 5s:',!(await p.$eval('#drawer',d=>d.classList.contains('open'))));
+// tap a dot whose color isn't selected
+const tgt=await p.evaluate(()=>{const sel=document.querySelector('.sw.sel').dataset.n;const ds=[...document.querySelectorAll('circle.dot.show')];for(const d of ds){const ri=d.dataset.l;const t=document.querySelector('text.num[data-l="'+ri+'"]');if(t.textContent!==sel){const r=d.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,n:t.textContent};}}return null;});
+const vb0=await p.$eval('#art',a=>a.getAttribute('viewBox'));
+await p.mouse.click(tgt.x,tgt.y);await p.waitForTimeout(900);
+const vb1=await p.$eval('#art',a=>a.getAttribute('viewBox'));console.log('tap dot: viewBox',vb0,'->',vb1,'toast:',await p.textContent('#toast'));
+await p.screenshot({path:S+'/u_zoom.png'});
+const dots2=await p.$$eval('circle.dot.show',x=>x.length);console.log('dots after zoom',dots2);
+await p.goto(u+'#dec');await p.waitForTimeout(2500);await p.screenshot({path:S+'/u_month.png'});
+await p.goto(u);await p.waitForTimeout(3000);await p.screenshot({path:S+'/u_home.png',clip:{x:0,y:600,width:820,height:580}});
+const ph=await b.newPage({viewport:{width:400,height:860}});await ph.goto(u+'#jul-12');await ph.waitForTimeout(1000);await ph.click('#toolsbtn');await ph.waitForTimeout(500);await ph.screenshot({path:S+'/u_phone.png'});
+const ls=await b.newPage({viewport:{width:1180,height:820}});await ls.goto(u+'#jul-12');await ls.waitForTimeout(1000);await ls.screenshot({path:S+'/u_land.png'});
+await b.close();})();

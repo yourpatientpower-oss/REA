@@ -63,6 +63,20 @@
   }
   const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
 
+  // ---------- one matching icon set ----------
+  const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+  const IC = {
+    back: ico('<path d="M15 5l-7 7 7 7"/>'),
+    undo: ico('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>'),
+    find: ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
+    out: ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>'),
+    in: ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/>'),
+    whole: ico('<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 15l4.5-4.5 4 4 2.5-2.5L20 17"/>'),
+    hints: ico('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
+    restart: ico('<path d="M4 12a8 8 0 108-8 8.5 8.5 0 00-6 2.5L4 8.5"/><path d="M4 4v4.5h4.5"/>'),
+    tools: ico('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'),
+  };
+
   // ---------- full screen ----------
   const FS_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FS_OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -75,6 +89,7 @@
       b.querySelector('.fsi').innerHTML = fsOn() ? FS_OUT : FS_IN;
       const short = b.classList.contains('tool'); b.querySelector('.fsl').textContent = fsOn() ? (short ? 'Exit full' : 'Exit full screen') : (short ? 'Full' : 'Full screen');
       b.setAttribute('aria-pressed', fsOn());
+      b.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'Full screen'); b.title = fsOn() ? 'Exit full screen' : 'Full screen';
     });
   }
   function toggleFS(onFail) {
@@ -145,11 +160,11 @@
     document.title = m.name + ' · A Year of Color';
     const d = monthDone(m);
     app.innerHTML = `
-      <div class="topbar"><div class="wrap row"><a class="btn ghost" href="#">← All months</a></div></div>
+      <div class="topbar"><div class="wrap row"><a class="btn ghost back" href="#">${IC.back}<span>All months</span></a></div></div>
       <main class="wrap">
         <div class="mhead"><div><h1>${m.name}</h1><p class="muted">${esc(m.theme)} · ${d} of 20 finished</p></div></div>
         <div class="pics">${m.pics.map((p, i) => `
-          <a class="pic" href="#${picId(m, i)}"><div class="thumb" data-pi="${i}"><span class="loading">Loading…</span></div>
+          <a class="pic" href="#${picId(m, i)}"><div class="thumb" data-pi="${i}"><span class="loading">Loading…</span></div><div class="peek" data-pk="${i}" aria-hidden="true"></div>
           <div class="pbody"><span class="pnum">${i + 1}</span><span class="ptitle">${esc(p[0])}</span>
           <span class="pmeta"><span class="lvl lvl${level(i)}">${level(i)}</span><span class="status" data-st="${i}"></span></span></div></a>`).join('')}</div>
         <p class="muted center">Pictures get a little more detailed as you go.</p>
@@ -159,8 +174,9 @@
       if (i >= m.pics.length) return; const el = document.querySelector(`[data-pi="${i}"]`); if (!el) return;
       const id0 = picId(m, i), p = getPic(m, i, !!(state.p[id0] && state.p[id0].length && !state.done[id0])), f = fillsOf(p.id), st = document.querySelector(`[data-st="${i}"]`);
       el.innerHTML = picSVG(p, f, !!state.done[p.id], 'mt' + i);
+      const pk = document.querySelector(`[data-pk="${i}"]`); if (pk) { if (state.done[p.id]) pk.remove(); else pk.innerHTML = picSVG(p, null, true, 'pk' + i); }
       st.className = 'status ' + (state.done[p.id] ? 'done' : f.size ? 'going' : 'new');
-      st.textContent = state.done[p.id] ? 'Finished ✓' : f.size ? Math.round(f.size / p.paintable * 100) + '% painted' : 'New';
+      st.textContent = state.done[p.id] ? 'Finished ✓' : f.size ? 'In progress · ' + Math.round(f.size / p.paintable * 100) + '%' : 'New';
       i++; setTimeout(next, 0);
     };
     setTimeout(next, 30);
@@ -183,23 +199,29 @@
 
     app.innerHTML = `
       <div class="paint">
-        <div class="ptop">
-          <a class="btn ghost back" href="#${m.key}">← ${m.name}</a>
-          <div class="ptitlebox"><strong>${esc(pic.title)}</strong><span class="muted" id="pct"></span></div>
-          <div class="tools">
-            <button class="tool" id="undo" title="Undo"><span aria-hidden="true">↶</span><small>Undo</small></button>
-            <button class="tool" id="find" title="Find a space"><span aria-hidden="true">⌕</span><small>Find</small></button>
-            <button class="tool" id="zout" title="Zoom out"><span aria-hidden="true">−</span><small>Out</small></button>
-            <button class="tool" id="zin" title="Zoom in"><span aria-hidden="true">+</span><small>In</small></button>
-            <button class="tool" id="fit" title="Whole picture"><span aria-hidden="true">⤢</span><small>Whole</small></button>
-            ${fsBtnHTML('tool')}
-            <button class="tool hint-tog" id="hints" title="Turn hints on or off" aria-pressed="true"><span aria-hidden="true">✦</span><small id="hintlbl">Hints on</small></button>
-            <button class="tool" id="reset" title="Start over"><span aria-hidden="true">⟲</span><small>Restart</small></button>
+        <div class="ptopwrap">
+          <div class="ptop">
+            <a class="btn ghost back" href="#${m.key}">${IC.back}<span>${m.name}</span></a>
+            <div class="ptitlebox"><strong>${esc(pic.title)}</strong><span class="muted" id="pct"></span></div>
+            <button class="tool" id="undo" title="Undo"><span class="ic">${IC.undo}</span><small>Undo</small></button>
+            <button class="tool toolsbtn" id="toolsbtn" aria-expanded="false" aria-controls="drawer"><span class="ic">${IC.tools}</span><small id="toolslbl">Tools ▾</small></button>
           </div>
+          <div class="drawer" id="drawer" inert>
+            <div class="tools">
+              <button class="tool" id="find" title="Find a space"><span class="ic">${IC.find}</span><small>Find</small></button>
+              <button class="tool" id="zout" title="Zoom out"><span class="ic">${IC.out}</span><small>Out</small></button>
+              <button class="tool" id="zin" title="Zoom in"><span class="ic">${IC.in}</span><small>In</small></button>
+              <button class="tool" id="fit" title="Whole picture"><span class="ic">${IC.whole}</span><small>Whole</small></button>
+              ${fsBtnHTML('tool')}
+              <button class="tool hint-tog" id="hints" title="Turn hints on or off" aria-pressed="true"><span class="ic">${IC.hints}</span><small id="hintlbl">Hints on</small></button>
+              <span class="gap" aria-hidden="true"></span>
+              <button class="tool restart" id="reset" title="Start over"><span class="ic">${IC.restart}</span><small>Restart</small></button>
+            </div>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
         </div>
         <div class="stage" id="stage"></div>
         <div class="palette" id="palette" role="toolbar" aria-label="Paint colors"></div>
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <div class="sheet" id="sheet" hidden></div>
       </div>`;
     const stage = $('#stage'), palEl = $('#palette'), toastEl = $('#toast'), sheet = $('#sheet');
@@ -214,10 +236,10 @@
       if (sh.line) svg += `<path class="ln" d="${sh.d}" stroke-width="${sh.w}"${cp}/>`;
       else { const on = pic.auto.has(sh.ri) || fills.has(sh.ri); svg += `<path class="rg" data-i="${sh.ri}" d="${sh.d}" fill="${on ? COLORS[sh.c] : '#fff'}"${cp}/>`; }
     });
-    svg += `</g><g class="labels">${pic.labels.map(l => { const n = pic.regions[l.ri].n; const fs = Math.min(l.r * (n > 9 ? .78 : 1), 46); return `<text data-l="${l.ri}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${fs.toFixed(1)}"${fills.has(l.ri) || pic.auto.has(l.ri) ? ' class="off"' : ''}>${n}</text>`; }).join('')}</g></svg>`;
+    svg += `</g><g class="labels">${pic.labels.map(l => { const n = pic.regions[l.ri].n; const fs = Math.min(l.r * (n > 9 ? .78 : 1), 46); l.fs = fs; const off = fills.has(l.ri) || pic.auto.has(l.ri) ? ' off' : ''; return `<circle class="dot${off}" data-l="${l.ri}" cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="3"/><text class="num${off}" data-l="${l.ri}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${fs.toFixed(1)}">${n}</text>`; }).join('')}</g></svg>`;
     stage.innerHTML = svg;
     const art = $('#art'), paths = {}; art.querySelectorAll('.rg').forEach(el => paths[el.dataset.i] = el);
-    const labelsOf = {}; art.querySelectorAll('text[data-l]').forEach(t => (labelsOf[t.dataset.l] = labelsOf[t.dataset.l] || []).push(t));
+    const labelsOf = {}; art.querySelectorAll('[data-l]').forEach(t => (labelsOf[t.dataset.l] = labelsOf[t.dataset.l] || []).push(t));
 
     // palette
     const lum = hex => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
@@ -253,6 +275,7 @@
       }
       refreshPalette();
     }
+    const isTiny = ri => { const k = ppu(); const ls = pic.labels.filter(l => l.ri === ri); return ls.length > 0 && ls.every(l => l.fs * k < MINPX); };
     function tapAt(cx, cy) {
       const pt = art.createSVGPoint(); pt.x = cx; pt.y = cy; const q = pt.matrixTransform(art.getScreenCTM().inverse());
       const ri = regionAt(pic, q.x, q.y);
@@ -260,6 +283,11 @@
       if (pic.auto.has(ri) || fills.has(ri)) return;
       const n = pic.regions[ri].n;
       if (n === sel) paint(ri);
+      else if (isTiny(ri)) {
+        const big = pic.labels.filter(l => l.ri === ri).sort((a, b) => b.r - a.r)[0], r = art.getBoundingClientRect(), md = Math.min(r.width, r.height);
+        const w = Math.max(60, Math.min(V.w, md * big.fs / 18)); animateTo(big.x - w / 2, big.y - w / 2, w);
+        toast('Zoomed in so you can read the number.');
+      }
       else {
         const el = paths[ri]; el.classList.remove('nope'); void el.getBBox(); el.classList.add('nope');
         if (hintsOn()) toast(remaining(sel) ? `That space is number ${n}. You have color ${sel}.` : `That space is number ${n}.`);
@@ -271,7 +299,17 @@
 
     // ---- zoom & pan ----
     const V = { x: 0, y: 0, w: 1000 };
-    const apply = () => { V.w = Math.max(60, Math.min(1000, V.w)); const m = V.w * .5; V.x = Math.max(-m, Math.min(1000 - V.w + m, V.x)); V.y = Math.max(-m, Math.min(1000 - V.w + m, V.y)); if (V.w >= 999) { V.x = 0; V.y = 0; } art.setAttribute('viewBox', `${V.x.toFixed(1)} ${V.y.toFixed(1)} ${V.w.toFixed(1)} ${V.w.toFixed(1)}`); art.classList.toggle('zoomed', V.w < 600); };
+    const apply = () => { V.w = Math.max(60, Math.min(1000, V.w)); const m = V.w * .5; V.x = Math.max(-m, Math.min(1000 - V.w + m, V.x)); V.y = Math.max(-m, Math.min(1000 - V.w + m, V.y)); if (V.w >= 999) { V.x = 0; V.y = 0; } art.setAttribute('viewBox', `${V.x.toFixed(1)} ${V.y.toFixed(1)} ${V.w.toFixed(1)} ${V.w.toFixed(1)}`); art.classList.toggle('zoomed', V.w < 600); scheduleDots(); };
+    // numbers too small to read at this zoom show as dots instead
+    const MINPX = 11; let dotsQ = false;
+    const ppu = () => { const r = art.getBoundingClientRect(); return Math.min(r.width, r.height) / V.w; };
+    const dotEls = [...art.querySelectorAll('circle.dot')], numEls = [...art.querySelectorAll('text.num')];
+    function updateDots() {
+      dotsQ = false; const k = ppu(); if (!k) return;
+      pic.labels.forEach((l, j) => { const tiny = l.fs * k < MINPX; numEls[j].classList.toggle('tiny', tiny); dotEls[j].classList.toggle('show', tiny); if (tiny) dotEls[j].setAttribute('r', Math.min(l.r * .55, 4.5 / k).toFixed(2)); });
+    }
+    function scheduleDots() { if (!dotsQ) { dotsQ = true; requestAnimationFrame(updateDots); } }
+    window.addEventListener('resize', scheduleDots);
     const toSvg = (cx, cy) => { const pt = art.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(art.getScreenCTM().inverse()); };
     function zoomAround(f, sx, sy) { const nw = Math.max(60, Math.min(1000, V.w * f)); V.x = sx - (sx - V.x) * nw / V.w; V.y = sy - (sy - V.y) * nw / V.w; V.w = nw; apply(); }
     let anim = null;
@@ -297,6 +335,17 @@
       $('#keep').onclick = () => { sheet.hidden = true; };
       $('#wipe').onclick = () => { delete state.p[pic.id]; delete state.done[pic.id]; save(); sheet.hidden = true; paintView(m, i); };
     };
+
+    // pull-down toolbar: hidden until "Tools" is tapped, slides back up on its own
+    const drawer = $('#drawer'), toolsBtn = $('#toolsbtn'); let drawerT;
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open); open ? drawer.removeAttribute('inert') : drawer.setAttribute('inert', '');
+      toolsBtn.setAttribute('aria-expanded', open); toolsBtn.classList.toggle('on', open); $('#toolslbl').textContent = open ? 'Tools ▴' : 'Tools ▾';
+      clearTimeout(drawerT); if (open) drawerT = setTimeout(() => setDrawer(false), 5000);
+    }
+    toolsBtn.onclick = () => setDrawer(!drawer.classList.contains('open'));
+    drawer.addEventListener('click', e => { if (e.target.closest('#reset')) return setDrawer(false); if (drawer.classList.contains('open')) setDrawer(true); });
+    stage.addEventListener('pointerdown', () => { if (drawer.classList.contains('open')) setDrawer(false); });
 
     // pointer handling: tap to paint, drag to pan, pinch to zoom
     const pts = new Map(); let start = null, pinch = null, moved = false;
