@@ -5,5 +5,26 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-04T06:50:00.436Z",
+        "reason": "Claude: the NVIDIA briefing in reports/ is a separate client deliverable, not part of the Plainly site that DESIGN.md governs"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "reports/nvidia-china-export/template.html"
+        ],
+        "createdAt": "2026-12-04T06:51:35.940Z",
+        "reason": "Claude: .figband has only a bottom rule and 40px padding above it; side inset comes from the inner .wrap gutter, verified in screenshots"
+      }
+    ]
   }
 }

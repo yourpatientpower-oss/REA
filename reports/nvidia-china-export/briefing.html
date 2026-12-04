@@ -1,0 +1,1541 @@
+<title>NVIDIA China Export Briefing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client briefing a strategy, compliance and procurement team will scan and then rely on
+   IDEA a regulator's dossier: plain ground, exact rules, one yellow mark for "a sale is possible here"
+   PICTURE five chip families on a true time scale, coloured by what U.S. rules allowed at each moment
+   COLOUR white ground, near-black ink, concrete #d8d8d4 planes, safety yellow #ffe600 for licensed windows; night #1a1a19
+   TYPE Hanken Grotesk 800 for titles, Hanken Grotesk 400/600 for text and tables
+   LAYOUT laptop: modest title and conclusion across the top, timeline full width beneath, then contents rail beside the report; phone: title, timeline, report */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#121211,#f0f0eb);--muted:light-dark(#4b4b46,#b8b8b0);--plane:light-dark(#d8d8d4,#3b3b36);--soft:light-dark(#f3f3f0,#232320);--rule:light-dark(#cfcfca,#46463f);--yellow:#ffe600;--on-yellow:#121211;--hatch:light-dark(#121211,#f0f0eb)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yellow);color:var(--on-yellow)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--yellow)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{padding-block:clamp(28px,5vw,64px) 8px}
+.mast-grid{display:grid;gap:20px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.mast-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end}}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.lede{font-size:clamp(17px,1.6vw,19px);line-height:1.5;margin:0;max-width:52ch}
+.meta{margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.meta strong{color:var(--ink);font-weight:600}
+.notice{margin-top:22px;border:1px solid var(--rule);background:var(--soft);padding:10px 14px;font-size:14px;line-height:1.5;color:var(--ink);border-radius:2px}
+.figband{padding-block:28px 40px;border-bottom:1px solid var(--rule)}
+.fighead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:14px}
+.fighead h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:22px;height:12px;border-radius:1px;flex:none}
+.s-open{background:var(--plane)}
+.s-denied{background:var(--ink)}
+.s-licensed{background:var(--yellow)}
+.s-eligible{background:repeating-linear-gradient(135deg,var(--yellow) 0 3px,var(--plane) 3px 7px)}
+.s-halted{background:repeating-linear-gradient(135deg,var(--hatch) 0 2px,var(--yellow) 2px 6px)}
+.chart{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:0 14px}
+.lane-l{font-size:14px;font-weight:600;align-self:center;line-height:1.25;padding-block:6px}
+.lane{position:relative;height:30px;margin-block:5px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--rule) calc(20% - 1px) 20%)}
+.seg{position:absolute;top:0;bottom:0;border-radius:1px}
+.seg:hover{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.axis{position:relative;height:22px;border-top:1px solid var(--ink);font-size:13px;color:var(--muted)}
+.axis span{position:absolute;top:4px;transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pins{position:relative;height:52px}
+.pin{position:absolute;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);font-size:11px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;text-decoration:none}
+.pin::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;background:var(--ink);height:var(--stem)}
+.pin:hover{background:var(--yellow);color:var(--on-yellow)}
+.lane::after{content:"";position:absolute;left:var(--today);top:-5px;bottom:-5px;border-left:1.5px dashed var(--ink);z-index:3}
+.sw-today{width:0;height:14px;border-left:1.5px dashed var(--ink)}
+.lanes-col{position:relative}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 28px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.45}
+.keys li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.keys .n{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.keys time{font-weight:600;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block:40px 80px}
+@media(min-width:1040px){.layout{grid-template-columns:220px minmax(0,1fr)}}
+.toc{font-size:14px;line-height:1.4}
+.toc h2{font-size:14px;font-weight:700;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:5px 8px;margin-left:-8px;text-decoration:none;border-radius:2px;color:var(--muted)}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.on{background:var(--yellow);color:var(--on-yellow);font-weight:600}
+@media(min-width:1040px){.toc nav{position:sticky;top:max(20px,env(safe-area-inset-top,0px))}}
+@media(max-width:1039px){.toc ol{grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:2px 18px}}
+article h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:64px 0 16px;padding-top:18px;border-top:2px solid var(--ink)}
+article h2:first-child{margin-top:0}
+article h3{font-size:19px;font-weight:700;margin:36px 0 10px;letter-spacing:-.01em}
+article p,article li{max-width:72ch}
+article p{margin:0 0 14px}
+article ul,article ol{padding-left:22px;margin:0 0 16px}
+article li{margin-bottom:8px}
+article li::marker{color:var(--muted)}
+article strong{font-weight:700}
+article em{font-style:italic}
+article code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:2px}
+.scroll{overflow-x:auto;margin:18px 0 22px;border-top:2px solid var(--ink);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:700;padding:10px 12px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom;white-space:nowrap}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600}
+tbody tr:hover{background:var(--soft)}
+table.wide{min-width:1180px}
+.wide td{min-width:7.5em}
+.wide td:first-child{min-width:0;width:1%}
+a.sid{font-weight:600;white-space:nowrap}
+tr:target{background:color-mix(in srgb,var(--yellow) 55%,transparent)}
+.st{display:inline-block;padding:1px 8px;border-radius:2px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.st-active{background:var(--yellow);color:var(--on-yellow)}
+.st-superseded{background:var(--plane);color:var(--ink)}
+.st-rescinded{border-color:var(--ink);text-decoration:line-through;text-decoration-thickness:1px}
+.st-partially-reversed{background:repeating-linear-gradient(135deg,var(--plane) 0 4px,transparent 4px 7px);border-color:var(--rule)}
+.st-unclear{border:1px dashed var(--ink)}
+.explainer{margin:20px 0 24px;border:2px solid var(--ink);background:var(--soft);padding:22px clamp(16px,3vw,32px) 10px;border-radius:2px}
+.explainer p:first-child strong{font-size:19px}
+.explainer ol{counter-reset:r}
+.appx-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:18px 0 4px}
+.appx-tools label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.appx-tools input,.appx-tools select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink);min-height:44px}
+.appx-tools input{width:min(22em,100%)}
+.count{font-size:14px;color:var(--muted);margin-left:auto;padding-bottom:10px}
+#appx th button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+#appx th button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#appx th button::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:var(--muted);margin-top:4px;opacity:.5}
+#appx th[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:var(--ink);margin-top:-4px;opacity:1}
+#appx th[aria-sort=descending] button::after{border-top-color:var(--ink);opacity:1}
+#appx td{min-width:10em}
+#appx td.long{min-width:22em}
+#appx td.n{min-width:0;white-space:nowrap}
+.empty{padding:24px 0;color:var(--muted)}
+.foot{border-top:1px solid var(--rule);padding-block:24px 40px;font-size:13px;color:var(--muted)}
+::-webkit-scrollbar{height:10px;width:10px}
+::-webkit-scrollbar-thumb{background:var(--plane);border-radius:2px}
+::-webkit-scrollbar-track{background:transparent}
+@media(prefers-reduced-motion:no-preference){.seg{animation:draw .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 70ms)}}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:600px){.chart{grid-template-columns:minmax(0,1fr)}.lane-l{padding:8px 0 0;font-size:13px}.lane{margin-top:3px}.axis-l,.pins-l{display:none}table{font-size:13px}th,td{padding:8px 10px 8px 0}}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-grid">
+      <h1>NVIDIA and China: AI-chip export controls, licenses and revenue</h1>
+      <div>
+        <p class="lede">U.S. policy has moved from open sales to case-by-case licensing for the H200. Little of that permission has turned into revenue: Beijing limited imports, and NVIDIA stopped H200 sales to China on 17 November 2026.</p>
+      </div>
+    </div>
+    <p class="meta"><strong>Client briefing.</strong> Last updated 4 December 2026. Covers May 2020 to 4 December 2026, built from a 33-event dataset.</p>
+    <p class="notice">Informational only, not legal, compliance, investment or procurement advice. Export status depends on the item's classification, destination, end user, end use, license conditions and the transaction date.</p>
+  </div>
+</header>
+
+<section class="figband" aria-labelledby="fig-title">
+  <div class="wrap">
+    <div class="fighead">
+      <h2 id="fig-title">What U.S. rules allowed for each chip family, 2022 to today</h2>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="sw s-open"></span>Sold without a license</li>
+        <li><span class="sw s-denied"></span>License required, none granted</li>
+        <li><span class="sw s-licensed"></span>Licensed sales possible</li>
+        <li><span class="sw s-eligible"></span>Eligible for review, no licenses reported</li>
+        <li><span class="sw s-halted"></span>NVIDIA halted sales</li>
+        <li><span class="sw-today"></span>Today, 4 Dec 2026</li>
+      </ul>
+    </div>
+    <div class="chart" id="chart" role="img" aria-label="Timeline of China export status for A100 and H100, A800 and H800, H20, H200, and Blackwell chips from 2022 to December 2026"></div>
+    <ol class="keys" id="keys"></ol>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <aside class="toc"><nav aria-label="Contents"><h2>Contents</h2><ol id="toc"><li><a href="#1-executive-summary">1. Executive summary</a></li><li><a href="#2-bottom-line">2. Bottom line</a></li><li><a href="#3-policy-timeline">3. Policy timeline</a></li><li><a href="#4-chip-by-chip-status">4. Chip-by-chip status</a></li><li><a href="#5-bis-rules-and-licensing-framework">5. BIS rules and licensing framework</a></li><li><a href="#6-financial-impact-analysis">6. Financial impact analysis</a></li><li><a href="#7-what-authorized-to-sell-does-and-does-not-mean">7. What &quot;authorized to sell&quot; does and does not mean</a></li><li><a href="#8-risks-open-questions-and-monitoring-points">8. Risks, open questions and monitoring points</a></li><li><a href="#9-sources-and-methodology">9. Sources and methodology</a></li><li><a href="#10-assumptions">10. Assumptions</a></li><li><a href="#11-facts-to-verify-before-reliance">11. Facts to verify before reliance</a></li><li><a href="#12-monitoring-calendar">12. Monitoring calendar</a></li><li><a href="#appendix">Appendix: event table</a></li></ol></nav></aside>
+  <article id="report">
+<h2 id="1-executive-summary">1. Executive summary</h2>
+<p>Until August 2022, NVIDIA sold its top data-center GPUs, the A100 and its systems, into China under general export rules. Since then, U.S. policy has moved in layers. A letter-based license requirement came first in August 2022. Rule-based thresholds followed in October 2022 and were tightened in October 2023. NVIDIA's China-specific designs then lost their compliant status one after another.</p>
+<ul>
+<li><strong>A100 and H100</strong> have needed a license for China since 26 August 2022.</li>
+<li><strong>A800 and H800</strong>, the China variants with slower interconnect, were caught by the October 2023 rule, effective immediately on 23 October 2023.</li>
+<li><strong>H20</strong>, designed to sit under the 2023 thresholds, was NVIDIA's main China product until 9 April 2025, when it too became license-dependent. NVIDIA took a <strong>$4.5 billion charge</strong> (company-disclosed). Licenses granted from August 2025 produced only about <strong>$60 million</strong> of H20 revenue (company-disclosed). A <strong>15% government revenue share</strong> was announced but never codified.</li>
+<li><strong>H200</strong> followed a different route. On 8 December 2025 the President announced sales to "approved customers" with <strong>25%</strong> to the U.S. In January 2026 two separate actions put this in place. A <strong>Section 232 tariff</strong> of 25% applies when chips enter the U.S. for mandatory testing. A <strong>BIS rule</strong> moved H200-class chips to <strong>case-by-case</strong> review for China and Macau, subject to nine exporter certifications.</li>
+</ul>
+<p>Approvals did not translate cleanly into sales. As of 11 May 2026, BIS had approved licenses covering <strong>879,868</strong> NVIDIA and AMD chips for Chinese buyers, and none had shipped (congressional records, media-reported). Beijing restricted imports, and NVIDIA booked a <strong>$0.4 billion H200 charge</strong>. Shipments then reached <strong>$2.4 billion</strong> in the quarter to 25 October 2026 (company-disclosed). On 17 November 2026 NVIDIA said it had stopped selling H200 to China, and its outlook now assumes <strong>no China data-center compute revenue</strong>.</p>
+<p>Keep four things apart throughout this report: a <strong>restriction</strong>, a <strong>license requirement</strong>, an <strong>approved license</strong>, and an actual <strong>shipment or recognized revenue</strong>. The central uncertainty is speed. U.S. policy, Chinese import policy and NVIDIA's own commercial choices have each reversed within months, so an approved license is permission, not a forecast.</p>
+<h2 id="2-bottom-line">2. Bottom line</h2>
+<ul>
+<li><strong>A100 / H100: license required for China since 2022-08-26.</strong> They are not generally available for China sales. Since 2026-01-15 they technically fall within the case-by-case policy, because they are below the H200 thresholds. No licenses for them have been publicly reported. <em>Confidence: high.</em></li>
+<li><strong>A800 / H800: license-dependent since 2023-10-23.</strong> The China-variant route closed. Treat both as restricted items. <em>Confidence: high.</em></li>
+<li><strong>H20: license-dependent since 2025-04-09.</strong> Selected licenses followed from August 2025, but they produced only about $60M of revenue in FY2026. The 15% revenue share was never written into regulation. <em>Confidence: high (company-disclosed).</em></li>
+<li><strong>H200: case-by-case review for China/Macau since 2026-01-15.</strong> Approvals are specific to customer, quantity and conditions. Every shipment needs U.S. third-party testing, which triggers a 25% import tariff that NVIDIA says it absorbs. <em>Confidence: high (regulator and company-disclosed).</em></li>
+<li><strong>B200 / Blackwell and newer: no public pathway.</strong> They exceed the 21,000 TPP or 6,500 GB/s thresholds and stay under presumption of denial for China. <em>Confidence: high.</em></li>
+<li><strong>NVIDIA's current stance: stopped selling H200 to China (2026-11-17).</strong> Its Q4 FY2027 outlook assumes no China data-center compute revenue, so policy permission no longer equals commercial intent. <em>Confidence: high for the outlook (filed). The "stopped selling" statement is media-reported from the earnings call.</em></li>
+<li><strong>Approved licenses are not shipments.</strong> The roughly 880,000 approved chips are permissions as of May 2026. They are not deliveries, and they are not revenue. <em>Confidence: medium (secondary reporting of congressional records).</em></li>
+<li><strong>New third-country and cloud controls (2026-11-19).</strong> Licenses are now needed for Indonesia, Malaysia, Singapore, Thailand and Brazil, and remote access for China-headquartered firms is restricted. Diversion routes are narrowing. <em>Confidence: high (regulator).</em></li>
+</ul>
+<h2 id="3-policy-timeline">3. Policy timeline</h2>
+<p>The table lists the main events in order. The appendix holds every event in the dataset, with full fields.</p>
+<div class="scroll"><table class="wide">
+<thead>
+<tr>
+<th>Date</th>
+<th>Chip model(s)</th>
+<th>Policy / action</th>
+<th>Regulator</th>
+<th>Practical effect</th>
+<th>Financial impact</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020-05-14</td>
+<td>A100; H100</td>
+<td>No China-specific license requirement for A100 (launched 2020-05-14). H100 announced 2022-03-22 and not yet in volume when controls began.</td>
+<td>None (baseline)</td>
+<td>A100 and A100-based systems were sold commercially in China under general export rules. NVIDIA's Q3 FY23 outlook (given 2022-08-24) included about $400M of potential China sales later caught by the August 2022 requirement.</td>
+<td>About $400M of Q3 FY23 outlook tied to China sales later subject to license (company-disclosed)</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S01">S01</a>, <a class="sid" href="#src-S32">S32</a></td>
+</tr>
+<tr>
+<td>2022-08-26</td>
+<td>A100; H100; A100X; DGX and systems</td>
+<td>USG letter: new license requirement, effective immediately, for exports to China (incl. Hong Kong) and Russia of A100, H100 and any future IC meeting roughly A100-equivalent peak performance and chip-to-chip I/O thresholds.</td>
+<td>U.S. Government / BIS (informed letter)</td>
+<td>First China-specific control on NVIDIA data-center GPUs. Folded into the October 2022 rule. NVIDIA's later 10-Qs describe the scope as China including Hong Kong and Macau.</td>
+<td>About $400M of Q3 FY23 potential China sales at risk (company-disclosed, forward-looking)</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S01">S01</a></td>
+</tr>
+<tr>
+<td>2022-08-31</td>
+<td>A100; H100</td>
+<td>NVIDIA files Form 8-K disclosing the August 26 requirement.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>Public disclosure of the license requirement. The brief's 'September 1' date is the follow-up 8-K (E04); the original disclosure was filed August 31, 2022.</td>
+<td>About $400M (as E02)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S01">S01</a></td>
+</tr>
+<tr>
+<td>2022-09-01</td>
+<td>A100; H100</td>
+<td>USG authorizes exports needed for H100 development, A100 support for US customers through 2023-03-01, and A100/H100 order fulfillment via Hong Kong through 2023-09-01.</td>
+<td>U.S. Government / BIS</td>
+<td>Time-limited carve-outs to keep development and logistics running. They did not authorize unrestricted China sales.</td>
+<td>Not publicly specified</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S02">S02</a></td>
+</tr>
+<tr>
+<td>2022-10-07</td>
+<td>A100; H100 and systems</td>
+<td>BIS interim final rule on advanced computing and semiconductor manufacturing items (published 2022-10-13, 87 FR 62186). Created ECCN 3A090/4A090 controls for China.</td>
+<td>BIS</td>
+<td>Codified and broadened the August letter into a rule-based regime. Amended and tightened in October 2023.</td>
+<td>Not separately quantified by NVIDIA</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S03">S03</a></td>
+</tr>
+<tr>
+<td>2022-11-01</td>
+<td>A800</td>
+<td>China-market A100 variant with reduced chip-to-chip interconnect, designed to fall below the 2022 thresholds.</td>
+<td>None (product response)</td>
+<td>Sold in China without a license until the October 2023 rule. NVIDIA confirms A800 sales in its 10-Q. The launch month is from contemporaneous press reports and is approximate.</td>
+<td>Not publicly specified</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S04">S04</a></td>
+</tr>
+<tr>
+<td>2023-03-21</td>
+<td>H800</td>
+<td>China-market H100 variant with reduced chip-to-chip interconnect.</td>
+<td>None (product response)</td>
+<td>Sold in China until the October 2023 rule. The date is from contemporaneous press reports. NVIDIA did not publish a full H800 datasheet.</td>
+<td>Not publicly specified</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S04">S04</a></td>
+</tr>
+<tr>
+<td>2023-04-30</td>
+<td>A100; H100 (subset)</td>
+<td>Additional licensing requirement for a subset of A100 and H100 products to certain customers and regions, including some Middle East countries.</td>
+<td>U.S. Government / BIS</td>
+<td>Disclosed in NVIDIA's Q2 FY24 10-Q (quarter May–July 2023). The exact notification date was not disclosed. Relevant to diversion risk through third countries.</td>
+<td>Not publicly specified</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S04">S04</a></td>
+</tr>
+<tr>
+<td>2023-10-17</td>
+<td>A100; A800; H100; H800; L40; L40S; RTX 4090</td>
+<td>BIS announces updated advanced-computing IFR (published 2023-10-25, 88 FR 73458). License required for China and Country Groups D:1, D:4, D:5 (Israel excluded) and for parties headquartered in D:5.</td>
+<td>BIS</td>
+<td>Closed the A800/H800 route. Moved the test toward total processing performance (TPP) and performance density, and added the headquarters test. Still the backbone of current China controls, as amended.</td>
+<td>NVIDIA: no 'near-term meaningful impact' expected (company-disclosed)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S05">S05</a>, <a class="sid" href="#src-S07">S07</a></td>
+</tr>
+<tr>
+<td>2023-10-23</td>
+<td>A100; A800; H100; H800; L40S</td>
+<td>USG informs NVIDIA the October 2023 licensing requirements are effective immediately rather than after 30 days.</td>
+<td>U.S. Government / BIS</td>
+<td>Accelerated effective date. A800 and H800 became license-dependent from this date.</td>
+<td>No near-term meaningful impact expected (company-disclosed)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S06">S06</a></td>
+</tr>
+<tr>
+<td>2024-01-01</td>
+<td>H20</td>
+<td>H20, a Hopper-based product below the October 2023 thresholds, sold to China without an individual license.</td>
+<td>None (compliant product)</td>
+<td>Main NVIDIA data-center product for China in 2024 and early 2025. NVIDIA did not disclose calendar-2024 H20 revenue. It disclosed $4.6B of H20 sales in Q1 FY26 (Feb–Apr 2025) before the license requirement.</td>
+<td>China (incl. HK) revenue $17.1B FY25 by billing location (company-disclosed; includes all product lines)</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S08">S08</a>, <a class="sid" href="#src-S11">S11</a></td>
+</tr>
+<tr>
+<td>2025-01-13</td>
+<td>H100; H200; GB200; GB300 (worldwide)</td>
+<td>AI Diffusion interim final rule announced (published 2025-01-15). Would have imposed worldwide licensing on advanced data-center products under a three-tier country framework.</td>
+<td>BIS</td>
+<td>Never enforced. BIS announced its rescission in May 2025 and formally removed it in the 2026-11-19 IFR.</td>
+<td>None realized</td>
+<td><span class="st st-rescinded">Rescinded</span></td>
+<td><a class="sid" href="#src-S09">S09</a>, <a class="sid" href="#src-S14">S14</a>, <a class="sid" href="#src-S26">S26</a></td>
+</tr>
+<tr>
+<td>2025-04-09</td>
+<td>H20 (and ICs at H20 memory or interconnect bandwidth)</td>
+<td>USG informs NVIDIA a license is required to export H20 to China (incl. Hong Kong and Macau) and D:5, or to companies headquartered there. On 2025-04-14 the USG said the requirement is indefinite.</td>
+<td>U.S. Government / BIS</td>
+<td>Ended unlicensed H20 sales. NVIDIA disclosed it on 2025-04-15 and expected up to about $5.5B of charges.</td>
+<td>Up to ~$5.5B expected charges (company estimate, 2025-04-15)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S10">S10</a></td>
+</tr>
+<tr>
+<td>2025-05-28</td>
+<td>H20</td>
+<td>Q1 FY26 results quantify the H20 impact.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>$4.5B charge ($4,538M) for H20 excess inventory and purchase obligations; $4.6B H20 sales before the requirement; $2.5B of H20 revenue could not be shipped in Q1; Q2 outlook reflected ~$8.0B lost H20 revenue.</td>
+<td>$4.538B charge (actual, one-time); $2.5B unshipped (actual, Q1); ~$8.0B Q2 revenue loss (company estimate)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S11">S11</a></td>
+</tr>
+<tr>
+<td>2025-08-01</td>
+<td>H20</td>
+<td>Commerce begins granting licenses for certain H20 sales to certain China-based customers (early August 2025).</td>
+<td>BIS</td>
+<td>Selected H20 sales became possible. Actual sales were small: NVIDIA reported ~$50M (Q3 FY26 10-Q), then ~$60M (FY26 10-K), of H20 revenue under these licenses. Chinese authorities publicly questioned H20 security, discouraging purchases.</td>
+<td>~$60M H20 licensed revenue in FY26 (company-disclosed, cumulative)</td>
+<td><span class="st st-partially-reversed">Partially reversed</span></td>
+<td><a class="sid" href="#src-S31">S31</a>, <a class="sid" href="#src-S14">S14</a>, <a class="sid" href="#src-S15">S15</a></td>
+</tr>
+<tr>
+<td>2025-08-11</td>
+<td>H20 (also AMD MI308)</td>
+<td>President confirms the US will receive 15% of NVIDIA's China H20 revenue.</td>
+<td>White House / Commerce</td>
+<td>NVIDIA's filings say USG officials 'expressed an expectation' of 15% or more, but the USG published no regulation codifying it. Whether payments were made is not publicly specified.</td>
+<td>Implied 15% of ~$60M ≈ $9M if applied (illustrative arithmetic, not disclosed)</td>
+<td><span class="st st-unclear">Unclear</span></td>
+<td><a class="sid" href="#src-S13">S13</a>, <a class="sid" href="#src-S15">S15</a></td>
+</tr>
+<tr>
+<td>2025-08-27</td>
+<td>H20</td>
+<td>Q2 FY26 results.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>No H20 sales to China-based customers in Q2 FY26. A $180M reserve release came from ~$650M of unrestricted H20 sales to a customer outside China. The outlook assumed no H20 China shipments.</td>
+<td>$180M reserve release (actual); ~$650M non-China H20 sales (actual)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S12">S12</a></td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>H200 (Blackwell and Rubin excluded)</td>
+<td>President announces the US will allow NVIDIA to ship H200 to 'approved customers in China', with 25% going to the United States.</td>
+<td>White House</td>
+<td>Political decision that preceded the January 2026 rule and tariff. Did not itself authorize any shipment; Commerce was 'finalizing the details'.</td>
+<td>None at announcement</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S16">S16</a>, <a class="sid" href="#src-S36">S36</a></td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>B200; GB200; Blackwell Ultra; Rubin</td>
+<td>Blackwell and Rubin excluded from the H200 opening. Above the 21,000 TPP / 6,500 GB/s case-by-case thresholds, so China exports remain under presumption of denial.</td>
+<td>White House; BIS</td>
+<td>No public authorization for flagship Blackwell or Rubin accelerators to China. Reported China-specific Blackwell variants are outside this dataset's verified scope.</td>
+<td>None (no sales)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S16">S16</a>, <a class="sid" href="#src-S18">S18</a>, <a class="sid" href="#src-S35">S35</a></td>
+</tr>
+<tr>
+<td>2025-12-16</td>
+<td>H200</td>
+<td>House committee records list an NVIDIA H200 license for Alibaba: 75,000 chips approved out of 948,950 requested by Alibaba entities.</td>
+<td>BIS (records released by House Foreign Affairs Committee)</td>
+<td>Status 'approved, not shipped' as of 2026-05-11. The 2025-12-16 date is from the client brief and probably reflects the application date: NVIDIA says its first H200 license was granted in February 2026. Verify against the committee PDF.</td>
+<td>Approved quantity only; no revenue attributable</td>
+<td><span class="st st-unclear">Unclear</span></td>
+<td><a class="sid" href="#src-S29">S29</a>, <a class="sid" href="#src-S24">S24</a></td>
+</tr>
+<tr>
+<td>2025-12-19</td>
+<td>H200</td>
+<td>Reported NVIDIA application to export 445,000 H200 chips to Tencent; records show 150,000 approved.</td>
+<td>BIS (records released by House Foreign Affairs Committee)</td>
+<td>Shows the gap between requested and approved quantities. Approved, not shipped as of 2026-05-11.</td>
+<td>Approved quantity only</td>
+<td><span class="st st-unclear">Unclear</span></td>
+<td><a class="sid" href="#src-S24">S24</a>, <a class="sid" href="#src-S30">S30</a></td>
+</tr>
+<tr>
+<td>2026-01-14</td>
+<td>H200; AMD MI325X and similar</td>
+<td>Section 232 proclamation: 25% ad valorem duty on certain advanced computing chips when import does not support the US technology supply-chain buildout. Effective 2026-01-15.</td>
+<td>White House (Section 232)</td>
+<td>The mechanism for the announced 25% 'cut'. The H200 license requires US third-party testing, so chips are imported into the US first and the duty applies. NVIDIA says it has not passed the tariff on to customers.</td>
+<td>25% duty on customs value of covered imports; amount paid not disclosed</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S17">S17</a>, <a class="sid" href="#src-S15">S15</a></td>
+</tr>
+<tr>
+<td>2026-01-15</td>
+<td>H200 and equivalents (TPP &lt; 21,000; total DRAM bandwidth &lt; 6,500 GB/s)</td>
+<td>BIS final rule (91 FR 1684): review policy for exports from the US to end users in China or Macau changes from presumption of denial to case-by-case, subject to nine certifications.</td>
+<td>BIS</td>
+<td>Conditions: US supply sufficiency; no foundry-capacity diversion; aggregate China/Macau shipments no more than 50% of US shipments (by TPP); no military or WMD end use; KYC and remote-access controls; IaaS limits; physical security; independent US third-party testing of every shipment.</td>
+<td>None directly; enables licensed sales</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S18">S18</a></td>
+</tr>
+<tr>
+<td>2026-02-01</td>
+<td>H200</td>
+<td>NVIDIA: 'Beginning in February 2026' the USG granted licenses to ship small amounts of H200 to specific China-based customers.</td>
+<td>BIS</td>
+<td>First approvals under the January rule, per NVIDIA's 10-K and Q1 FY27 10-Q. As of 2026-05-20 NVIDIA had generated no H200 revenue and did not know whether China would allow imports.</td>
+<td>No H200 revenue through Q1 FY27 (company-disclosed)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S15">S15</a>, <a class="sid" href="#src-S19">S19</a></td>
+</tr>
+<tr>
+<td>2026-03-16</td>
+<td>H200</td>
+<td>House committee records: NVIDIA H200 application for Tesla (Shanghai), 4,000 chips, submitted 2026-03-16; status 'approved, not shipped' as of 2026-05-11.</td>
+<td>BIS (records released by House Foreign Affairs Committee)</td>
+<td>Shows that approvals reached non-AI-lab buyers, including automakers (reported: Li Auto 8,260; Great Wall 4,800; BYD 4,000). The approval date is not shown in reporting.</td>
+<td>Approved quantity only</td>
+<td><span class="st st-unclear">Unclear</span></td>
+<td><a class="sid" href="#src-S30">S30</a>, <a class="sid" href="#src-S24">S24</a></td>
+</tr>
+<tr>
+<td>2026-04-16</td>
+<td>H200</td>
+<td>Client brief lists an approved NVIDIA H200 license for 8 chips dated 2026-04-16.</td>
+<td>BIS (records released by House Foreign Affairs Committee)</td>
+<td>Not found in any source reviewed for this report. Retained because it is in the dataset; verify against the committee PDF before relying on it. Small quantities like this are consistent with sample or testing units.</td>
+<td>Approved quantity only</td>
+<td><span class="st st-unclear">Unclear</span></td>
+<td><a class="sid" href="#src-S22">S22</a></td>
+</tr>
+<tr>
+<td>2026-05-11</td>
+<td>H200 (NVIDIA); MI325X (AMD)</td>
+<td>BIS license records: 879,868 chips approved across 21 applications out of 3,444,160 requested.</td>
+<td>BIS (records released by House Foreign Affairs Committee)</td>
+<td>Snapshot date of the records released 2026-11-19. All approved entries were reported as unshipped at this date. One outlet puts NVIDIA's share at about 580,000 chips.</td>
+<td>Licenses approved, not units shipped; no revenue attributable</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S23">S23</a>, <a class="sid" href="#src-S24">S24</a></td>
+</tr>
+<tr>
+<td>2026-05-20</td>
+<td>H20; H200</td>
+<td>Q1 FY27 results and 10-Q.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>No Data Center Hopper shipments to China in Q1 FY27, against $4.6B in Q1 FY26. No H200 revenue yet.</td>
+<td>$0 China Data Center Hopper shipments (actual, Q1 FY27)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S19">S19</a></td>
+</tr>
+<tr>
+<td>2026-08-26</td>
+<td>H200</td>
+<td>Q2 FY27 results and 10-Q.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>$0.4B H200 charge (first half FY27) for excess inventory and purchase obligations. PRC restrictions limited sales. Shipments were a 'fraction' of allowed volumes and under 1% of Data Center revenue ($89.0B). NVIDIA was unable to pass on the 25% tariff.</td>
+<td>$0.4B charge (actual, H1 FY27); China H200 shipments &lt; 1% of $89.0B DC revenue (actual, Q2 FY27)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S20">S20</a></td>
+</tr>
+<tr>
+<td>2026-11-12</td>
+<td>All</td>
+<td>Jensen Huang resigns as CEO; CFO Colette Kress named interim CEO. Huang was reinstated on 2026-11-22.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>Leadership disruption coincided with the decision to stop China H200 shipments. Relevant to how durable that decision is.</td>
+<td>Not applicable</td>
+<td><span class="st st-superseded">Superseded</span></td>
+<td><a class="sid" href="#src-S27">S27</a>, <a class="sid" href="#src-S28">S28</a></td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>H200 (Data Center Hopper)</td>
+<td>Q3 FY27 results: China Data Center Hopper shipments of $2.4B. The interim CEO said on the call that NVIDIA has stopped selling H200 to China. The Q4 outlook excludes China Data Center compute revenue.</td>
+<td>SEC filing (NVIDIA)</td>
+<td>Largest licensed China quarter under the H200 program, followed by a halt. The halt is reported from the call and a spokesperson statement; NVIDIA's filed commentary confirms only the outlook exclusion.</td>
+<td>$2.4B China DC Hopper shipments (actual, Q3 FY27) = 2.2% of $107.6B DC revenue and 2.1% of $115.8B total revenue (calculated)</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S21">S21</a>, <a class="sid" href="#src-S25">S25</a></td>
+</tr>
+<tr>
+<td>2026-11-19</td>
+<td>Advanced AI chips incl. H200-class and above</td>
+<td>BIS IFR 'Addressing Remote Access to Advanced Semiconductors': controls on overseas data centers serving D:5/Macau-headquartered firms; new license requirement for Indonesia, Malaysia, Singapore, Thailand and Brazil; formal rescission of AI Diffusion. Retains the H200-class case-by-case policy for China/Macau.</td>
+<td>BIS</td>
+<td>Effective 2026-11-19 as an interim final rule; comments due 2027-01-19. Tightens third-country and cloud routes without reversing H200 case-by-case review.</td>
+<td>Not quantified</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S26">S26</a></td>
+</tr>
+<tr>
+<td>2026-11-19</td>
+<td>H200 (NVIDIA); MI325X (AMD)</td>
+<td>House Foreign Affairs Committee Chairman releases BIS license records (Dec 2025–May 2026) under ECRA authority.</td>
+<td>House Foreign Affairs Committee</td>
+<td>Nearly 900,000 (879,868) chips approved for Chinese companies, shown as licenses approved, not shipments. The committee disputes applicant statements that diversion risk was low. Several named buyers appear on the Pentagon's Chinese military companies list (committee's characterization).</td>
+<td>Approved licenses ≠ shipments ≠ revenue</td>
+<td><span class="st st-active">Active</span></td>
+<td><a class="sid" href="#src-S22">S22</a>, <a class="sid" href="#src-S23">S23</a>, <a class="sid" href="#src-S24">S24</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Points of correction against the brief.</strong></p>
+<ul>
+<li>NVIDIA disclosed the August 2022 requirement in an 8-K filed <strong>31 August 2022</strong>. The 1 September 2022 filing reported follow-on authorizations: H100 development, A100 support to 1 March 2023, and Hong Kong logistics to 1 September 2023.</li>
+<li>The <strong>16 December 2025</strong> Alibaba date and the <strong>16 March 2026</strong> Tesla Shanghai date appear to be <em>application</em> dates in the committee records. NVIDIA's own filings say the first H200 license was granted in <strong>February 2026</strong>, after the January rule.</li>
+<li>The <strong>16 April 2026</strong> 8-chip license could not be found in any source we reviewed. It is retained as <em>Unclear / low confidence</em>.</li>
+</ul>
+<h2 id="4-chip-by-chip-status">4. Chip-by-chip status</h2>
+<p>Technical specifications <strong>do not by themselves determine export eligibility</strong>. What matters is the item's ECCN classification (usually 3A090 or 4A090 for these products), the destination, the end user and its parent's headquarters, the end use, the license conditions and the date of the transaction. TPP figures below are <strong>our estimates</strong>, worked out as dense tensor TFLOPS × operand bit length, which is the 3A090 formula applied to published peak specs. They are not official classifications.</p>
+<div class="scroll"><table class="wide">
+<thead>
+<tr>
+<th>Chip</th>
+<th>Architecture</th>
+<th>Key specifications</th>
+<th>China sales status (2026-12-04)</th>
+<th>Governing policy / license treatment</th>
+<th>Revenue arrangement</th>
+<th>Financial impact</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A100</strong> (SXM 80GB)</td>
+<td>Ampere (2020)</td>
+<td>80 GB HBM2e; 2,039 GB/s; NVLink 600 GB/s; 312 TFLOPS dense FP16/BF16; 19.5 TFLOPS FP64 Tensor; 400 W; est. TPP ≈ 4,990</td>
+<td>Restricted; license required</td>
+<td>License since 2022-08-26; 3A090 since Oct 2022. Since 2026-01-15, case-by-case eligible if all certifications are met (no licenses publicly reported)</td>
+<td>None</td>
+<td>~$400M of Q3 FY23 outlook put at risk (company-disclosed)</td>
+<td>High (NVIDIA datasheet)</td>
+</tr>
+<tr>
+<td><strong>H100</strong> (SXM5)</td>
+<td>Hopper (2022)</td>
+<td>80 GB HBM3; 3.35 TB/s; NVLink 900 GB/s; ~989 TFLOPS dense BF16, ~1,979 dense FP8; up to 700 W; est. TPP ≈ 15,800</td>
+<td>Restricted; license required</td>
+<td>As A100 (named in the Aug 2022 letter). Below the 2026 thresholds, so technically case-by-case eligible</td>
+<td>None</td>
+<td>Not separately disclosed</td>
+<td>High (NVIDIA datasheet)</td>
+</tr>
+<tr>
+<td><strong>A800</strong></td>
+<td>Ampere (China variant, 2022)</td>
+<td>A100-class compute and memory; NVLink cut to 400 GB/s (reported)</td>
+<td>Restricted since 2023-10-23</td>
+<td>Sold without a license Nov 2022 to Oct 2023; licensed under the Oct 2023 rule (TPP ≥ 4,800)</td>
+<td>None</td>
+<td>Not publicly specified</td>
+<td>Medium. NVIDIA's current "A800 40GB Active" is a separate workstation card; do not confuse the two</td>
+</tr>
+<tr>
+<td><strong>H800</strong></td>
+<td>Hopper (China variant, 2023)</td>
+<td>H100-class compute; 80 GB HBM3; NVLink cut to ~400 GB/s (reported); full datasheet not public</td>
+<td>Restricted since 2023-10-23</td>
+<td>As A800</td>
+<td>None</td>
+<td>Not publicly specified</td>
+<td>Low–medium (media-reported specs)</td>
+</tr>
+<tr>
+<td><strong>H20</strong></td>
+<td>Hopper (China variant, 2023–24)</td>
+<td>96 GB HBM3; ~4.0 TB/s; NVLink 900 GB/s; ~148 TFLOPS dense BF16, ~296 dense FP8; ~400 W; est. TPP ≈ 2,370</td>
+<td>License required since 2025-04-09; selected licenses from Aug 2025; negligible sales</td>
+<td>USG letter covers H20 and any IC matching its memory or interconnect bandwidth (China, HK, Macau, D:5). Case-by-case eligible since 2026-01-15</td>
+<td>15%+ "expectation" announced Aug 2025; not codified; payment not disclosed</td>
+<td>$4.5B charge (Q1 FY26); $2.5B unshippable in Q1; ~$8.0B Q2 FY26 loss (est.); ~$60M licensed revenue in FY26</td>
+<td>Specs: medium (third-party reported; no public NVIDIA datasheet). Financials: high</td>
+</tr>
+<tr>
+<td><strong>H200</strong> (SXM)</td>
+<td>Hopper (2024)</td>
+<td>141 GB HBM3e; 4.8 TB/s; NVLink 900 GB/s; ~1,979 TFLOPS dense FP8; up to 700 W; est. TPP ≈ 15,800</td>
+<td>Case-by-case since 2026-01-15; licenses from Feb 2026; $2.4B shipped in Q3 FY27; NVIDIA stopped selling 2026-11-17</td>
+<td>91 FR 1684: TPP &lt; 21,000 and total DRAM bandwidth &lt; 6,500 GB/s; nine certifications; US third-party testing of every shipment</td>
+<td>25% Section 232 tariff on import for testing; NVIDIA says it is not passed on</td>
+<td>$0.4B charge (H1 FY27); &lt;1% of DC revenue in Q2 FY27; $2.4B in Q3 FY27</td>
+<td>High (NVIDIA product page; regulator; company-disclosed)</td>
+</tr>
+<tr>
+<td><strong>B200 / GB200 / Blackwell Ultra / Rubin</strong></td>
+<td>Blackwell (2024–25); Rubin (2026)</td>
+<td>B200: up to 192 GB HBM3e; 8 TB/s; NVLink 1.8 TB/s; ~4.5 PFLOPS dense FP8 per GPU; ~1,000 W; est. TPP ≈ 36,000</td>
+<td>Not authorized</td>
+<td>Above the case-by-case thresholds, so presumption of denial for China/Macau; explicitly excluded on 2025-12-08</td>
+<td>None</td>
+<td>None (no sales)</td>
+<td>High for policy; medium for specs (configuration-dependent)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Specification sources: NVIDIA A100 datasheet, H100 and H200 product pages, DGX/HGX B200 pages; H20, A800 and H800 from contemporaneous third-party reporting. Peak figures vary by form factor (SXM vs PCIe) and sparsity; dense figures are used here.</em></p>
+<h2 id="5-bis-rules-and-licensing-framework">5. BIS rules and licensing framework</h2>
+<p><strong>What a BIS license requirement is.</strong> The Export Administration Regulations (EAR) control certain items by classification (for example ECCN 3A090 for advanced ICs). When a control applies to a destination or party, the export, reexport or in-country transfer is unlawful without a license from BIS, the Commerce Department's Bureau of Industry and Security. A license requirement does not ban the trade. It makes each transaction depend on a government decision.</p>
+<p><strong>Presumption of denial.</strong> BIS reviews the application but starts from "no". An approval needs unusual justification, and in practice approvals are rare. This was the default for advanced chips to China and Macau from October 2023 until January 2026.</p>
+<p><strong>Case-by-case review.</strong> BIS and the other reviewing agencies (State, Defense, Energy) weigh each application on its merits, with no presumption either way. Under the January 2026 rule, case-by-case review is available only if the applicant makes every certification below. Without them, the application falls back to presumption of denial.</p>
+<p><strong>What an approved license authorizes.</strong> One exporter may ship specific items (by model and specifications), up to a stated quantity, to named parties in a named destination, subject to the stated conditions and validity period. It is not a general permission for the product or for the country.</p>
+<p><strong>Why approval ≠ shipment ≠ revenue.</strong> After approval, the exporter still needs a buyer willing and allowed to import, which Beijing has restricted. It also needs product built and tested, the U.S. third-party lab certification filed before export, tariffs paid on import for testing, and delivery accepted. Revenue is then recognized under accounting rules, usually when control passes to the customer. Any step can fail. The H200 record shows this: 879,868 chips approved, none shipped by May 2026, $2.4B shipped in one later quarter, then a halt.</p>
+<p><strong>Destinations.</strong></p>
+<ul>
+<li><strong>China and Macau.</strong> These are the core controlled destinations. The January 2026 case-by-case policy covers exports <em>from the United States</em> to end users <em>located in</em> China or Macau.</li>
+<li><strong>Hong Kong.</strong> It has been treated as part of China for EAR purposes since 2020. NVIDIA's filings describe the H20 requirement as covering "China (including Hong Kong and Macau)".</li>
+<li><strong>Country Group D:5</strong> (U.S. arms-embargoed countries, which include China) and <strong>Macau</strong>. Reexports and in-country transfers of H200-class chips stay under presumption of denial. So do exports to entities headquartered in, or whose ultimate parent is headquartered in, D:5 or Macau but located elsewhere.</li>
+<li><strong>D:1 and D:4</strong> (national-security and missile-technology concern groups). These have needed licenses since the October 2023 rule. Under the November 2026 rule, applications for these items to D:1 and D:4 destinations and the UAE are reviewed under a presumption of approval. This excludes D:5 destinations, destinations also in Country Groups A:5 or A:6, and D:5- or Macau-headquartered parties.</li>
+<li><strong>Indonesia, Malaysia, Singapore, Thailand, Brazil.</strong> These have needed licenses since 2026-11-19 because of diversion risk. Recipients headquartered in the U.S. are exempt if they meet the reporting conditions.</li>
+</ul>
+<p><strong>The nine certifications in the January 15, 2026 rule</strong> (91 FR 1684, Supplement No. 2 to Part 748, paragraph (dd)):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Condition</th>
+<th>What it means in practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i</td>
+<td>Disclose U.S. shipment volume and specs (TPP, total DRAM bandwidth, interconnect bandwidth, co-packaged DRAM capacity, peak power)</td>
+<td>BIS can check the chip really sits under 21,000 TPP and 6,500 GB/s</td>
+</tr>
+<tr>
+<td>ii</td>
+<td><strong>Sufficient U.S. supply; no foundry diversion</strong></td>
+<td>No export if it would delay any U.S. order for advanced-node ICs; foundry capacity for U.S. customers may not be diverted</td>
+</tr>
+<tr>
+<td>iii</td>
+<td><strong>50% volume cap</strong></td>
+<td>Aggregate TPP shipped to China/Macau must not exceed 50% of aggregate TPP shipped to U.S. end users of the same product</td>
+</tr>
+<tr>
+<td>iv</td>
+<td>No military, military-intelligence or WMD end use or user; no Entity List or §744.8 parties; no remote access for such parties</td>
+<td>Standard end-use and end-user screening, extended to remote access</td>
+</tr>
+<tr>
+<td>v</td>
+<td><strong>Know-your-customer procedures</strong> from the ultimate consignee</td>
+<td>Written KYC to stop prohibited remote access</td>
+</tr>
+<tr>
+<td>vi</td>
+<td>List of remote IaaS users in China, Macau, Russia, Iran, North Korea, Cuba, Venezuela, Belarus</td>
+<td>Visibility of cloud customers</td>
+</tr>
+<tr>
+<td>vii</td>
+<td>IaaS limits: no transfer of model weights to prohibited parties; no undisclosed end users</td>
+<td>Cloud and model-weight leakage controls</td>
+</tr>
+<tr>
+<td>viii</td>
+<td><strong>Recipient security demonstration</strong></td>
+<td>A description of physical security at the consignee's site</td>
+</tr>
+<tr>
+<td>ix</td>
+<td><strong>Independent U.S. third-party testing of every shipment</strong></td>
+<td>A lab headquartered in the U.S., not controlled from D:5 or Macau, with no stake in the deal, tests representative samples in the U.S. before export. BIS may revoke a lab's qualification at any time</td>
+</tr>
+</tbody>
+</table></div>
+<p>These conditions explain the tariff mechanics. Chips must physically enter the U.S. for testing, and the 14 January 2026 proclamation imposes a 25% duty on covered advanced chips imported for purposes other than the U.S. supply-chain buildout. NVIDIA's filings link the two.</p>
+<h2 id="6-financial-impact-analysis">6. Financial impact analysis</h2>
+<p>These metrics are different things. Do not add them together or treat them as substitutes for one another:</p>
+<ul>
+<li><strong>Foregone revenue</strong>: sales that could not happen, which are usually estimates.</li>
+<li><strong>Charges</strong>: inventory write-downs and purchase-obligation reserves, which are actual and one-time.</li>
+<li><strong>Government take</strong>: the 15% expectation for H20 and the 25% tariff for H200, which are separate mechanisms.</li>
+<li><strong>Approved-license value</strong>, <strong>potential order value</strong>, <strong>shipments</strong>, and <strong>recognized revenue</strong>: four separate stages of a sale.</li>
+<li><strong>China share of revenue</strong>: based on customer location, and the basis changed in FY2026.</li>
+</ul>
+<h3 id="financial-events">Financial events</h3>
+<div class="scroll"><table class="wide">
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Chip</th>
+<th>Financial metric</th>
+<th>Amount / %</th>
+<th>Period</th>
+<th>Basis</th>
+<th>Confidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022-08-31</td>
+<td>Aug 2022 license requirement</td>
+<td>A100/H100</td>
+<td>Outlook at risk</td>
+<td>~$400M</td>
+<td>Q3 FY23</td>
+<td>Company-disclosed; forward-looking</td>
+<td>High</td>
+<td><a class="sid" href="#src-S01">S01</a></td>
+</tr>
+<tr>
+<td>2025-04-15</td>
+<td>H20 license requirement</td>
+<td>H20</td>
+<td>Expected charges</td>
+<td>Up to ~$5.5B</td>
+<td>Q1 FY26</td>
+<td>Company estimate</td>
+<td>High</td>
+<td><a class="sid" href="#src-S10">S10</a></td>
+</tr>
+<tr>
+<td>2025-05-28</td>
+<td>Q1 FY26 results</td>
+<td>H20</td>
+<td>Inventory and purchase-obligation charge</td>
+<td><strong>$4.538B</strong></td>
+<td>Q1 FY26 (Feb–Apr 2025)</td>
+<td>Company-disclosed; actual; one-time</td>
+<td>High</td>
+<td><a class="sid" href="#src-S11">S11</a></td>
+</tr>
+<tr>
+<td>2025-05-28</td>
+<td>Q1 FY26 results</td>
+<td>H20</td>
+<td>H20 sales before requirement</td>
+<td>$4.6B</td>
+<td>Q1 FY26</td>
+<td>Company-disclosed; actual</td>
+<td>High</td>
+<td><a class="sid" href="#src-S11">S11</a></td>
+</tr>
+<tr>
+<td>2025-05-28</td>
+<td>Q1 FY26 results</td>
+<td>H20</td>
+<td>Revenue unable to ship</td>
+<td>$2.5B</td>
+<td>Q1 FY26</td>
+<td>Company-disclosed; actual foregone</td>
+<td>High</td>
+<td><a class="sid" href="#src-S11">S11</a></td>
+</tr>
+<tr>
+<td>2025-05-28</td>
+<td>Q2 FY26 outlook</td>
+<td>H20</td>
+<td>Foregone revenue in outlook</td>
+<td>~$8.0B</td>
+<td>Q2 FY26</td>
+<td>Company estimate</td>
+<td>High</td>
+<td><a class="sid" href="#src-S11">S11</a></td>
+</tr>
+<tr>
+<td>2025-08-11</td>
+<td>H20 licenses / 15%</td>
+<td>H20</td>
+<td>Government revenue share</td>
+<td>15% (or more)</td>
+<td>From Aug 2025</td>
+<td>Announced; <strong>not codified</strong>; payment not disclosed</td>
+<td>Medium</td>
+<td><a class="sid" href="#src-S13">S13</a>, <a class="sid" href="#src-S15">S15</a></td>
+</tr>
+<tr>
+<td>2025-08-27</td>
+<td>Q2 FY26 results</td>
+<td>H20</td>
+<td>Reserve release; H20 China sales</td>
+<td>+$180M; $0 to China</td>
+<td>Q2 FY26</td>
+<td>Company-disclosed; actual</td>
+<td>High</td>
+<td><a class="sid" href="#src-S12">S12</a></td>
+</tr>
+<tr>
+<td>2026-02-25</td>
+<td>FY26 10-K</td>
+<td>H20</td>
+<td>Licensed H20 revenue</td>
+<td>~$60M</td>
+<td>FY26, cumulative</td>
+<td>Company-disclosed; actual</td>
+<td>High</td>
+<td><a class="sid" href="#src-S15">S15</a></td>
+</tr>
+<tr>
+<td>2026-01-15</td>
+<td>Section 232 proclamation</td>
+<td>H200</td>
+<td>Import tariff</td>
+<td>25% ad valorem</td>
+<td>From 2026-01-15</td>
+<td>Regulator; amount paid not disclosed</td>
+<td>High</td>
+<td><a class="sid" href="#src-S17">S17</a></td>
+</tr>
+<tr>
+<td>2025-12 to 2026-05</td>
+<td>H200 approvals</td>
+<td>H200 (+AMD MI325X)</td>
+<td>Approved license quantity</td>
+<td>879,868 chips (of 3,444,160 requested; 21 applications)</td>
+<td>As of 2026-05-11, cumulative</td>
+<td>Congressional records via media; <strong>licenses, not shipments</strong></td>
+<td>Medium</td>
+<td><a class="sid" href="#src-S23">S23</a>, <a class="sid" href="#src-S24">S24</a></td>
+</tr>
+<tr>
+<td>2025-12-16 (app.)</td>
+<td>Alibaba approval</td>
+<td>H200</td>
+<td>Approved quantity</td>
+<td>75,000 (of 948,950 requested)</td>
+<td>As of 2026-05-11</td>
+<td>Congressional records via media</td>
+<td>Medium</td>
+<td><a class="sid" href="#src-S29">S29</a></td>
+</tr>
+<tr>
+<td>2026-03-16 (app.)</td>
+<td>Tesla Shanghai approval</td>
+<td>H200</td>
+<td>Approved quantity</td>
+<td>4,000</td>
+<td>As of 2026-05-11</td>
+<td>Congressional records via media</td>
+<td>Medium</td>
+<td><a class="sid" href="#src-S30">S30</a></td>
+</tr>
+<tr>
+<td>2026-04-16</td>
+<td>8-chip approval</td>
+<td>H200</td>
+<td>Approved quantity</td>
+<td>8</td>
+<td>Not publicly specified</td>
+<td>Client dataset; <strong>not verified</strong></td>
+<td>Low</td>
+<td><a class="sid" href="#src-S22">S22</a></td>
+</tr>
+<tr>
+<td>2026-05-20</td>
+<td>Q1 FY27</td>
+<td>H200</td>
+<td>China DC Hopper shipments; H200 revenue</td>
+<td>$0; $0</td>
+<td>Q1 FY27</td>
+<td>Company-disclosed; actual</td>
+<td>High</td>
+<td><a class="sid" href="#src-S19">S19</a></td>
+</tr>
+<tr>
+<td>2026-08-26</td>
+<td>Q2 FY27</td>
+<td>H200</td>
+<td>Inventory and purchase-obligation charge</td>
+<td><strong>$0.4B</strong></td>
+<td>H1 FY27</td>
+<td>Company-disclosed; actual; one-time</td>
+<td>High</td>
+<td><a class="sid" href="#src-S20">S20</a></td>
+</tr>
+<tr>
+<td>2026-08-26</td>
+<td>Q2 FY27</td>
+<td>H200</td>
+<td>China DC Hopper shipments</td>
+<td>&lt; 1% of $89.0B DC revenue</td>
+<td>Q2 FY27</td>
+<td>Company-disclosed; actual</td>
+<td>High</td>
+<td><a class="sid" href="#src-S20">S20</a></td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>Q3 FY27</td>
+<td>H200</td>
+<td>China DC Hopper shipments</td>
+<td><strong>$2.4B</strong> (2.2% of DC revenue; 2.1% of total)</td>
+<td>Q3 FY27 (Jul 27–Oct 25, 2026)</td>
+<td>Company-disclosed; percentages are our calculation</td>
+<td>High</td>
+<td><a class="sid" href="#src-S21">S21</a></td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>Q4 FY27 outlook</td>
+<td>All DC compute</td>
+<td>China DC compute revenue assumed</td>
+<td>$0 (outlook $130.0B ±3%)</td>
+<td>Q4 FY27</td>
+<td>Company-disclosed; forward-looking</td>
+<td>High</td>
+<td><a class="sid" href="#src-S21">S21</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why we did not value the approvals.</strong> No credible source gives both a contractual H200 price for China and a shipment basis. Multiplying 879,868 chips by a list-price estimate would produce a number that looks like revenue but has no basis. NVIDIA's own disclosures show the gap: zero revenue against hundreds of thousands of approved units through May 2026.</p>
+<p><strong>The 15% versus the 25%.</strong> The H20 share was a stated <em>expectation</em> tied to licenses, never published as a regulation, and NVIDIA has not disclosed any payment. If it had applied to the ~$60M of licensed H20 revenue, it would come to about $9M (illustrative arithmetic only). The H200 25% is a <em>tariff</em> on import into the U.S. for mandatory testing, under the Section 232 proclamation. NVIDIA says it absorbs the tariff rather than passing it on. The tariff is charged on customs value, which is not the same as NVIDIA's selling price, so it cannot be derived from the $2.4B shipment figure.</p>
+<h3 id="china-as-a-share-of-nvidia-revenue">China as a share of NVIDIA revenue</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>China (incl. Hong Kong) revenue</th>
+<th>Total revenue</th>
+<th>Share</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2023 (to Jan 2023)</td>
+<td>$5.785B</td>
+<td>$26.974B</td>
+<td>21%</td>
+<td>Billing location (FY25 10-K)</td>
+</tr>
+<tr>
+<td>FY2024 (to Jan 2024)</td>
+<td>$10.306B</td>
+<td>$60.922B</td>
+<td>17%</td>
+<td>Billing location</td>
+</tr>
+<tr>
+<td>FY2025 (to Jan 2025)</td>
+<td>$17.108B</td>
+<td>$130.497B</td>
+<td>13%</td>
+<td>Billing location</td>
+</tr>
+<tr>
+<td>FY2025 (recast)</td>
+<td>$25.048B</td>
+<td>$130.497B</td>
+<td>19%</td>
+<td><strong>Customer HQ location</strong> (FY26 10-K recast)</td>
+</tr>
+<tr>
+<td>FY2026 (to Jan 2026)</td>
+<td>$19.677B</td>
+<td>$215.938B</td>
+<td>9%</td>
+<td>Customer HQ location</td>
+</tr>
+<tr>
+<td>Q2 FY2027 (to Jul 2026)</td>
+<td>$7.880B</td>
+<td>$96.221B</td>
+<td>8%</td>
+<td>Customer HQ location</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Shares are our calculations. The geographic line covers all product lines, including gaming, so it is <strong>not</strong> China data-center sales. NVIDIA changed the basis in Q3 FY2026, so do not compare the two bases directly.</em></p>
+<h2 id="7-what-authorized-to-sell-does-and-does-not-mean">7. What "authorized to sell" does and does not mean</h2>
+<aside class="explainer">
+<p><strong>Six rules for reading any China chip headline</strong></p>
+<ol>
+<li><strong>A restriction</strong> can ban an export outright or attach conditions to it. Most U.S. AI-chip controls are license requirements, not outright bans.</li>
+<li><strong>A license requirement</strong> means each transaction needs U.S. government authorization. It says nothing about whether that authorization will be given.</li>
+<li><strong>A license approval</strong> is specific to one exporter, one product, one customer, one quantity, one destination and a set of conditions, and it has a validity period.</li>
+<li><strong>A policy change</strong> (for example, presumption of denial → case-by-case) makes approvals <em>possible</em>. It is not a blanket authorization for anyone to sell.</li>
+<li><strong>A revenue share or tariff</strong> is separate from license approval. The H20 15% was never codified. The H200 25% is a tariff under a different legal authority.</li>
+<li><strong>Reported approvals</strong> are not deliveries and not revenue. Use company filings for shipments and recognized revenue.</li>
+</ol>
+</aside>
+<h2 id="8-risks-open-questions-and-monitoring-points">8. Risks, open questions and monitoring points</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Risk / question</th>
+<th>Why it matters</th>
+<th>Evidence that would signal a change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Further BIS rule changes</strong></td>
+<td>The November 2026 IFR is open for comment to 2027-01-19 and can be revised; BIS can also amend thresholds or certifications</td>
+<td>Federal Register final rule; changes to Supplement No. 2 to Part 748 (dd); new FAQs</td>
+</tr>
+<tr>
+<td><strong>Congressional constraints</strong></td>
+<td>The committee release and bills such as the GAIN AI Act and the Remote Access Security Act (cited in NVIDIA's 10-Q) could limit executive discretion</td>
+<td>NDAA text; committee hearings; ECRA disclosure requests</td>
+</tr>
+<tr>
+<td><strong>U.S.–China negotiations</strong></td>
+<td>The H200 opening was announced alongside presidential diplomacy and could be traded away or widened</td>
+<td>Joint statements; Truth Social posts; Commerce announcements</td>
+</tr>
+<tr>
+<td><strong>Entity List and end-user changes</strong></td>
+<td>Approved buyers (Alibaba, Tencent, Baidu) are reportedly on the Pentagon's Chinese military companies list; designation would end their eligibility</td>
+<td>Entity List additions; 1260H list updates; license revocations</td>
+</tr>
+<tr>
+<td><strong>Chinese import, security and localization policy</strong></td>
+<td>Beijing restricted H200 imports and questioned H20 security; it decides whether licensed chips are bought</td>
+<td>MIIT/CAC guidance; customs data; Chinese buyers' procurement statements; Huawei Ascend supply</td>
+</tr>
+<tr>
+<td><strong>Diversion and enforcement</strong></td>
+<td>Media reports of licensees with empty offices raise enforcement and revocation risk</td>
+<td>BIS penalties; DOJ cases; license suspensions; third-party lab revocations</td>
+</tr>
+<tr>
+<td><strong>NVIDIA's commercial choice</strong></td>
+<td>NVIDIA stopped H200 China sales; leadership changed twice in November 2026</td>
+<td>Q4 FY27 results (expected late Feb 2027); new board security committee disclosures; outlook language on China</td>
+</tr>
+<tr>
+<td><strong>Do approvals convert?</strong></td>
+<td>879,868 approved chips against $2.4B shipped in one quarter</td>
+<td>China DC Hopper shipments line in CFO commentary; 10-Q risk factors</td>
+</tr>
+<tr>
+<td><strong>H20 revenue share</strong></td>
+<td>The 15% was never codified, so its legal basis and payments are unclear</td>
+<td>Any regulation, contract disclosure or Treasury receipts</td>
+</tr>
+<tr>
+<td><strong>Scope of H200 case-by-case</strong></td>
+<td>Approvals could widen (more buyers, MI325X-class peers) or narrow (fewer approvals, tighter certifications)</td>
+<td>Future congressional releases; BIS licensing statistics; NVIDIA disclosures</td>
+</tr>
+<tr>
+<td><strong>Supply and roadmap</strong></td>
+<td>The 50% cap and the U.S.-supply certification tie China volumes to U.S. demand; Hopper is end-of-life</td>
+<td>NVIDIA supply commitments; Hopper inventory charges</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-sources-and-methodology">9. Sources and methodology</h2>
+<p></p>
+<div class="scroll"><table class="wide">
+<thead>
+<tr>
+<th>ID</th>
+<th>Date</th>
+<th>Publisher</th>
+<th>Title</th>
+<th>URL</th>
+<th>What it supports</th>
+<th>Source type</th>
+</tr>
+</thead>
+<tbody>
+<tr id="src-S32"><td>S32</td>
+<td>2021-06-28</td>
+<td>NVIDIA</td>
+<td>NVIDIA A100 Tensor Core GPU datasheet</td>
+<td><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf">https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf</a></td>
+<td>A100 specifications</td>
+<td>Company specification</td>
+</tr>
+<tr id="src-S01"><td>S01</td>
+<td>2022-08-31</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>Form 8-K, Item 8.01: new USG license requirement for A100/H100 (event dated 2022-08-26)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm</a></td>
+<td>Aug 26, 2022 license requirement for A100, H100, DGX and systems to China (incl. Hong Kong) and Russia; ~$400M of Q3 FY23 outlook at risk</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S02"><td>S02</td>
+<td>2022-09-01</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>Form 8-K, Item 8.01: USG authorizations for H100 development, A100 support and Hong Kong fulfillment</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581022000151/nvda-20220831.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581022000151/nvda-20220831.htm</a></td>
+<td>Temporary authorizations: H100 development, A100 support to 2023-03-01, Hong Kong logistics to 2023-09-01</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S03"><td>S03</td>
+<td>2022-10-13</td>
+<td>Federal Register / BIS</td>
+<td>Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items (87 FR 62186)</td>
+<td><a href="https://www.federalregister.gov/d/2022-21658">https://www.federalregister.gov/d/2022-21658</a></td>
+<td>October 7, 2022 advanced-computing rule; creation of ECCN 3A090/4A090 controls for China</td>
+<td>Official government action (primary)</td>
+</tr>
+<tr id="src-S33"><td>S33</td>
+<td>2023-03-21</td>
+<td>NVIDIA</td>
+<td>NVIDIA H100 Tensor Core GPU product page and datasheet</td>
+<td><a href="https://www.nvidia.com/en-us/data-center/h100/">https://www.nvidia.com/en-us/data-center/h100/</a></td>
+<td>H100 specifications</td>
+<td>Company specification</td>
+</tr>
+<tr id="src-S04"><td>S04</td>
+<td>2023-08-28</td>
+<td>NVIDIA (SEC Form 10-Q)</td>
+<td>Quarterly report for the quarter ended July 30, 2023 (Q2 FY2024)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm</a></td>
+<td>Additional license requirement in Q2 FY24 for a subset of A100/H100 to certain customers and regions, including some Middle East countries; A800/H800 sold in China as alternatives</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S05"><td>S05</td>
+<td>2023-10-17</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>Form 8-K, Item 8.01: October 2023 interim final rule (A100, A800, H100, H800, L40, L40S, RTX 4090)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581023000217/nvda-20231017.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581023000217/nvda-20231017.htm</a></td>
+<td>Licensing for China and Country Groups D:1, D:4, D:5; covered products; parent-headquarters rule</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S06"><td>S06</td>
+<td>2023-10-24</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>Form 8-K, Item 8.01: licensing requirements effective immediately (event dated 2023-10-23)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581023000221/nvda-20231023.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581023000221/nvda-20231023.htm</a></td>
+<td>TPP &gt;= 4,800 data-center products licensed effective immediately, including A800 and H800</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S07"><td>S07</td>
+<td>2023-10-25</td>
+<td>Federal Register / BIS</td>
+<td>Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections (88 FR 73458)</td>
+<td><a href="https://www.federalregister.gov/d/2023-23055">https://www.federalregister.gov/d/2023-23055</a></td>
+<td>October 2023 interim final rule text</td>
+<td>Official government action (primary)</td>
+</tr>
+<tr id="src-S34"><td>S34</td>
+<td>2023-11-13</td>
+<td>NVIDIA</td>
+<td>NVIDIA H200 Tensor Core GPU product page</td>
+<td><a href="https://www.nvidia.com/en-us/data-center/h200/">https://www.nvidia.com/en-us/data-center/h200/</a></td>
+<td>H200 specifications</td>
+<td>Company specification</td>
+</tr>
+<tr id="src-S35"><td>S35</td>
+<td>2024-03-18</td>
+<td>NVIDIA</td>
+<td>NVIDIA DGX B200 / HGX B200 product pages</td>
+<td><a href="https://www.nvidia.com/en-us/data-center/dgx-b200/">https://www.nvidia.com/en-us/data-center/dgx-b200/</a></td>
+<td>B200 specifications</td>
+<td>Company specification</td>
+</tr>
+<tr id="src-S09"><td>S09</td>
+<td>2025-01-15</td>
+<td>Federal Register / BIS</td>
+<td>Framework for Artificial Intelligence Diffusion (interim final rule)</td>
+<td><a href="https://www.federalregister.gov/d/2025-00636">https://www.federalregister.gov/d/2025-00636</a></td>
+<td>AI Diffusion IFR (announced 2025-01-13, published 2025-01-15)</td>
+<td>Official government action (primary)</td>
+</tr>
+<tr id="src-S08"><td>S08</td>
+<td>2025-02-26</td>
+<td>NVIDIA (SEC Form 10-K)</td>
+<td>Annual report for fiscal year ended January 26, 2025 (FY2025)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm</a></td>
+<td>China (incl. Hong Kong) revenue by billing location: $5.785B FY23, $10.306B FY24, $17.108B FY25</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S10"><td>S10</td>
+<td>2025-04-15</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>Form 8-K, Item 8.01: H20 license requirement (events dated 2025-04-09 and 2025-04-14)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm</a></td>
+<td>H20 license requirement for China (incl. Hong Kong and Macau) and D:5; up to ~$5.5B expected charges</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S11"><td>S11</td>
+<td>2025-05-28</td>
+<td>NVIDIA (SEC exhibit 99.1)</td>
+<td>NVIDIA Announces Financial Results for First Quarter Fiscal 2026</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm</a></td>
+<td>$4.5B ($4,538M) H20 charge; $4.6B H20 sales before requirement; $2.5B unable to ship; ~$8.0B Q2 revenue loss in outlook</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S31"><td>S31</td>
+<td>2025-08-10</td>
+<td>Fortune</td>
+<td>Nvidia and AMD to give the US 15% of China chip revenue in exchange for export licenses</td>
+<td><a href="https://fortune.com/2025/08/10/nvidia-amd-chips-h20-mi308-china-sales-revenue-trump-export-license/">https://fortune.com/2025/08/10/nvidia-amd-chips-h20-mi308-china-sales-revenue-trump-export-license/</a></td>
+<td>First reports of the 15% arrangement and early-August H20 license issuance</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S13"><td>S13</td>
+<td>2025-08-11</td>
+<td>NPR</td>
+<td>Trump says Nvidia will hand the U.S. 15% of its H20 chip sales to China</td>
+<td><a href="https://www.npr.org/2025/08/11/nx-s1-5498689/trump-nvidia-h20-chip-sales-china">https://www.npr.org/2025/08/11/nx-s1-5498689/trump-nvidia-h20-chip-sales-china</a></td>
+<td>Public confirmation of the 15% H20 arrangement</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S12"><td>S12</td>
+<td>2025-08-27</td>
+<td>NVIDIA (SEC exhibit 99.1)</td>
+<td>NVIDIA Announces Financial Results for Second Quarter Fiscal 2026</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm</a></td>
+<td>No H20 sales to China-based customers in Q2 FY26; $180M reserve release; no H20 China shipments assumed in outlook</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S14"><td>S14</td>
+<td>2025-11-19</td>
+<td>NVIDIA (SEC Form 10-Q)</td>
+<td>Quarterly report for the quarter ended October 26, 2025 (Q3 FY2026)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm</a></td>
+<td>~$50M H20 revenue under August 2025 licenses; 15% 'expectation' not codified; AI Diffusion rescission</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S16"><td>S16</td>
+<td>2025-12-08</td>
+<td>NBC News</td>
+<td>Trump says he will allow Nvidia to sell some AI chips in China</td>
+<td><a href="https://www.nbcnews.com/business/corporations/trump-nvidia-h200-chips-ai-china-rcna248107">https://www.nbcnews.com/business/corporations/trump-nvidia-h200-chips-ai-china-rcna248107</a></td>
+<td>December 8, 2025 announcement: H200 to 'approved customers in China'; 25% to the US; Blackwell and Rubin excluded</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S36"><td>S36</td>
+<td>2025-12-09</td>
+<td>The Register</td>
+<td>Trump says Nvidia can sell H200s to China if Washington gets a 25 percent cut</td>
+<td><a href="https://www.theregister.com/2025/12/09/trump_gpu_export_ban_reversal">https://www.theregister.com/2025/12/09/trump_gpu_export_ban_reversal</a></td>
+<td>Context for the December 2025 announcement and the 25% figure</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S17"><td>S17</td>
+<td>2026-01-14</td>
+<td>The White House (Daily Compilation of Presidential Documents)</td>
+<td>Proclamation: Adjusting Imports of Semiconductors, Semiconductor Manufacturing Equipment, and Their Derivative Products (DCPD-202600026)</td>
+<td><a href="https://www.govinfo.gov/content/pkg/DCPD-202600026/html/DCPD-202600026.htm">https://www.govinfo.gov/content/pkg/DCPD-202600026/html/DCPD-202600026.htm</a></td>
+<td>25% Section 232 duty on certain advanced computing chips, effective 12:01 a.m. EST 2026-01-15</td>
+<td>Official government action (primary)</td>
+</tr>
+<tr id="src-S18"><td>S18</td>
+<td>2026-01-15</td>
+<td>Federal Register / BIS</td>
+<td>Revision to License Review Policy for Advanced Computing Commodities (91 FR 1684; FR Doc. 2026-00789)</td>
+<td><a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf">https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf</a></td>
+<td>Case-by-case review for TPP &lt; 21,000 and total DRAM bandwidth &lt; 6,500 GB/s to China/Macau; certifications (i)-(ix); third-party lab rules</td>
+<td>Official government action (primary)</td>
+</tr>
+<tr id="src-S15"><td>S15</td>
+<td>2026-02-25</td>
+<td>NVIDIA (SEC Form 10-K)</td>
+<td>Annual report for fiscal year ended January 25, 2026 (FY2026)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm</a></td>
+<td>~$60M H20 licensed revenue; first H200 license in February 2026; 25% tariff via US inspection; China (incl. HK) revenue by HQ location $25.048B FY25 (recast) and $19.677B FY26</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S19"><td>S19</td>
+<td>2026-05-20</td>
+<td>NVIDIA (SEC Form 10-Q)</td>
+<td>Quarterly report for the quarter ended April 26, 2026 (Q1 FY2027)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm</a></td>
+<td>H200 licenses from February 2026; no H200 revenue yet; no Data Center Hopper shipments to China in Q1 FY27</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S20"><td>S20</td>
+<td>2026-08-26</td>
+<td>NVIDIA (SEC Form 10-Q)</td>
+<td>Quarterly report for the quarter ended July 26, 2026 (Q2 FY2027)</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm</a></td>
+<td>$0.4B H200 charge; PRC restrictions; shipments &lt; 1% of Data Center revenue; 25% tariff not passed on; China (incl. HK) revenue $7.880B in Q2 FY27</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S27"><td>S27</td>
+<td>2026-11-12</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>NVIDIA Announces CEO Transition</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm</a></td>
+<td>Jensen Huang resigned; Colette Kress appointed interim CEO</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S21"><td>S21</td>
+<td>2026-11-17</td>
+<td>NVIDIA (SEC exhibit 99.2)</td>
+<td>CFO Commentary on Third Quarter Fiscal 2027 Results</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm</a></td>
+<td>Data Center Hopper shipments to China of $2.4B in Q3 FY27; Q4 outlook of $130.0B assumes no China Data Center compute revenue</td>
+<td>Company disclosure (primary)</td>
+</tr>
+<tr id="src-S25"><td>S25</td>
+<td>2026-11-17</td>
+<td>TechCrunch</td>
+<td>Nvidia is abandoning China after Jensen Huang's ouster</td>
+<td><a href="https://techcrunch.com/2026/11/17/nvidia-is-abandoning-china-after-jensen-huangs-ouster/">https://techcrunch.com/2026/11/17/nvidia-is-abandoning-china-after-jensen-huangs-ouster/</a></td>
+<td>Interim CEO statement on the Q3 FY27 call that NVIDIA has stopped selling H200 to China</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S22"><td>S22</td>
+<td>2026-11-19</td>
+<td>House Foreign Affairs Committee</td>
+<td>ECRA Information Disclosure of BIS License Decisions (PDF)</td>
+<td><a href="https://democrats-foreignaffairs.house.gov/wp-content/uploads/2026/11/11.19.26-ECRA-Information-Disclosure-of-BIS-License-Decisions.pdf">https://democrats-foreignaffairs.house.gov/wp-content/uploads/2026/11/11.19.26-ECRA-Information-Disclosure-of-BIS-License-Decisions.pdf</a></td>
+<td>License-level records as of 2026-05-11 (not read directly for this report; see methodology)</td>
+<td>Congressional disclosure (primary, not directly reviewed)</td>
+</tr>
+<tr id="src-S23"><td>S23</td>
+<td>2026-11-19</td>
+<td>CNBC</td>
+<td>Commerce approved sales of more than 879,000 AI chips to China: Mast</td>
+<td><a href="https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html">https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html</a></td>
+<td>879,868 approved chips (NVIDIA H200 and AMD MI325X), 21 applications, as of 2026-05-11</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S24"><td>S24</td>
+<td>2026-11-19</td>
+<td>Yahoo Finance</td>
+<td>U.S. approved licenses for nearly 900,000 advanced AI chips for Chinese companies</td>
+<td><a href="https://finance.yahoo.com/technology/ai/articles/u-approved-licenses-nearly-900-195000038.html">https://finance.yahoo.com/technology/ai/articles/u-approved-licenses-nearly-900-195000038.html</a></td>
+<td>Approved, not shipped status; named buyers; NVIDIA statement that it stopped shipping H200s to China</td>
+<td>Credible reporting</td>
+</tr>
+<tr id="src-S26"><td>S26</td>
+<td>2026-11-19</td>
+<td>Federal Register / BIS</td>
+<td>Addressing Remote Access to Advanced Semiconductors (interim final rule; FR Doc. 2026-23529; RIN 0694-AK50)</td>
+<td><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf">https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf</a></td>
+<td>Remote-access controls; licenses for Indonesia, Malaysia, Singapore, Thailand, Brazil; formal rescission of AI Diffusion; H200-class case-by-case policy for China/Macau retained; comments due 2027-01-19</td>
+<td>Official government action (primary)</td>
+</tr>
+<tr id="src-S29"><td>S29</td>
+<td>2026-11-20</td>
+<td>The Inference</td>
+<td>Alibaba asked for 948,950 US AI chips; 75,000 were approved, none shipped</td>
+<td><a href="https://theinference.org/article/alibaba-asked-for-948-950-us-ai-chips-75-000-were-approved-none-shipped">https://theinference.org/article/alibaba-asked-for-948-950-us-ai-chips-75-000-were-approved-none-shipped</a></td>
+<td>Alibaba: 948,950 requested, 75,000 approved, none shipped as of 2026-05-11</td>
+<td>Reporting (secondary; lower-tier outlet)</td>
+</tr>
+<tr id="src-S30"><td>S30</td>
+<td>2026-11-20</td>
+<td>TECHi</td>
+<td>US cleared 879,868 Nvidia, AMD chips for China; 1.1M sought for Southeast Asia got none</td>
+<td><a href="https://www.techi.com/us-approved-879868-nvidia-amd-chips-china-license-records/">https://www.techi.com/us-approved-879868-nvidia-amd-chips-china-license-records/</a></td>
+<td>Application-level detail including automaker licensees (Tesla Shanghai, BYD, Li Auto, Great Wall)</td>
+<td>Reporting (secondary; lower-tier outlet)</td>
+</tr>
+<tr id="src-S28"><td>S28</td>
+<td>2026-11-23</td>
+<td>NVIDIA (SEC Form 8-K)</td>
+<td>Form 8-K, Item 5.02: reinstatement of Jen-Hsun Huang as CEO</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm">https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm</a></td>
+<td>Board reinstated Huang as President and CEO on 2026-11-22</td>
+<td>Company disclosure (primary)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Methodology.</strong></p>
+<ul>
+<li><strong>Event selection.</strong> We included every event named in the client brief, plus well-sourced events that change legal status, commercial status or disclosed financials: authorizations, the tariff, financial disclosures, the November 2026 IFR and the governance changes. Product launches are included only where they changed China eligibility.</li>
+<li><strong>Source hierarchy.</strong> Primary sources come first: Federal Register, White House documents and NVIDIA SEC filings, all read directly for this report. Congressional records come next. We could <strong>not</strong> retrieve the House committee PDF directly, so license-level figures rely on consistent secondary reporting and are rated medium confidence. Media sources are used only for announcements and context.</li>
+<li><strong>Financial treatment.</strong> Each figure is tagged by basis (company-disclosed, regulator, congressional, media-reported, estimate), by period, and as actual, estimated, cumulative or one-time. Percentages we calculated are labelled. We did not multiply approved quantities by prices.</li>
+<li><strong>Uncertainty.</strong> Each event carries a confidence rating: <strong>High</strong> (primary text read), <strong>Medium</strong> (consistent credible secondary reporting or partial primary), <strong>Low</strong> (single or unverified source). Where sources conflict, the conflict is stated in the event row.</li>
+<li><strong>Dataset.</strong> The full event dataset (33 events) is included in the appendix and as <code>events.csv</code> (UTF-8, ISO dates) for spreadsheet use.</li>
+</ul>
+<p><strong>Disclaimer.</strong> This report is informational. It is not legal, compliance, investment or procurement advice. Policies cited here can change without notice.</p>
+<h2 id="10-assumptions">10. Assumptions</h2>
+<ol>
+<li>"China" follows NVIDIA's and BIS's usage: the People's Republic of China, with Hong Kong treated as part of China for EAR purposes and Macau treated alongside it.</li>
+<li>NVIDIA fiscal years end in late January; FY2027 runs from 26 January 2026 to about 31 January 2027.</li>
+<li>"Data Center Hopper shipments to China" in CFO commentary is treated as the best available proxy for licensed H200 (and residual H20) China revenue. NVIDIA does not split the line by model.</li>
+<li>Dates in the brief for the Alibaba, Tesla and 8-chip approvals are assumed to come from the committee records. Where they conflict with NVIDIA's "February 2026" first-license statement, we assume they are application dates.</li>
+<li>TPP values are estimates from published dense specs. Official classification may differ.</li>
+<li>The 879,868 figure covers NVIDIA H200 and AMD MI325X combined. NVIDIA's share is reported at about 580,000 by one outlet, which is unverified.</li>
+</ol>
+<h2 id="11-facts-to-verify-before-reliance">11. Facts to verify before reliance</h2>
+<ol>
+<li><strong>The House committee PDF itself</strong> (S22): totals, the Alibaba, Tencent and Tesla rows, the application and approval dates, and whether an 8-chip NVIDIA approval dated 2026-04-16 exists.</li>
+<li><strong>Approval dates versus application dates</strong> for the December 2025 entries, given NVIDIA's statement that licenses began in February 2026.</li>
+<li><strong>The "stopped selling H200 to China" statement</strong>: confirm from the Q3 FY27 call transcript (the filed commentary confirms only the outlook exclusion).</li>
+<li><strong>H20, A800 and H800 specifications</strong>: NVIDIA has not published full datasheets for these China variants.</li>
+<li><strong>Federal Register citations</strong> for the 2022, 2023 and 2025 rules (document numbers 2022-21658, 2023-23055, 2025-00636), which were not re-fetched for this edition.</li>
+<li><strong>Whether any 15% H20 payment was made</strong>, and under what legal instrument.</li>
+<li><strong>The Pentagon-list status</strong> of named licensees, which is the committee's characterization.</li>
+<li><strong>Exact launch dates</strong> of A800 (late 2022) and H800 (March 2023), which are from press reports.</li>
+</ol>
+<h2 id="12-monitoring-calendar">12. Monitoring calendar</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Item</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-01-19</td>
+<td>Comment deadline, BIS remote-access IFR (RIN 0694-AK50)</td>
+<td>Possible revisions to remote-access, five-country and H200-class provisions</td>
+</tr>
+<tr>
+<td>Late Feb 2027 (date TBC)</td>
+<td>NVIDIA Q4 FY27 results and FY27 10-K</td>
+<td>First full disclosure after the H200 halt; China revenue by HQ location; any further charges</td>
+</tr>
+<tr>
+<td>Late May 2027 (date TBC)</td>
+<td>NVIDIA Q1 FY28 results</td>
+<td>Whether China DC compute stays at zero</td>
+</tr>
+<tr>
+<td>Ongoing, weekly</td>
+<td>Federal Register (BIS, 15 CFR 734–774)</td>
+<td>Rule changes, Entity List additions</td>
+</tr>
+<tr>
+<td>Ongoing</td>
+<td>House Foreign Affairs and Senate Banking committees</td>
+<td>Further ECRA disclosures; GAIN AI Act and Remote Access Security Act progress</td>
+</tr>
+<tr>
+<td>Ongoing</td>
+<td>U.S.–China leader and trade-team meetings</td>
+<td>Any bargaining over chip access</td>
+</tr>
+<tr>
+<td>Ongoing</td>
+<td>MIIT / CAC / customs guidance in China</td>
+<td>Import permission for licensed chips</td>
+</tr>
+<tr>
+<td>Periodic</td>
+<td>Section 232 semiconductor tariff updates</td>
+<td>The proclamation directs Commerce reporting that may modify the 25% duty</td>
+</tr>
+</tbody>
+</table></div>
+    <h2 id="appendix">Appendix: event table</h2>
+    <p>Every event in the dataset, with the same fields as the dashboard. Click a column heading to sort. The same data is in <code>events.csv</code> (ISO dates, <code>null</code> for data that is not publicly specified), ready for a spreadsheet.</p>
+    <div class="appx-tools">
+      <label for="q">Search<input id="q" type="search" placeholder="Chip, buyer, rule…" autocomplete="off"></label>
+      <label for="fs">Status<select id="fs"><option value="">All statuses</option></select></label>
+      <label for="fc">Confidence<select id="fc"><option value="">All levels</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="scroll"><table id="appx"><thead><tr id="appx-h"></tr></thead><tbody id="appx-b"></tbody></table></div>
+  </article>
+</div>
+<footer class="foot"><div class="wrap">Prepared from Federal Register rules, White House proclamations, NVIDIA SEC filings, House committee records and named media reports. Last updated 4 December 2026. Not legal, compliance, investment or procurement advice.</div></footer>
+
+<script>
+{
+const EVENTS = [{"id": "E01", "date": "2020-05-14", "end_date": "2022-08-25", "chip": "A100; H100", "event_type": "Baseline", "policy": "No China-specific license requirement for A100 (launched 2020-05-14). H100 announced 2022-03-22 and not yet in volume when controls began.", "regulator": "None (baseline)", "jurisdiction": "China, Hong Kong, Macau", "status": "Superseded", "summary": "A100 and A100-based systems were sold commercially in China under general export rules. NVIDIA's Q3 FY23 outlook (given 2022-08-24) included about $400M of potential China sales later caught by the August 2022 requirement.", "specs": "A100 SXM 80GB: HBM2e, 2,039 GB/s, NVLink 600 GB/s, 312 TFLOPS dense FP16", "financial": "About $400M of Q3 FY23 outlook tied to China sales later subject to license (company-disclosed)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S01", "S32"]}, {"id": "E02", "date": "2022-08-26", "end_date": null, "chip": "A100; H100; A100X; DGX and systems", "event_type": "License requirement", "policy": "USG letter: new license requirement, effective immediately, for exports to China (incl. Hong Kong) and Russia of A100, H100 and any future IC meeting roughly A100-equivalent peak performance and chip-to-chip I/O thresholds.", "regulator": "U.S. Government / BIS (informed letter)", "jurisdiction": "China, Hong Kong, Russia", "status": "Superseded", "summary": "First China-specific control on NVIDIA data-center GPUs. Folded into the October 2022 rule. NVIDIA's later 10-Qs describe the scope as China including Hong Kong and Macau.", "specs": "Threshold described as roughly A100-equivalent on both peak performance and chip-to-chip I/O", "financial": "About $400M of Q3 FY23 potential China sales at risk (company-disclosed, forward-looking)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S01"]}, {"id": "E03", "date": "2022-08-31", "end_date": null, "chip": "A100; H100", "event_type": "Company disclosure", "policy": "NVIDIA files Form 8-K disclosing the August 26 requirement.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "United States", "status": "Active", "summary": "Public disclosure of the license requirement. The brief's 'September 1' date is the follow-up 8-K (E04); the original disclosure was filed August 31, 2022.", "specs": null, "financial": "About $400M (as E02)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S01"]}, {"id": "E04", "date": "2022-09-01", "end_date": "2023-09-01", "chip": "A100; H100", "event_type": "Authorization", "policy": "USG authorizes exports needed for H100 development, A100 support for US customers through 2023-03-01, and A100/H100 order fulfillment via Hong Kong through 2023-09-01.", "regulator": "U.S. Government / BIS", "jurisdiction": "China, Hong Kong", "status": "Superseded", "summary": "Time-limited carve-outs to keep development and logistics running. They did not authorize unrestricted China sales.", "specs": null, "financial": "Not publicly specified", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S02"]}, {"id": "E05", "date": "2022-10-07", "end_date": null, "chip": "A100; H100 and systems", "event_type": "Rule", "policy": "BIS interim final rule on advanced computing and semiconductor manufacturing items (published 2022-10-13, 87 FR 62186). Created ECCN 3A090/4A090 controls for China.", "regulator": "BIS", "jurisdiction": "China, Hong Kong, Macau", "status": "Superseded", "summary": "Codified and broadened the August letter into a rule-based regime. Amended and tightened in October 2023.", "specs": "Original 3A090 test combined processing performance with chip-to-chip I/O bandwidth (reported as 4,800 TPP and 600 GB/s)", "financial": "Not separately quantified by NVIDIA", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S03"]}, {"id": "E06", "date": "2022-11-01", "end_date": "2023-10-23", "chip": "A800", "event_type": "Product variant", "policy": "China-market A100 variant with reduced chip-to-chip interconnect, designed to fall below the 2022 thresholds.", "regulator": "None (product response)", "jurisdiction": "China", "status": "Superseded", "summary": "Sold in China without a license until the October 2023 rule. NVIDIA confirms A800 sales in its 10-Q. The launch month is from contemporaneous press reports and is approximate.", "specs": "A100-class compute; NVLink reduced to 400 GB/s (reported)", "financial": "Not publicly specified", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S04"]}, {"id": "E07", "date": "2023-03-21", "end_date": "2023-10-23", "chip": "H800", "event_type": "Product variant", "policy": "China-market H100 variant with reduced chip-to-chip interconnect.", "regulator": "None (product response)", "jurisdiction": "China", "status": "Superseded", "summary": "Sold in China until the October 2023 rule. The date is from contemporaneous press reports. NVIDIA did not publish a full H800 datasheet.", "specs": "H100-class compute; NVLink reduced to about 400 GB/s (reported)", "financial": "Not publicly specified", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S04"]}, {"id": "E08", "date": "2023-04-30", "end_date": "2023-07-30", "chip": "A100; H100 (subset)", "event_type": "License requirement", "policy": "Additional licensing requirement for a subset of A100 and H100 products to certain customers and regions, including some Middle East countries.", "regulator": "U.S. Government / BIS", "jurisdiction": "Certain non-China destinations including parts of the Middle East", "status": "Superseded", "summary": "Disclosed in NVIDIA's Q2 FY24 10-Q (quarter May–July 2023). The exact notification date was not disclosed. Relevant to diversion risk through third countries.", "specs": null, "financial": "Not publicly specified", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S04"]}, {"id": "E09", "date": "2023-10-17", "end_date": null, "chip": "A100; A800; H100; H800; L40; L40S; RTX 4090", "event_type": "Rule", "policy": "BIS announces updated advanced-computing IFR (published 2023-10-25, 88 FR 73458). License required for China and Country Groups D:1, D:4, D:5 (Israel excluded) and for parties headquartered in D:5.", "regulator": "BIS", "jurisdiction": "China, Macau, Country Groups D:1, D:4, D:5", "status": "Active", "summary": "Closed the A800/H800 route. Moved the test toward total processing performance (TPP) and performance density, and added the headquarters test. Still the backbone of current China controls, as amended.", "specs": "Data-center products with TPP >= 4,800 licensed (per NVIDIA 8-K of 2023-10-24)", "financial": "NVIDIA: no 'near-term meaningful impact' expected (company-disclosed)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S05", "S07"]}, {"id": "E10", "date": "2023-10-23", "end_date": null, "chip": "A100; A800; H100; H800; L40S", "event_type": "License requirement", "policy": "USG informs NVIDIA the October 2023 licensing requirements are effective immediately rather than after 30 days.", "regulator": "U.S. Government / BIS", "jurisdiction": "China and D:1, D:4, D:5", "status": "Active", "summary": "Accelerated effective date. A800 and H800 became license-dependent from this date.", "specs": "TPP >= 4,800, designed or marketed for data centers", "financial": "No near-term meaningful impact expected (company-disclosed)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S06"]}, {"id": "E11", "date": "2024-01-01", "end_date": "2025-04-08", "chip": "H20", "event_type": "Sales under existing rules", "policy": "H20, a Hopper-based product below the October 2023 thresholds, sold to China without an individual license.", "regulator": "None (compliant product)", "jurisdiction": "China", "status": "Superseded", "summary": "Main NVIDIA data-center product for China in 2024 and early 2025. NVIDIA did not disclose calendar-2024 H20 revenue. It disclosed $4.6B of H20 sales in Q1 FY26 (Feb–Apr 2025) before the license requirement.", "specs": "96 GB HBM3, about 4.0 TB/s, NVLink 900 GB/s, about 148 TFLOPS dense BF16 (third-party reported)", "financial": "China (incl. HK) revenue $17.1B FY25 by billing location (company-disclosed; includes all product lines)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified by NVIDIA", "confidence": "Medium", "sources": ["S08", "S11"]}, {"id": "E12", "date": "2025-01-13", "end_date": "2025-05-13", "chip": "H100; H200; GB200; GB300 (worldwide)", "event_type": "Rule", "policy": "AI Diffusion interim final rule announced (published 2025-01-15). Would have imposed worldwide licensing on advanced data-center products under a three-tier country framework.", "regulator": "BIS", "jurisdiction": "Worldwide (China already under presumption of denial)", "status": "Rescinded", "summary": "Never enforced. BIS announced its rescission in May 2025 and formally removed it in the 2026-11-19 IFR.", "specs": null, "financial": "None realized", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S09", "S14", "S26"]}, {"id": "E13", "date": "2025-04-09", "end_date": null, "chip": "H20 (and ICs at H20 memory or interconnect bandwidth)", "event_type": "License requirement", "policy": "USG informs NVIDIA a license is required to export H20 to China (incl. Hong Kong and Macau) and D:5, or to companies headquartered there. On 2025-04-14 the USG said the requirement is indefinite.", "regulator": "U.S. Government / BIS", "jurisdiction": "China, Hong Kong, Macau, Country Group D:5", "status": "Active", "summary": "Ended unlicensed H20 sales. NVIDIA disclosed it on 2025-04-15 and expected up to about $5.5B of charges.", "specs": "Covers any IC achieving H20's memory bandwidth, interconnect bandwidth, or a combination", "financial": "Up to ~$5.5B expected charges (company estimate, 2025-04-15)", "revenue_arrangement": "None at the time", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S10"]}, {"id": "E14", "date": "2025-05-28", "end_date": null, "chip": "H20", "event_type": "Financial disclosure", "policy": "Q1 FY26 results quantify the H20 impact.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "United States", "status": "Active", "summary": "$4.5B charge ($4,538M) for H20 excess inventory and purchase obligations; $4.6B H20 sales before the requirement; $2.5B of H20 revenue could not be shipped in Q1; Q2 outlook reflected ~$8.0B lost H20 revenue.", "specs": null, "financial": "$4.538B charge (actual, one-time); $2.5B unshipped (actual, Q1); ~$8.0B Q2 revenue loss (company estimate)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S11"]}, {"id": "E15", "date": "2025-08-01", "end_date": null, "chip": "H20", "event_type": "License approval", "policy": "Commerce begins granting licenses for certain H20 sales to certain China-based customers (early August 2025).", "regulator": "BIS", "jurisdiction": "China", "status": "Partially reversed", "summary": "Selected H20 sales became possible. Actual sales were small: NVIDIA reported ~$50M (Q3 FY26 10-Q), then ~$60M (FY26 10-K), of H20 revenue under these licenses. Chinese authorities publicly questioned H20 security, discouraging purchases.", "specs": null, "financial": "~$60M H20 licensed revenue in FY26 (company-disclosed, cumulative)", "revenue_arrangement": "USG 'expectation' of 15% or more; not codified", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S31", "S14", "S15"]}, {"id": "E16", "date": "2025-08-11", "end_date": null, "chip": "H20 (also AMD MI308)", "event_type": "Revenue-share arrangement", "policy": "President confirms the US will receive 15% of NVIDIA's China H20 revenue.", "regulator": "White House / Commerce", "jurisdiction": "China", "status": "Unclear", "summary": "NVIDIA's filings say USG officials 'expressed an expectation' of 15% or more, but the USG published no regulation codifying it. Whether payments were made is not publicly specified.", "specs": null, "financial": "Implied 15% of ~$60M ≈ $9M if applied (illustrative arithmetic, not disclosed)", "revenue_arrangement": "15% of licensed H20 China revenue (announced; not codified)", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S13", "S15"]}, {"id": "E17", "date": "2025-08-27", "end_date": null, "chip": "H20", "event_type": "Financial disclosure", "policy": "Q2 FY26 results.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "United States", "status": "Active", "summary": "No H20 sales to China-based customers in Q2 FY26. A $180M reserve release came from ~$650M of unrestricted H20 sales to a customer outside China. The outlook assumed no H20 China shipments.", "specs": null, "financial": "$180M reserve release (actual); ~$650M non-China H20 sales (actual)", "revenue_arrangement": "15% expectation (uncodified)", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S12"]}, {"id": "E18", "date": "2025-12-08", "end_date": null, "chip": "H200 (Blackwell and Rubin excluded)", "event_type": "Policy announcement", "policy": "President announces the US will allow NVIDIA to ship H200 to 'approved customers in China', with 25% going to the United States.", "regulator": "White House", "jurisdiction": "China", "status": "Active", "summary": "Political decision that preceded the January 2026 rule and tariff. Did not itself authorize any shipment; Commerce was 'finalizing the details'.", "specs": "H200: 141 GB HBM3e, 4.8 TB/s", "financial": "None at announcement", "revenue_arrangement": "25% to the US (implemented in January 2026 as a Section 232 import tariff, per NVIDIA filings)", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S16", "S36"]}, {"id": "E33", "date": "2025-12-08", "end_date": null, "chip": "B200; GB200; Blackwell Ultra; Rubin", "event_type": "Policy exclusion", "policy": "Blackwell and Rubin excluded from the H200 opening. Above the 21,000 TPP / 6,500 GB/s case-by-case thresholds, so China exports remain under presumption of denial.", "regulator": "White House; BIS", "jurisdiction": "China, Macau, D:5", "status": "Active", "summary": "No public authorization for flagship Blackwell or Rubin accelerators to China. Reported China-specific Blackwell variants are outside this dataset's verified scope.", "specs": "B200: up to 192 GB HBM3e, 8 TB/s, NVLink 1.8 TB/s", "financial": "None (no sales)", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S16", "S18", "S35"]}, {"id": "E19", "date": "2025-12-16", "end_date": null, "chip": "H200", "event_type": "License application / approval (Alibaba)", "policy": "House committee records list an NVIDIA H200 license for Alibaba: 75,000 chips approved out of 948,950 requested by Alibaba entities.", "regulator": "BIS (records released by House Foreign Affairs Committee)", "jurisdiction": "China", "status": "Unclear", "summary": "Status 'approved, not shipped' as of 2026-05-11. The 2025-12-16 date is from the client brief and probably reflects the application date: NVIDIA says its first H200 license was granted in February 2026. Verify against the committee PDF.", "specs": null, "financial": "Approved quantity only; no revenue attributable", "revenue_arrangement": "25% tariff on import for US testing", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S29", "S24"]}, {"id": "E20", "date": "2025-12-19", "end_date": null, "chip": "H200", "event_type": "License application (Tencent)", "policy": "Reported NVIDIA application to export 445,000 H200 chips to Tencent; records show 150,000 approved.", "regulator": "BIS (records released by House Foreign Affairs Committee)", "jurisdiction": "China", "status": "Unclear", "summary": "Shows the gap between requested and approved quantities. Approved, not shipped as of 2026-05-11.", "specs": null, "financial": "Approved quantity only", "revenue_arrangement": "25% tariff on import for US testing", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S24", "S30"]}, {"id": "E21", "date": "2026-01-14", "end_date": null, "chip": "H200; AMD MI325X and similar", "event_type": "Tariff", "policy": "Section 232 proclamation: 25% ad valorem duty on certain advanced computing chips when import does not support the US technology supply-chain buildout. Effective 2026-01-15.", "regulator": "White House (Section 232)", "jurisdiction": "United States (imports)", "status": "Active", "summary": "The mechanism for the announced 25% 'cut'. The H200 license requires US third-party testing, so chips are imported into the US first and the duty applies. NVIDIA says it has not passed the tariff on to customers.", "specs": null, "financial": "25% duty on customs value of covered imports; amount paid not disclosed", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S17", "S15"]}, {"id": "E22", "date": "2026-01-15", "end_date": null, "chip": "H200 and equivalents (TPP < 21,000; total DRAM bandwidth < 6,500 GB/s)", "event_type": "Rule", "policy": "BIS final rule (91 FR 1684): review policy for exports from the US to end users in China or Macau changes from presumption of denial to case-by-case, subject to nine certifications.", "regulator": "BIS", "jurisdiction": "China, Macau (D:5 reexports and D:5-headquartered entities outside China remain presumption of denial)", "status": "Active", "summary": "Conditions: US supply sufficiency; no foundry-capacity diversion; aggregate China/Macau shipments no more than 50% of US shipments (by TPP); no military or WMD end use; KYC and remote-access controls; IaaS limits; physical security; independent US third-party testing of every shipment.", "specs": "Thresholds: TPP < 21,000 and total DRAM bandwidth < 6,500 GB/s", "financial": "None directly; enables licensed sales", "revenue_arrangement": "None in the rule; 25% tariff sits in the separate proclamation", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S18"]}, {"id": "E23", "date": "2026-02-01", "end_date": null, "chip": "H200", "event_type": "License approval", "policy": "NVIDIA: 'Beginning in February 2026' the USG granted licenses to ship small amounts of H200 to specific China-based customers.", "regulator": "BIS", "jurisdiction": "China", "status": "Active", "summary": "First approvals under the January rule, per NVIDIA's 10-K and Q1 FY27 10-Q. As of 2026-05-20 NVIDIA had generated no H200 revenue and did not know whether China would allow imports.", "specs": null, "financial": "No H200 revenue through Q1 FY27 (company-disclosed)", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S15", "S19"]}, {"id": "E24", "date": "2026-03-16", "end_date": null, "chip": "H200", "event_type": "License application / approval (Tesla Shanghai)", "policy": "House committee records: NVIDIA H200 application for Tesla (Shanghai), 4,000 chips, submitted 2026-03-16; status 'approved, not shipped' as of 2026-05-11.", "regulator": "BIS (records released by House Foreign Affairs Committee)", "jurisdiction": "China", "status": "Unclear", "summary": "Shows that approvals reached non-AI-lab buyers, including automakers (reported: Li Auto 8,260; Great Wall 4,800; BYD 4,000). The approval date is not shown in reporting.", "specs": null, "financial": "Approved quantity only", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S30", "S24"]}, {"id": "E25", "date": "2026-04-16", "end_date": null, "chip": "H200", "event_type": "License approval (8 chips)", "policy": "Client brief lists an approved NVIDIA H200 license for 8 chips dated 2026-04-16.", "regulator": "BIS (records released by House Foreign Affairs Committee)", "jurisdiction": "China", "status": "Unclear", "summary": "Not found in any source reviewed for this report. Retained because it is in the dataset; verify against the committee PDF before relying on it. Small quantities like this are consistent with sample or testing units.", "specs": null, "financial": "Approved quantity only", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "Low", "sources": ["S22"]}, {"id": "E26", "date": "2026-05-11", "end_date": null, "chip": "H200 (NVIDIA); MI325X (AMD)", "event_type": "Congressional records (as-of date)", "policy": "BIS license records: 879,868 chips approved across 21 applications out of 3,444,160 requested.", "regulator": "BIS (records released by House Foreign Affairs Committee)", "jurisdiction": "China", "status": "Active", "summary": "Snapshot date of the records released 2026-11-19. All approved entries were reported as unshipped at this date. One outlet puts NVIDIA's share at about 580,000 chips.", "specs": null, "financial": "Licenses approved, not units shipped; no revenue attributable", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S23", "S24"]}, {"id": "E27", "date": "2026-05-20", "end_date": null, "chip": "H20; H200", "event_type": "Financial disclosure", "policy": "Q1 FY27 results and 10-Q.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "United States", "status": "Active", "summary": "No Data Center Hopper shipments to China in Q1 FY27, against $4.6B in Q1 FY26. No H200 revenue yet.", "specs": null, "financial": "$0 China Data Center Hopper shipments (actual, Q1 FY27)", "revenue_arrangement": "25% import tariff (H200)", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S19"]}, {"id": "E28", "date": "2026-08-26", "end_date": null, "chip": "H200", "event_type": "Financial disclosure", "policy": "Q2 FY27 results and 10-Q.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "United States", "status": "Active", "summary": "$0.4B H200 charge (first half FY27) for excess inventory and purchase obligations. PRC restrictions limited sales. Shipments were a 'fraction' of allowed volumes and under 1% of Data Center revenue ($89.0B). NVIDIA was unable to pass on the 25% tariff.", "specs": null, "financial": "$0.4B charge (actual, H1 FY27); China H200 shipments < 1% of $89.0B DC revenue (actual, Q2 FY27)", "revenue_arrangement": "25% import tariff, absorbed by NVIDIA", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S20"]}, {"id": "E29", "date": "2026-11-12", "end_date": "2026-11-22", "chip": "All", "event_type": "Governance", "policy": "Jensen Huang resigns as CEO; CFO Colette Kress named interim CEO. Huang was reinstated on 2026-11-22.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "United States", "status": "Superseded", "summary": "Leadership disruption coincided with the decision to stop China H200 shipments. Relevant to how durable that decision is.", "specs": null, "financial": "Not applicable", "revenue_arrangement": "Not applicable", "price": null, "price_basis": "Not applicable", "confidence": "High", "sources": ["S27", "S28"]}, {"id": "E30", "date": "2026-11-17", "end_date": null, "chip": "H200 (Data Center Hopper)", "event_type": "Financial disclosure / commercial decision", "policy": "Q3 FY27 results: China Data Center Hopper shipments of $2.4B. The interim CEO said on the call that NVIDIA has stopped selling H200 to China. The Q4 outlook excludes China Data Center compute revenue.", "regulator": "SEC filing (NVIDIA)", "jurisdiction": "China", "status": "Active", "summary": "Largest licensed China quarter under the H200 program, followed by a halt. The halt is reported from the call and a spokesperson statement; NVIDIA's filed commentary confirms only the outlook exclusion.", "specs": null, "financial": "$2.4B China DC Hopper shipments (actual, Q3 FY27) = 2.2% of $107.6B DC revenue and 2.1% of $115.8B total revenue (calculated)", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S21", "S25"]}, {"id": "E31", "date": "2026-11-19", "end_date": null, "chip": "Advanced AI chips incl. H200-class and above", "event_type": "Rule", "policy": "BIS IFR 'Addressing Remote Access to Advanced Semiconductors': controls on overseas data centers serving D:5/Macau-headquartered firms; new license requirement for Indonesia, Malaysia, Singapore, Thailand and Brazil; formal rescission of AI Diffusion. Retains the H200-class case-by-case policy for China/Macau.", "regulator": "BIS", "jurisdiction": "Worldwide (remote access); ID, MY, SG, TH, BR; China, Macau", "status": "Active", "summary": "Effective 2026-11-19 as an interim final rule; comments due 2027-01-19. Tightens third-country and cloud routes without reversing H200 case-by-case review.", "specs": "Same 21,000 TPP / 6,500 GB/s case-by-case thresholds for China/Macau", "financial": "Not quantified", "revenue_arrangement": "None", "price": null, "price_basis": "Not publicly specified", "confidence": "High", "sources": ["S26"]}, {"id": "E32", "date": "2026-11-19", "end_date": null, "chip": "H200 (NVIDIA); MI325X (AMD)", "event_type": "Congressional disclosure", "policy": "House Foreign Affairs Committee Chairman releases BIS license records (Dec 2025–May 2026) under ECRA authority.", "regulator": "House Foreign Affairs Committee", "jurisdiction": "China", "status": "Active", "summary": "Nearly 900,000 (879,868) chips approved for Chinese companies, shown as licenses approved, not shipments. The committee disputes applicant statements that diversion risk was low. Several named buyers appear on the Pentagon's Chinese military companies list (committee's characterization).", "specs": null, "financial": "Approved licenses ≠ shipments ≠ revenue", "revenue_arrangement": "25% import tariff", "price": null, "price_basis": "Not publicly specified", "confidence": "Medium", "sources": ["S22", "S23", "S24"]}];
+const SOURCES = {"S01": {"t": "Form 8-K, Item 8.01: new USG license requirement for A100/H100 (event dated 2022-08-26)", "p": "NVIDIA (SEC Form 8-K)", "d": "2022-08-31", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm"}, "S02": {"t": "Form 8-K, Item 8.01: USG authorizations for H100 development, A100 support and Hong Kong fulfillment", "p": "NVIDIA (SEC Form 8-K)", "d": "2022-09-01", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000151/nvda-20220831.htm"}, "S03": {"t": "Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items (87 FR 62186)", "p": "Federal Register / BIS", "d": "2022-10-13", "u": "https://www.federalregister.gov/d/2022-21658"}, "S04": {"t": "Quarterly report for the quarter ended July 30, 2023 (Q2 FY2024)", "p": "NVIDIA (SEC Form 10-Q)", "d": "2023-08-28", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm"}, "S05": {"t": "Form 8-K, Item 8.01: October 2023 interim final rule (A100, A800, H100, H800, L40, L40S, RTX 4090)", "p": "NVIDIA (SEC Form 8-K)", "d": "2023-10-17", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000217/nvda-20231017.htm"}, "S06": {"t": "Form 8-K, Item 8.01: licensing requirements effective immediately (event dated 2023-10-23)", "p": "NVIDIA (SEC Form 8-K)", "d": "2023-10-24", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000221/nvda-20231023.htm"}, "S07": {"t": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections (88 FR 73458)", "p": "Federal Register / BIS", "d": "2023-10-25", "u": "https://www.federalregister.gov/d/2023-23055"}, "S08": {"t": "Annual report for fiscal year ended January 26, 2025 (FY2025)", "p": "NVIDIA (SEC Form 10-K)", "d": "2025-02-26", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"}, "S09": {"t": "Framework for Artificial Intelligence Diffusion (interim final rule)", "p": "Federal Register / BIS", "d": "2025-01-15", "u": "https://www.federalregister.gov/d/2025-00636"}, "S10": {"t": "Form 8-K, Item 8.01: H20 license requirement (events dated 2025-04-09 and 2025-04-14)", "p": "NVIDIA (SEC Form 8-K)", "d": "2025-04-15", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm"}, "S11": {"t": "NVIDIA Announces Financial Results for First Quarter Fiscal 2026", "p": "NVIDIA (SEC exhibit 99.1)", "d": "2025-05-28", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm"}, "S12": {"t": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2026", "p": "NVIDIA (SEC exhibit 99.1)", "d": "2025-08-27", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm"}, "S13": {"t": "Trump says Nvidia will hand the U.S. 15% of its H20 chip sales to China", "p": "NPR", "d": "2025-08-11", "u": "https://www.npr.org/2025/08/11/nx-s1-5498689/trump-nvidia-h20-chip-sales-china"}, "S14": {"t": "Quarterly report for the quarter ended October 26, 2025 (Q3 FY2026)", "p": "NVIDIA (SEC Form 10-Q)", "d": "2025-11-19", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"}, "S15": {"t": "Annual report for fiscal year ended January 25, 2026 (FY2026)", "p": "NVIDIA (SEC Form 10-K)", "d": "2026-02-25", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"}, "S16": {"t": "Trump says he will allow Nvidia to sell some AI chips in China", "p": "NBC News", "d": "2025-12-08", "u": "https://www.nbcnews.com/business/corporations/trump-nvidia-h200-chips-ai-china-rcna248107"}, "S17": {"t": "Proclamation: Adjusting Imports of Semiconductors, Semiconductor Manufacturing Equipment, and Their Derivative Products (DCPD-202600026)", "p": "The White House (Daily Compilation of Presidential Documents)", "d": "2026-01-14", "u": "https://www.govinfo.gov/content/pkg/DCPD-202600026/html/DCPD-202600026.htm"}, "S18": {"t": "Revision to License Review Policy for Advanced Computing Commodities (91 FR 1684; FR Doc. 2026-00789)", "p": "Federal Register / BIS", "d": "2026-01-15", "u": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf"}, "S19": {"t": "Quarterly report for the quarter ended April 26, 2026 (Q1 FY2027)", "p": "NVIDIA (SEC Form 10-Q)", "d": "2026-05-20", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm"}, "S20": {"t": "Quarterly report for the quarter ended July 26, 2026 (Q2 FY2027)", "p": "NVIDIA (SEC Form 10-Q)", "d": "2026-08-26", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"}, "S21": {"t": "CFO Commentary on Third Quarter Fiscal 2027 Results", "p": "NVIDIA (SEC exhibit 99.2)", "d": "2026-11-17", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"}, "S22": {"t": "ECRA Information Disclosure of BIS License Decisions (PDF)", "p": "House Foreign Affairs Committee", "d": "2026-11-19", "u": "https://democrats-foreignaffairs.house.gov/wp-content/uploads/2026/11/11.19.26-ECRA-Information-Disclosure-of-BIS-License-Decisions.pdf"}, "S23": {"t": "Commerce approved sales of more than 879,000 AI chips to China: Mast", "p": "CNBC", "d": "2026-11-19", "u": "https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html"}, "S24": {"t": "U.S. approved licenses for nearly 900,000 advanced AI chips for Chinese companies", "p": "Yahoo Finance", "d": "2026-11-19", "u": "https://finance.yahoo.com/technology/ai/articles/u-approved-licenses-nearly-900-195000038.html"}, "S25": {"t": "Nvidia is abandoning China after Jensen Huang's ouster", "p": "TechCrunch", "d": "2026-11-17", "u": "https://techcrunch.com/2026/11/17/nvidia-is-abandoning-china-after-jensen-huangs-ouster/"}, "S26": {"t": "Addressing Remote Access to Advanced Semiconductors (interim final rule; FR Doc. 2026-23529; RIN 0694-AK50)", "p": "Federal Register / BIS", "d": "2026-11-19", "u": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"}, "S27": {"t": "NVIDIA Announces CEO Transition", "p": "NVIDIA (SEC Form 8-K)", "d": "2026-11-12", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm"}, "S28": {"t": "Form 8-K, Item 5.02: reinstatement of Jen-Hsun Huang as CEO", "p": "NVIDIA (SEC Form 8-K)", "d": "2026-11-23", "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"}, "S29": {"t": "Alibaba asked for 948,950 US AI chips; 75,000 were approved, none shipped", "p": "The Inference", "d": "2026-11-20", "u": "https://theinference.org/article/alibaba-asked-for-948-950-us-ai-chips-75-000-were-approved-none-shipped"}, "S30": {"t": "US cleared 879,868 Nvidia, AMD chips for China; 1.1M sought for Southeast Asia got none", "p": "TECHi", "d": "2026-11-20", "u": "https://www.techi.com/us-approved-879868-nvidia-amd-chips-china-license-records/"}, "S31": {"t": "Nvidia and AMD to give the US 15% of China chip revenue in exchange for export licenses", "p": "Fortune", "d": "2025-08-10", "u": "https://fortune.com/2025/08/10/nvidia-amd-chips-h20-mi308-china-sales-revenue-trump-export-license/"}, "S32": {"t": "NVIDIA A100 Tensor Core GPU datasheet", "p": "NVIDIA", "d": "2021-06-28", "u": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"}, "S33": {"t": "NVIDIA H100 Tensor Core GPU product page and datasheet", "p": "NVIDIA", "d": "2023-03-21", "u": "https://www.nvidia.com/en-us/data-center/h100/"}, "S34": {"t": "NVIDIA H200 Tensor Core GPU product page", "p": "NVIDIA", "d": "2023-11-13", "u": "https://www.nvidia.com/en-us/data-center/h200/"}, "S35": {"t": "NVIDIA DGX B200 / HGX B200 product pages", "p": "NVIDIA", "d": "2024-03-18", "u": "https://www.nvidia.com/en-us/data-center/dgx-b200/"}, "S36": {"t": "Trump says Nvidia can sell H200s to China if Washington gets a 25 percent cut", "p": "The Register", "d": "2025-12-09", "u": "https://www.theregister.com/2025/12/09/trump_gpu_export_ban_reversal"}};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* ---- timeline ---- */
+const T0 = Date.UTC(2022,0,1), T1 = Date.UTC(2027,0,1), TODAY = "2026-12-04";
+const x = d => { const [y,m,dd] = d.split("-").map(Number); return (Date.UTC(y,m-1,dd) - T0) / (T1 - T0) * 100; };
+const LANES = [
+  ["A100 · H100", [["2022-01-01","2022-08-26","open","A100 sold in China without a license"],["2022-08-26","2026-01-15","denied","License required from 26 Aug 2022"],["2026-01-15",TODAY,"eligible","Below H200 thresholds: case-by-case eligible since 15 Jan 2026; no licenses reported"]]],
+  ["A800 · H800", [["2022-11-01","2023-10-23","open","China variants sold without a license"],["2023-10-23","2026-01-15","denied","Licensed under the Oct 2023 rule"],["2026-01-15",TODAY,"eligible","Case-by-case eligible; no licenses reported"]]],
+  ["H20", [["2024-01-01","2025-04-09","open","Sold under the 2023 thresholds"],["2025-04-09","2025-08-01","denied","License required from 9 Apr 2025; $4.5B charge"],["2025-08-01",TODAY,"licensed","Licenses from Aug 2025; about $60M revenue in FY2026"]]],
+  ["H200", [["2024-01-01","2026-01-15","denied","Above 2023 thresholds: presumption of denial"],["2026-01-15","2026-11-17","licensed","Case-by-case from 15 Jan 2026; $2.4B shipped in Q3 FY27"],["2026-11-17",TODAY,"halted","NVIDIA stopped selling H200 to China, 17 Nov 2026"]]],
+  ["B200 · Blackwell · Rubin", [["2024-03-18",TODAY,"denied","Above case-by-case thresholds; excluded on 8 Dec 2025"]]]
+];
+const PINS = [["2022-08-26","License letter: A100 and H100","E02"],["2022-10-07","BIS advanced-computing rule","E05"],["2023-10-17","Rule update closes A800 and H800","E09"],["2025-04-09","H20 license requirement","E13"],["2025-08-01","H20 licenses; 15% share announced","E15"],["2025-12-08","H200 opening announced (25%)","E18"],["2026-01-15","Case-by-case rule and 25% tariff","E22"],["2026-11-17","NVIDIA halts H200 China sales","E30"]];
+const chart = document.getElementById("chart");
+let h = "", i = 0;
+for (const [name, segs] of LANES) {
+  h += `<div class="lane-l">${esc(name)}</div><div class="lanes-col"><div class="lane">`;
+  for (const [a,b,s,note] of segs) { const l = x(a), w = Math.max(x(b) - l, .4); h += `<span class="seg s-${s}" style="left:${l}%;width:${w}%;--i:${i++}" title="${esc(note)}" aria-label="${esc(name)}: ${esc(note)}"></span>`; }
+  h += `</div></div>`;
+}
+let ax = "";
+for (let y = 2022; y <= 2026; y++) ax += `<span style="left:${x(y+"-07-01")}%">${y}</span>`;
+let pins = "";
+PINS.forEach(([d,,id], k) => { const top = k % 2 ? 26 : 4; pins += `<a class="pin" href="#ev-${id}" style="left:${x(d)}%;top:${top}px;--stem:${top+1}px" aria-label="Event ${k+1}">${k+1}</a>`; });
+h += `<div class="axis-l"></div><div class="lanes-col"><div class="axis">${ax}</div></div><div class="pins-l"></div><div class="lanes-col"><div class="pins">${pins}</div></div>`;
+chart.innerHTML = h;
+chart.style.setProperty("--today", x(TODAY) + "%");
+const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+document.getElementById("keys").innerHTML = PINS.map(([d,t,id],k) => `<li><span class="n">${k+1}</span><span><time datetime="${d}">${fmt(d)}</time> ${esc(t)}</span></li>`).join("");
+
+/* ---- appendix ---- */
+const COLS = [["id","ID","n"],["date","Date","n"],["end_date","End date","n"],["chip","Chip model",""],["event_type","Event type",""],["policy","Policy","long"],["regulator","Regulator",""],["jurisdiction","Jurisdiction",""],["status","Status","n"],["summary","Summary","long"],["specs","Performance specs","long"],["financial","Financial impact","long"],["revenue_arrangement","Revenue arrangement",""],["price","Chip price","n"],["price_basis","Price basis",""],["confidence","Confidence","n"],["sources","Sources","long"]];
+const head = document.getElementById("appx-h"), body = document.getElementById("appx-b");
+head.innerHTML = COLS.map(([k,l]) => `<th scope="col" data-k="${k}" aria-sort="${k==="date"?"ascending":"none"}"><button type="button">${esc(l)}</button></th>`).join("");
+const fs = document.getElementById("fs");
+[...new Set(EVENTS.map(e => e.status))].sort().forEach(s => fs.insertAdjacentHTML("beforeend", `<option>${esc(s)}</option>`));
+let sortK = "date", dir = 1;
+const stc = s => "st st-" + String(s).toLowerCase().replace(/ /g,"-");
+const cellHTML = (e,k) => {
+  const v = e[k];
+  if (k === "status") return `<span class="${stc(v)}">${esc(v)}</span>`;
+  if (k === "sources") return v.map(id => { const s = SOURCES[id]; return s ? `<a href="${esc(s.u)}" rel="noopener">${esc(s.p)}, ${esc(s.d)}</a>` : esc(id); }).join("<br>");
+  if (v === null || v === undefined) return `<span style="color:var(--muted)">null</span>`;
+  return esc(v);
+};
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase(), st = fs.value, cf = document.getElementById("fc").value;
+  const rows = EVENTS.filter(e => (!st || e.status === st) && (!cf || e.confidence === cf) && (!q || JSON.stringify(e).toLowerCase().includes(q)))
+    .sort((a,b) => { const A = a[sortK] ?? "", B = b[sortK] ?? ""; return (Array.isArray(A) ? A.join() : String(A)).localeCompare(Array.isArray(B) ? B.join() : String(B), "en", {numeric:true}) * dir; });
+  body.innerHTML = rows.length ? rows.map(e => `<tr id="ev-${esc(e.id)}">${COLS.map(([k,,c]) => `<td class="${c}">${cellHTML(e,k)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${COLS.length}" class="empty">No events match. Clear the search or filters to see all ${EVENTS.length}.</td></tr>`;
+  document.getElementById("count").textContent = `${rows.length} of ${EVENTS.length} events`;
+}
+head.addEventListener("click", ev => {
+  const th = ev.target.closest("th"); if (!th) return;
+  const k = th.dataset.k; dir = k === sortK ? -dir : 1; sortK = k;
+  head.querySelectorAll("th").forEach(t => t.setAttribute("aria-sort", t === th ? (dir > 0 ? "ascending" : "descending") : "none"));
+  render();
+});
+["q","fs","fc"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+/* pins jump to the appendix row even if filters hide it */
+document.querySelectorAll(".pin").forEach(p => p.addEventListener("click", () => { document.getElementById("q").value = ""; fs.value = ""; document.getElementById("fc").value = ""; render(); }));
+
+/* ---- contents highlight ---- */
+const links = [...document.querySelectorAll("#toc a")];
+const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove("on")); map.get(e.target.id)?.classList.add("on"); } }); }, {rootMargin:"0px 0px -75% 0px"});
+map.forEach((a,id) => { const t = document.getElementById(id); if (t) io.observe(t); });
+}
+</script>
