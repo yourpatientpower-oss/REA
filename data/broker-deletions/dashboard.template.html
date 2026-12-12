@@ -90,7 +90,7 @@ dialog h3{margin:0 0 4px;font-size:20px}dialog dl{display:grid;grid-template-col
     <p class="note">Registry flags (minors, geolocation, reproductive health, regulated sectors, headquarters) are what brokers answered yes or no to. Identity, contact, financial and similar tags are inferred from brokers' optional free-text comments, so a missing tag does not mean the data is not collected.</p>
   </section>
   <section class="panel" aria-label="Researched profiles"><h2>Researched profiles</h2>
-    <p class="note" style="margin:0 0 12px"><span id="nres" class="mono"></span> brokers have a researched profile (who they sell to, how they collect, parent company). Sources are mostly 2020-2026 press, regulator and advocacy reports, so contracts may have changed. A "government link reported" label means a news, regulator or advocacy source said so; it is not proof of a current contract. Company statements are labeled as company claims. Click a name for the full profile.</p>
+    <p class="note" style="margin:0 0 12px"><span id="nres" class="mono"></span> brokers have a researched profile (who they sell to, how they collect, parent company). Sources are mostly 2020-2026 press, regulator and advocacy reports, so contracts may have changed. A "government link reported" label means a news, regulator or advocacy source said so; it is not proof of a current contract. Company statements are labeled as company claims. Federal contract totals come from USAspending.gov (government records). Click a name for the full profile.</p>
     <div class="controls"><span id="gchips" style="display:contents"></span></div>
     <div id="groups"></div>
   </section>
@@ -138,7 +138,7 @@ function render(){
   const q=$("q").value.trim().toLowerCase();
   let r=DATA.filter(d=>(!filter||d.status===filter)&&(!tagf||d.tags.some(x=>x[0]===tagf))&&(!chgOnly||d.prev!==d.status)&&(!q||d.name.toLowerCase().includes(q)));
   r.sort((a,b)=>{const x=a[sort.k]??"",y=b[sort.k]??"";return (x>y?1:x<y?-1:0)*sort.dir});
-  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name"><button class="nm" data-p="${d.id}">${esc(d.name)}</button>${d.r?` <span class="tag">researched</span>`:""}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td><td>${d.prev==="New"?`<span class="tag">New broker</span>`:d.prev===d.status?`<span class="note">no change</span>`:`<span class="note">${d.prev} →</span> <b>${d.status}</b>`}</td><td class="tags">${d.reg?(d.tags.map(x=>`<span class="tag">${x[0]}</span>`).join("")||'<span class="note">none reported</span>'):'<span class="note">not in registry file</span>'}</td></tr>`).join("");
+  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name"><button class="nm" data-p="${d.id}">${esc(d.name)}</button>${d.r?` <span class="tag">researched</span>`:""}${d.fc?` <span class="le">federal contracts</span>`:""}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td><td>${d.prev==="New"?`<span class="tag">New broker</span>`:d.prev===d.status?`<span class="note">no change</span>`:`<span class="note">${d.prev} →</span> <b>${d.status}</b>`}</td><td class="tags">${d.reg?(d.tags.map(x=>`<span class="tag">${x[0]}</span>`).join("")||'<span class="note">none reported</span>'):'<span class="note">not in registry file</span>'}</td></tr>`).join("");
   document.querySelectorAll(".trow").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.t===tagf)));
   $("count").textContent=(tagf?`Tag: ${tagf}. `:"")+`Showing ${Math.min(r.length,300)} of ${r.length} matching brokers`+(r.length>300?" (narrow the search to see the rest)":"");
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String((c.dataset.f||null)===filter)));
@@ -160,6 +160,7 @@ $("newb").innerHTML=`<b>${nb.length} new brokers</b> since ${META.base}: `+nb.ma
 $("chg").addEventListener("click",()=>{chgOnly=!chgOnly;$("chg").setAttribute("aria-pressed",String(chgOnly));$("chg").textContent=chgOnly?"Showing only changed brokers. Click to show all":"Show only changed brokers in the register";render()});
 const esc=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const link=x=>x.u&&/^https:\/\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const LE={"reported":"Government link reported","company denies":"Company denies government link","none found":"No government link found","unknown":"Not enough public information"};
 function profile(id){const d=DATA.find(x=>x.id==id);if(!d)return;const r=d.r,p=d.p;
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
@@ -167,14 +168,16 @@ function profile(id){const d=DATA.find(x=>x.id==id);if(!d)return;const r=d.r,p=d
   <dl>${row("Also known as",p&&esc(p.dba))}${row("Website",p&&p.web&&/^https?:\/\//.test(p.web)?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web)}</a>`:"")}${row("Location",p&&esc(p.loc))}
   ${row("Status history",d.h.map(([s,t])=>`${s}: ${t}`).map(esc).join("<br>"))}
   ${r?row("Category",esc(r.cat))+row("Who they work for",esc(r.who))+row("How they get data",esc(r.how))+row("Government link",`<span class="le">${LE[r.le]||esc(r.le)}</span>`)+row("Parent / owner",esc(r.parent))+row("Notes",esc(r.note))+row("Basis",esc(r.claim))+row("Sources",r.src.map(link).join("<br>")):row("Research","Not yet researched. Registry details only.")}
+  ${d.fc?row("Federal contracts",`<span class="le">${money(d.fc.reduce((a,x)=>a+x.total,0))} in federal contracts</span><br>`+d.fc.slice(0,6).map(x=>esc((x.sub&&x.sub!==x.agency?x.sub+", ":"")+x.agency)+`: ${money(x.total)} (${x.n} award${x.n>1?"s":""}, from ${esc(x.first)})`).join("<br>")+`<br><span class="note">USAspending.gov contracts matched by exact company name; renamed or parent entities are missed. Totals cover everything that entity sold the government, not only data products, and a same-named unrelated company would be included.</span>`):""}
   ${d.tags.length?row("Reported tags",d.tags.map(x=>`<span class="tag">${esc(x[0])}</span>`).join("")):""}</dl>
   <button class="chip" onclick="$('dlg').close()">Close</button>`;$("dlg").showModal();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)profile(b.dataset.p);});
-const RES=DATA.filter(d=>d.r);$("nres").textContent=RES.length;
+const RES=DATA.filter(d=>d.r||d.fc);$("nres").textContent=DATA.filter(d=>d.r).length;
+const cat=d=>d.r?d.r.cat:"Federal contractor (not otherwise researched)";
 let gf=null;
-function groups(){const g={};RES.filter(d=>!gf||(gf==="le"?d.r.le==="reported":d.r.cat===gf)).forEach(d=>(g[d.r.cat]??=[]).push(d));
-  $("groups").innerHTML=Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<div class="gcard"><div><b>${esc(c)}</b><div class="note">${a.length} broker${a.length>1?"s":""}</div></div><div>${a.map(d=>`<div style="margin:2px 0"><button class="nm" data-p="${d.id}">${esc(d.name)}</button> <i class="dot" style="background:${col(d.status)};display:inline-block" title="${d.status}"></i> ${d.r.le==="reported"?'<span class="le">gov link reported</span>':""}</div>`).join("")}</div></div>`).join("");
-  $("gchips").innerHTML=[["","All"],["le","Government link reported"],...[...new Set(RES.map(d=>d.r.cat))].sort().map(c=>[c,c])].map(([v,l])=>`<button class="chip" data-g="${esc(v)}" aria-pressed="${(gf||"")===v}">${esc(l)}</button>`).join("");}
+function groups(){const g={};RES.filter(d=>!gf||(gf==="le"?d.r&&d.r.le==="reported":gf==="fc"?d.fc:cat(d)===gf)).forEach(d=>(g[cat(d)]??=[]).push(d));
+  $("groups").innerHTML=Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<div class="gcard"><div><b>${esc(c)}</b><div class="note">${a.length} broker${a.length>1?"s":""}</div></div><div>${a.map(d=>`<div style="margin:2px 0"><button class="nm" data-p="${d.id}">${esc(d.name)}</button> <i class="dot" style="background:${col(d.status)};display:inline-block" title="${d.status}"></i> ${d.fc?`<span class="le">federal contracts ${money(d.fc.reduce((a,x)=>a+x.total,0))}</span> `:""}${d.r&&d.r.le==="reported"?'<span class="le">gov link reported</span>':""}</div>`).join("")}</div></div>`).join("");
+  $("gchips").innerHTML=[["","All"],["le","Government link reported"],["fc","Has federal contracts"],...[...new Set(RES.map(cat))].sort().map(c=>[c,c])].map(([v,l])=>`<button class="chip" data-g="${esc(v)}" aria-pressed="${(gf||"")===v}">${esc(l)}</button>`).join("");}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){gf=b.dataset.g||null;groups();}});
 groups();
 $("q").addEventListener("input",render);

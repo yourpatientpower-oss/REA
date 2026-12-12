@@ -1,0 +1,6428 @@
+{
+ "1007": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 12513753,
+   "n": 4,
+   "first": "2018-11-09"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 6551221,
+   "n": 6,
+   "first": "2019-09-12"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 1860793,
+   "n": 2,
+   "first": "2023-07-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 179355,
+   "n": 1,
+   "first": "2021-04-29"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 19800,
+   "n": 1,
+   "first": "2023-02-01"
+  },
+  {
+   "agency": "Nuclear Regulatory Commission",
+   "sub": "Nuclear Regulatory Commission",
+   "total": 14000,
+   "n": 1,
+   "first": "2024-04-26"
+  }
+ ],
+ "1011": [
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 69546568,
+   "n": 85,
+   "first": "2012-05-30"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 8711061,
+   "n": 1,
+   "first": "2025-10-10"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 8661635,
+   "n": 3,
+   "first": "2018-07-18"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Animal and Plant Health Inspection Service",
+   "total": 1679595,
+   "n": 1,
+   "first": "2022-09-13"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 1127103,
+   "n": 1,
+   "first": "2019-09-03"
+  }
+ ],
+ "1015": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 9888,
+   "n": 1,
+   "first": "2018-09-25"
+  }
+ ],
+ "1024": [
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 4983461,
+   "n": 8,
+   "first": "2007-12-27"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 4279942,
+   "n": 8,
+   "first": "2013-09-27"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 2723803,
+   "n": 4,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 2295764,
+   "n": 9,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 1042596,
+   "n": 1,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 609410,
+   "n": 10,
+   "first": "2008-09-30"
+  },
+  {
+   "agency": "Consumer Product Safety Commission",
+   "sub": "Consumer Product Safety Commission",
+   "total": 359001,
+   "n": 5,
+   "first": "2008-05-09"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Geological Survey",
+   "total": 294905,
+   "n": 5,
+   "first": "2009-09-18"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 230572,
+   "n": 9,
+   "first": "2008-08-13"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 191902,
+   "n": 23,
+   "first": "2008-04-17"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 186103,
+   "n": 3,
+   "first": "2008-09-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 143714,
+   "n": 2,
+   "first": "2008-05-12"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 132464,
+   "n": 7,
+   "first": "2009-07-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "United States Mint",
+   "total": 131158,
+   "n": 2,
+   "first": "2008-09-12"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 84414,
+   "n": 8,
+   "first": "2008-07-31"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 75976,
+   "n": 4,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Animal and Plant Health Inspection Service",
+   "total": 37857,
+   "n": 3,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Bureau of Labor Statistics",
+   "total": 37751,
+   "n": 1,
+   "first": "2012-09-27"
+  },
+  {
+   "agency": "Federal Election Commission",
+   "sub": "Federal Election Commission",
+   "total": 36309,
+   "n": 3,
+   "first": "2008-02-06"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 24900,
+   "n": 1,
+   "first": "2017-01-12"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 24621,
+   "n": 1,
+   "first": "2013-04-02"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "National Highway Traffic Safety Administration",
+   "total": 22530,
+   "n": 6,
+   "first": "2008-02-06"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 19200,
+   "n": 1,
+   "first": "2010-09-28"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food Safety and Inspection Service",
+   "total": 18563,
+   "n": 1,
+   "first": "2008-04-09"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 16464,
+   "n": 2,
+   "first": "2009-08-28"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Inspector General",
+   "total": 15000,
+   "n": 1,
+   "first": "2019-03-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Citizenship and Immigration Services",
+   "total": 14916,
+   "n": 3,
+   "first": "2010-04-01"
+  },
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 10902,
+   "n": 1,
+   "first": "2014-12-19"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 10000,
+   "n": 1,
+   "first": "2016-08-31"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 6555,
+   "n": 1,
+   "first": "2018-08-31"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 6373,
+   "n": 1,
+   "first": "2009-01-15"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 3000,
+   "n": 1,
+   "first": "2008-08-22"
+  }
+ ],
+ "1035": [
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 883619,
+   "n": 10,
+   "first": "2012-04-18"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 862995,
+   "n": 1,
+   "first": "2011-04-08"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 441100,
+   "n": 4,
+   "first": "2018-06-07"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 368538,
+   "n": 15,
+   "first": "2009-05-27"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 269550,
+   "n": 2,
+   "first": "2017-01-10"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Aviation Administration",
+   "total": 109579,
+   "n": 4,
+   "first": "2014-12-10"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 95739,
+   "n": 5,
+   "first": "2010-08-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 53461,
+   "n": 4,
+   "first": "2011-09-22"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 39500,
+   "n": 1,
+   "first": "2026-01-10"
+  },
+  {
+   "agency": "Court Services and Offender Supervision Agency",
+   "sub": "Court Services and Offender Supervision Agency",
+   "total": 27540,
+   "n": 1,
+   "first": "2019-01-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 4190,
+   "n": 1,
+   "first": "2008-08-06"
+  }
+ ],
+ "1040": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 722053,
+   "n": 1,
+   "first": "2018-09-28"
+  }
+ ],
+ "1041": [
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 6545303,
+   "n": 21,
+   "first": "2005-08-11"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 4139628,
+   "n": 10,
+   "first": "2007-11-02"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 2586265,
+   "n": 47,
+   "first": "2007-09-19"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of the Administrator",
+   "total": 2094203,
+   "n": 8,
+   "first": "2008-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 1662422,
+   "n": 22,
+   "first": "2008-05-13"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 1213544,
+   "n": 13,
+   "first": "2008-09-23"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 1053503,
+   "n": 13,
+   "first": "2004-10-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 1021170,
+   "n": 12,
+   "first": "2008-05-19"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 938959,
+   "n": 14,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 593095,
+   "n": 11,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 585067,
+   "n": 18,
+   "first": "2009-09-29"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 575958,
+   "n": 14,
+   "first": "2007-11-05"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 518731,
+   "n": 13,
+   "first": "2008-02-20"
+  },
+  {
+   "agency": "Federal Communications Commission",
+   "sub": "Federal Communications Commission",
+   "total": 311016,
+   "n": 2,
+   "first": "2008-03-18"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 294072,
+   "n": 8,
+   "first": "2007-11-20"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 272957,
+   "n": 1,
+   "first": "2022-09-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 256390,
+   "n": 6,
+   "first": "2007-12-19"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Uniformed Services University of the Health Sciences",
+   "total": 209485,
+   "n": 1,
+   "first": "2014-09-30"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 190758,
+   "n": 5,
+   "first": "2006-10-20"
+  },
+  {
+   "agency": "U.S. Agency for Global Media",
+   "sub": "U.S. Agency for Global Media",
+   "total": 174447,
+   "n": 2,
+   "first": "2013-01-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 170586,
+   "n": 5,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 146753,
+   "n": 5,
+   "first": "2008-11-21"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 145542,
+   "n": 8,
+   "first": "2007-06-18"
+  },
+  {
+   "agency": "Railroad Retirement Board",
+   "sub": "Railroad Retirement Board",
+   "total": 139393,
+   "n": 4,
+   "first": "2017-06-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Animal and Plant Health Inspection Service",
+   "total": 138222,
+   "n": 4,
+   "first": "2013-09-24"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 125575,
+   "n": 5,
+   "first": "2007-05-31"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 111205,
+   "n": 3,
+   "first": "2012-08-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 86212,
+   "n": 1,
+   "first": "2021-09-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 83051,
+   "n": 3,
+   "first": "2008-09-11"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 70319,
+   "n": 2,
+   "first": "2011-10-18"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 67930,
+   "n": 4,
+   "first": "2007-06-05"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food and Nutrition Service",
+   "total": 64061,
+   "n": 3,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Selective Service System",
+   "sub": "Selective Service System",
+   "total": 46910,
+   "n": 3,
+   "first": "2022-04-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 35844,
+   "n": 1,
+   "first": "2014-02-18"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Tricare Management Activity",
+   "total": 35406,
+   "n": 1,
+   "first": "2012-08-31"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 32751,
+   "n": 2,
+   "first": "2010-12-22"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 19065,
+   "n": 1,
+   "first": "2013-06-20"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 17355,
+   "n": 1,
+   "first": "2008-03-19"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Government-wide Policy",
+   "total": 17351,
+   "n": 1,
+   "first": "2008-06-26"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 17070,
+   "n": 1,
+   "first": "2021-12-06"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 14622,
+   "n": 1,
+   "first": "2008-08-28"
+  }
+ ],
+ "1049": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 1689666,
+   "n": 4,
+   "first": "2016-06-20"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 426600,
+   "n": 1,
+   "first": "2019-07-15"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 196788,
+   "n": 6,
+   "first": "2019-09-30"
+  },
+  {
+   "agency": "Agency for International Development",
+   "sub": "Agency for International Development",
+   "total": 187186,
+   "n": 5,
+   "first": "2014-06-04"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 178190,
+   "n": 2,
+   "first": "2014-09-24"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 90000,
+   "n": 2,
+   "first": "2018-08-10"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 59200,
+   "n": 2,
+   "first": "2014-10-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 35160,
+   "n": 2,
+   "first": "2015-04-13"
+  }
+ ],
+ "1058": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 397570,
+   "n": 4,
+   "first": "2020-07-23"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Financial Resources",
+   "total": 267982,
+   "n": 1,
+   "first": "2021-04-23"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 172405,
+   "n": 2,
+   "first": "2019-09-16"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 50000,
+   "n": 1,
+   "first": "2021-05-26"
+  }
+ ],
+ "1062": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 0,
+   "n": 1,
+   "first": "2020-09-29"
+  }
+ ],
+ "1071": [
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 11301500,
+   "n": 4,
+   "first": "2020-08-12"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 527000,
+   "n": 3,
+   "first": "2022-01-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "U.S. Marshals Service",
+   "total": 173750,
+   "n": 2,
+   "first": "2024-02-22"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 142200,
+   "n": 5,
+   "first": "2020-09-25"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 99847,
+   "n": 2,
+   "first": "2019-12-11"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 63000,
+   "n": 1,
+   "first": "2026-03-16"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 60750,
+   "n": 3,
+   "first": "2025-06-25"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 47495,
+   "n": 2,
+   "first": "2020-11-01"
+  }
+ ],
+ "1074": [
+  {
+   "agency": "Department of Defense",
+   "sub": "U.S. Special Operations Command",
+   "total": 28800,
+   "n": 1,
+   "first": "2016-04-15"
+  }
+ ],
+ "1079": [
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 138492,
+   "n": 2,
+   "first": "2021-12-16"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 93070,
+   "n": 1,
+   "first": "2023-02-06"
+  }
+ ],
+ "1080": [
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 3266,
+   "n": 1,
+   "first": "2012-09-26"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Inspector General",
+   "total": 1518,
+   "n": 1,
+   "first": "2023-06-22"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "U.S. Cyber Command",
+   "total": 1200,
+   "n": 1,
+   "first": "2021-09-23"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 0,
+   "n": 1,
+   "first": "2018-07-01"
+  }
+ ],
+ "1085": [
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 1295,
+   "n": 1,
+   "first": "2008-03-20"
+  }
+ ],
+ "1094": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 50682294,
+   "n": 2,
+   "first": "2021-02-04"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 46507285,
+   "n": 16,
+   "first": "2010-01-11"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 25606813,
+   "n": 10,
+   "first": "2007-06-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 15678942,
+   "n": 26,
+   "first": "2010-11-19"
+  },
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 13307650,
+   "n": 34,
+   "first": "2013-01-31"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 11071010,
+   "n": 6,
+   "first": "2014-10-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 8903390,
+   "n": 6,
+   "first": "2013-01-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 7347531,
+   "n": 21,
+   "first": "2010-11-26"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food and Nutrition Service",
+   "total": 4343737,
+   "n": 9,
+   "first": "2012-09-27"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 2396052,
+   "n": 11,
+   "first": "2007-09-28"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 2290573,
+   "n": 2,
+   "first": "2013-09-20"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Citizenship and Immigration Services",
+   "total": 1701390,
+   "n": 5,
+   "first": "2011-08-10"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Aviation Administration",
+   "total": 1568498,
+   "n": 2,
+   "first": "2009-02-24"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 1402434,
+   "n": 9,
+   "first": "2010-01-08"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 929919,
+   "n": 3,
+   "first": "2011-09-16"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 839174,
+   "n": 1,
+   "first": "2017-12-05"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 670389,
+   "n": 5,
+   "first": "2011-08-23"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 668815,
+   "n": 7,
+   "first": "2012-09-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 666000,
+   "n": 2,
+   "first": "2021-05-21"
+  },
+  {
+   "agency": "National Archives and Records Administration",
+   "sub": "National Archives and Records Administration",
+   "total": 662354,
+   "n": 2,
+   "first": "2009-05-29"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Employment and Training Administration",
+   "total": 523000,
+   "n": 1,
+   "first": "2010-09-22"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Health Resources and Services Administration",
+   "total": 445074,
+   "n": 5,
+   "first": "2020-09-17"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 433691,
+   "n": 2,
+   "first": "2012-07-27"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 432091,
+   "n": 16,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 420076,
+   "n": 9,
+   "first": "2012-08-31"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 420000,
+   "n": 2,
+   "first": "2007-09-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 394800,
+   "n": 2,
+   "first": "2020-09-28"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 317442,
+   "n": 3,
+   "first": "2009-07-02"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 302188,
+   "n": 2,
+   "first": "2011-04-08"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 200000,
+   "n": 1,
+   "first": "2010-09-27"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 153983,
+   "n": 2,
+   "first": "2006-09-28"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 124461,
+   "n": 6,
+   "first": "2015-09-03"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 120093,
+   "n": 5,
+   "first": "2012-03-15"
+  },
+  {
+   "agency": "Nuclear Regulatory Commission",
+   "sub": "Nuclear Regulatory Commission",
+   "total": 108992,
+   "n": 10,
+   "first": "2008-11-01"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 100250,
+   "n": 2,
+   "first": "2013-07-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Finance and Accounting Service",
+   "total": 97760,
+   "n": 4,
+   "first": "2009-11-13"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 91623,
+   "n": 5,
+   "first": "2010-11-18"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Public Buildings Service",
+   "total": 91154,
+   "n": 1,
+   "first": "2010-09-30"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "U.S. Marshals Service",
+   "total": 87678,
+   "n": 6,
+   "first": "2009-10-05"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 83157,
+   "n": 7,
+   "first": "2010-09-22"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Human Resources Activity",
+   "total": 79800,
+   "n": 1,
+   "first": "2011-06-27"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 72373,
+   "n": 3,
+   "first": "2017-03-24"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Financial Resources",
+   "total": 64027,
+   "n": 2,
+   "first": "2025-09-23"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Financial Management Service",
+   "total": 57580,
+   "n": 3,
+   "first": "2004-12-09"
+  },
+  {
+   "agency": "Selective Service System",
+   "sub": "Selective Service System",
+   "total": 37500,
+   "n": 4,
+   "first": "2008-02-25"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Transportation Security Administration",
+   "total": 26101,
+   "n": 2,
+   "first": "2010-09-27"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 22393,
+   "n": 1,
+   "first": "2023-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 21857,
+   "n": 1,
+   "first": "2009-08-25"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 15676,
+   "n": 2,
+   "first": "2020-09-09"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Institute of Standards and Technology",
+   "total": 14999,
+   "n": 1,
+   "first": "2010-09-01"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 13255,
+   "n": 1,
+   "first": "2007-07-02"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Immediate Office of the Secretary of Transportation",
+   "total": 11981,
+   "n": 1,
+   "first": "2010-03-05"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 11000,
+   "n": 1,
+   "first": "2021-08-30"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Bureau of Labor Statistics",
+   "total": 10774,
+   "n": 1,
+   "first": "2014-09-30"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Motor Carrier Safety Administration",
+   "total": 9785,
+   "n": 1,
+   "first": "2009-09-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 8210,
+   "n": 1,
+   "first": "2013-04-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 8208,
+   "n": 1,
+   "first": "2024-05-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 6500,
+   "n": 1,
+   "first": "2026-03-10"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 5144,
+   "n": 1,
+   "first": "2009-07-14"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Under Secretary for Farm and Foreign Agricultural Services",
+   "total": 5134,
+   "n": 1,
+   "first": "2020-09-28"
+  }
+ ],
+ "1099": [
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 226000,
+   "n": 3,
+   "first": "2016-04-01"
+  }
+ ],
+ "1104": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 185607,
+   "n": 2,
+   "first": "2013-04-15"
+  }
+ ],
+ "1109": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 15390,
+   "n": 2,
+   "first": "2008-01-01"
+  }
+ ],
+ "1111": [
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Geological Survey",
+   "total": 2070828,
+   "n": 6,
+   "first": "2018-11-01"
+  }
+ ],
+ "1112": [
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 223837327,
+   "n": 33,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 105374315,
+   "n": 19,
+   "first": "2012-02-14"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 90611537,
+   "n": 22,
+   "first": "2007-01-23"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 68783385,
+   "n": 8,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 48211602,
+   "n": 5,
+   "first": "2014-09-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 47033606,
+   "n": 8,
+   "first": "2006-08-12"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 44716245,
+   "n": 11,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 39640414,
+   "n": 8,
+   "first": "2006-01-10"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 29041105,
+   "n": 4,
+   "first": "2010-05-06"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 27096608,
+   "n": 8,
+   "first": "2009-10-19"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 26427768,
+   "n": 10,
+   "first": "2009-09-15"
+  },
+  {
+   "agency": "Federal Communications Commission",
+   "sub": "Federal Communications Commission",
+   "total": 24312482,
+   "n": 8,
+   "first": "2008-11-21"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Financial Resources",
+   "total": 21238600,
+   "n": 2,
+   "first": "2022-01-07"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 20163342,
+   "n": 7,
+   "first": "2005-10-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 18051366,
+   "n": 7,
+   "first": "2007-09-26"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 16892478,
+   "n": 6,
+   "first": "2007-09-28"
+  },
+  {
+   "agency": "National Labor Relations Board",
+   "sub": "National Labor Relations Board",
+   "total": 14836846,
+   "n": 7,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 14047723,
+   "n": 5,
+   "first": "2009-10-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 12383186,
+   "n": 9,
+   "first": "2005-10-01"
+  },
+  {
+   "agency": "Commodity Futures Trading Commission",
+   "sub": "Commodity Futures Trading Commission",
+   "total": 12174090,
+   "n": 4,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 11254975,
+   "n": 4,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 10565672,
+   "n": 11,
+   "first": "2005-06-02"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 10533431,
+   "n": 7,
+   "first": "2011-08-12"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 8961859,
+   "n": 5,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Federal Election Commission",
+   "sub": "Federal Election Commission",
+   "total": 8123250,
+   "n": 5,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 7760496,
+   "n": 2,
+   "first": "2008-02-01"
+  },
+  {
+   "agency": "Government Accountability Office",
+   "sub": "GAO, Except Comptroller General",
+   "total": 6941232,
+   "n": 3,
+   "first": "2011-10-31"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 6696654,
+   "n": 3,
+   "first": "2008-09-27"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Federal Energy Regulatory Commission",
+   "total": 5932939,
+   "n": 4,
+   "first": "2012-09-24"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 5430347,
+   "n": 4,
+   "first": "2014-09-07"
+  },
+  {
+   "agency": "District of Columbia Courts",
+   "sub": "District of Columbia Courts",
+   "total": 5192859,
+   "n": 2,
+   "first": "2020-12-14"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 4808373,
+   "n": 3,
+   "first": "2013-09-17"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 4776073,
+   "n": 4,
+   "first": "2010-09-28"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Bureau of Alcohol, Tobacco, Firearms and Explosives Acquisition and Property Management Division",
+   "total": 4586299,
+   "n": 2,
+   "first": "2020-09-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 4584807,
+   "n": 4,
+   "first": "2015-10-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 4500192,
+   "n": 5,
+   "first": "2012-02-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 3055824,
+   "n": 3,
+   "first": "2005-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 2956167,
+   "n": 1,
+   "first": "2007-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 2612044,
+   "n": 4,
+   "first": "2004-03-08"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Aviation Administration",
+   "total": 2352493,
+   "n": 2,
+   "first": "2018-09-18"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 2281960,
+   "n": 2,
+   "first": "2018-08-26"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Immediate Office of the Secretary of Transportation",
+   "total": 2172872,
+   "n": 2,
+   "first": "2021-03-18"
+  },
+  {
+   "agency": "Consumer Product Safety Commission",
+   "sub": "Consumer Product Safety Commission",
+   "total": 2107797,
+   "n": 3,
+   "first": "2013-09-16"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 1923026,
+   "n": 2,
+   "first": "2023-01-29"
+  },
+  {
+   "agency": "Merit Systems Protection Board",
+   "sub": "Merit Systems Protection Board",
+   "total": 1688575,
+   "n": 2,
+   "first": "2017-10-01"
+  },
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 1535833,
+   "n": 1,
+   "first": "2024-01-01"
+  },
+  {
+   "agency": "Export-Import Bank of the United States",
+   "sub": "Export-Import Bank of the United States",
+   "total": 1530527,
+   "n": 2,
+   "first": "2016-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 1498269,
+   "n": 3,
+   "first": "2019-08-01"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Motor Carrier Safety Administration",
+   "total": 1407492,
+   "n": 1,
+   "first": "2025-08-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Citizenship and Immigration Services",
+   "total": 1301186,
+   "n": 2,
+   "first": "2013-10-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 1221850,
+   "n": 2,
+   "first": "2016-11-21"
+  },
+  {
+   "agency": "International Trade Commission",
+   "sub": "International Trade Commission",
+   "total": 1194204,
+   "n": 2,
+   "first": "2017-01-01"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 984717,
+   "n": 1,
+   "first": "2011-09-01"
+  },
+  {
+   "agency": "Nuclear Regulatory Commission",
+   "sub": "Nuclear Regulatory Commission",
+   "total": 952704,
+   "n": 1,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Executive Office of the President",
+   "sub": "Executive Office of the President",
+   "total": 881212,
+   "n": 1,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 819330,
+   "n": 1,
+   "first": "2018-01-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of Inspector General",
+   "total": 748572,
+   "n": 1,
+   "first": "2020-09-29"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 475968,
+   "n": 1,
+   "first": "2014-01-28"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 469103,
+   "n": 1,
+   "first": "2011-08-16"
+  }
+ ],
+ "1126": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Human Resources Activity",
+   "total": 130756,
+   "n": 6,
+   "first": "2011-12-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 3846,
+   "n": 1,
+   "first": "2008-07-31"
+  }
+ ],
+ "1131": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 137150,
+   "n": 2,
+   "first": "2022-09-21"
+  }
+ ],
+ "1139": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 3523871,
+   "n": 8,
+   "first": "2020-09-28"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 2531318,
+   "n": 4,
+   "first": "2023-09-11"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 2271284,
+   "n": 6,
+   "first": "2018-03-02"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 2024668,
+   "n": 1,
+   "first": "2025-05-23"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 1978504,
+   "n": 6,
+   "first": "2019-09-01"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 1517934,
+   "n": 4,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 1509000,
+   "n": 10,
+   "first": "2016-09-21"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 1270694,
+   "n": 15,
+   "first": "2016-08-24"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Treasury Common Services Center",
+   "total": 911141,
+   "n": 2,
+   "first": "2026-09-14"
+  },
+  {
+   "agency": "U.S. International Development Finance Corporation",
+   "sub": "U.S. International Development Finance Corporation",
+   "total": 760000,
+   "n": 2,
+   "first": "2020-07-14"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 728843,
+   "n": 16,
+   "first": "2017-02-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 726500,
+   "n": 8,
+   "first": "2016-09-21"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Financial Resources",
+   "total": 643281,
+   "n": 3,
+   "first": "2024-07-18"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 631132,
+   "n": 3,
+   "first": "2015-08-31"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 531527,
+   "n": 11,
+   "first": "2021-12-07"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 367912,
+   "n": 7,
+   "first": "2021-06-14"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 365470,
+   "n": 3,
+   "first": "2023-07-16"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 339848,
+   "n": 2,
+   "first": "2023-07-31"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 330848,
+   "n": 2,
+   "first": "2023-07-31"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 328067,
+   "n": 3,
+   "first": "2022-09-30"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Institute of Standards and Technology",
+   "total": 277484,
+   "n": 3,
+   "first": "2024-08-01"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Administrative Services",
+   "total": 234152,
+   "n": 2,
+   "first": "2024-09-27"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 229920,
+   "n": 5,
+   "first": "2020-07-07"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 201151,
+   "n": 1,
+   "first": "2025-07-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 182500,
+   "n": 2,
+   "first": "2024-09-27"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 165739,
+   "n": 3,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 114000,
+   "n": 4,
+   "first": "2022-11-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 95000,
+   "n": 2,
+   "first": "2024-06-17"
+  },
+  {
+   "agency": "Consumer Product Safety Commission",
+   "sub": "Consumer Product Safety Commission",
+   "total": 88000,
+   "n": 3,
+   "first": "2022-12-30"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 86000,
+   "n": 3,
+   "first": "2020-09-28"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 85000,
+   "n": 1,
+   "first": "2023-11-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 80850,
+   "n": 1,
+   "first": "2020-02-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 75600,
+   "n": 1,
+   "first": "2023-07-01"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Immediate Office of the Secretary of Transportation",
+   "total": 56700,
+   "n": 1,
+   "first": "2023-08-28"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 50000,
+   "n": 2,
+   "first": "2023-04-06"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 40000,
+   "n": 2,
+   "first": "2023-04-10"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of Assistant Secretary for Preparedness and Response",
+   "total": 39000,
+   "n": 1,
+   "first": "2021-09-30"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 34000,
+   "n": 2,
+   "first": "2014-09-19"
+  }
+ ],
+ "1143": [
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 3906660260,
+   "n": 27,
+   "first": "2012-09-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 1787211428,
+   "n": 26,
+   "first": "2010-06-25"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 1588573354,
+   "n": 14,
+   "first": "2013-02-05"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 1275066742,
+   "n": 16,
+   "first": "2007-06-26"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 1037504215,
+   "n": 10,
+   "first": "2009-11-06"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 950605611,
+   "n": 14,
+   "first": "2008-04-28"
+  },
+  {
+   "agency": "Agency for International Development",
+   "sub": "Agency for International Development",
+   "total": 819708570,
+   "n": 18,
+   "first": "2006-09-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 733204814,
+   "n": 17,
+   "first": "2016-06-27"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 648450520,
+   "n": 14,
+   "first": "2005-08-18"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Contract Management Agency",
+   "total": 609068595,
+   "n": 14,
+   "first": "2008-09-29"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 536724937,
+   "n": 13,
+   "first": "2010-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 527536177,
+   "n": 12,
+   "first": "2007-11-21"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Transportation Security Administration",
+   "total": 520961371,
+   "n": 5,
+   "first": "2008-09-23"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 504251799,
+   "n": 13,
+   "first": "2017-05-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Health Agency",
+   "total": 411283350,
+   "n": 10,
+   "first": "2013-06-20"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 378784600,
+   "n": 5,
+   "first": "2017-08-21"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 361812419,
+   "n": 10,
+   "first": "2008-03-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 339129444,
+   "n": 8,
+   "first": "2006-06-30"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 317317867,
+   "n": 8,
+   "first": "2006-06-05"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 182671435,
+   "n": 5,
+   "first": "2003-09-15"
+  },
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 178951007,
+   "n": 5,
+   "first": "2014-11-03"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food and Nutrition Service",
+   "total": 175350899,
+   "n": 3,
+   "first": "2017-08-30"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 128182141,
+   "n": 4,
+   "first": "2021-06-24"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of Engraving and Printing",
+   "total": 124376879,
+   "n": 1,
+   "first": "2021-05-21"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 111013444,
+   "n": 2,
+   "first": "2018-09-29"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 102199880,
+   "n": 1,
+   "first": "2022-09-21"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 101248692,
+   "n": 4,
+   "first": "2016-06-13"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 84195649,
+   "n": 2,
+   "first": "2007-07-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 80487797,
+   "n": 2,
+   "first": "2018-09-28"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 56209593,
+   "n": 1,
+   "first": "2019-05-15"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 51887075,
+   "n": 1,
+   "first": "2022-12-12"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 51073364,
+   "n": 2,
+   "first": "2007-06-18"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 49479628,
+   "n": 2,
+   "first": "2018-09-10"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 48872439,
+   "n": 2,
+   "first": "2014-09-30"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 45458893,
+   "n": 1,
+   "first": "2025-09-30"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of Assistant Secretary for Preparedness and Response",
+   "total": 42655665,
+   "n": 1,
+   "first": "2019-09-30"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 40612813,
+   "n": 1,
+   "first": "2013-09-16"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 37597953,
+   "n": 1,
+   "first": "2020-11-05"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Financial Resources",
+   "total": 30607197,
+   "n": 1,
+   "first": "2025-04-10"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 25324794,
+   "n": 1,
+   "first": "2022-12-15"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 23187209,
+   "n": 1,
+   "first": "2012-05-29"
+  }
+ ],
+ "1144": [
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 265699489,
+   "n": 91,
+   "first": "2012-06-14"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 69108531,
+   "n": 64,
+   "first": "2013-03-04"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 52950516,
+   "n": 7,
+   "first": "2016-08-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Contract Management Agency",
+   "total": 50239009,
+   "n": 1,
+   "first": "2007-12-12"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 44202758,
+   "n": 6,
+   "first": "2012-09-14"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 36866963,
+   "n": 5,
+   "first": "2005-09-19"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 25335032,
+   "n": 26,
+   "first": "2009-05-15"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 25272749,
+   "n": 4,
+   "first": "2017-09-30"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 16013584,
+   "n": 4,
+   "first": "2015-03-23"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 14503917,
+   "n": 2,
+   "first": "2021-08-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 11931791,
+   "n": 4,
+   "first": "2009-01-02"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 10769958,
+   "n": 30,
+   "first": "2008-09-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 9126537,
+   "n": 2,
+   "first": "2019-09-27"
+  },
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 7686038,
+   "n": 2,
+   "first": "2022-04-25"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 5500444,
+   "n": 6,
+   "first": "2011-04-01"
+  },
+  {
+   "agency": "Commodity Futures Trading Commission",
+   "sub": "Commodity Futures Trading Commission",
+   "total": 4158372,
+   "n": 1,
+   "first": "2026-08-05"
+  },
+  {
+   "agency": "Millennium Challenge Corporation",
+   "sub": "Millennium Challenge Corporation",
+   "total": 3842894,
+   "n": 2,
+   "first": "2015-03-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 3784323,
+   "n": 2,
+   "first": "2015-11-06"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 2652097,
+   "n": 1,
+   "first": "2015-06-29"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 2166429,
+   "n": 9,
+   "first": "2006-09-06"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Railroad Administration",
+   "total": 2136572,
+   "n": 2,
+   "first": "2011-10-24"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Highway Administration",
+   "total": 2085280,
+   "n": 5,
+   "first": "2015-09-21"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 1499735,
+   "n": 5,
+   "first": "2021-03-19"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 1438928,
+   "n": 1,
+   "first": "2026-09-21"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of the Administrator",
+   "total": 1147471,
+   "n": 1,
+   "first": "2010-03-10"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 928001,
+   "n": 1,
+   "first": "2007-12-05"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 911066,
+   "n": 2,
+   "first": "2023-09-28"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 891783,
+   "n": 2,
+   "first": "2021-08-06"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 648223,
+   "n": 3,
+   "first": "2015-01-23"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "United States Mint",
+   "total": 606514,
+   "n": 2,
+   "first": "2007-12-26"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 381246,
+   "n": 1,
+   "first": "2026-04-15"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 290111,
+   "n": 1,
+   "first": "2018-09-28"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 242750,
+   "n": 1,
+   "first": "2010-12-21"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 187893,
+   "n": 1,
+   "first": "2013-06-27"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Administrative Services",
+   "total": 105037,
+   "n": 1,
+   "first": "2021-06-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 95000,
+   "n": 1,
+   "first": "2013-06-03"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Public Buildings Service",
+   "total": 88819,
+   "n": 1,
+   "first": "2009-02-20"
+  }
+ ],
+ "1149": [
+  {
+   "agency": "Smithsonian Institution",
+   "sub": "Smithsonian Institution",
+   "total": 164071,
+   "n": 17,
+   "first": "2007-11-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 63114,
+   "n": 3,
+   "first": "2009-07-10"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 30750,
+   "n": 2,
+   "first": "2010-06-30"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "National Park Service",
+   "total": 24875,
+   "n": 1,
+   "first": "2010-08-31"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 19369,
+   "n": 2,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Woodrow Wilson International Center for Scholars",
+   "sub": "Woodrow Wilson International Center for Scholars",
+   "total": 16780,
+   "n": 1,
+   "first": "2013-11-07"
+  }
+ ],
+ "1152": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 149778,
+   "n": 2,
+   "first": "2023-12-14"
+  }
+ ],
+ "1155": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 634108,
+   "n": 29,
+   "first": "2008-09-08"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 631750,
+   "n": 1,
+   "first": "2022-03-14"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 603696,
+   "n": 10,
+   "first": "2009-09-24"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 531329,
+   "n": 2,
+   "first": "2022-10-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 481813,
+   "n": 2,
+   "first": "2018-08-17"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 453015,
+   "n": 8,
+   "first": "2018-09-24"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 305172,
+   "n": 6,
+   "first": "2010-01-20"
+  },
+  {
+   "agency": "International Trade Commission",
+   "sub": "International Trade Commission",
+   "total": 244432,
+   "n": 3,
+   "first": "2008-04-24"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Land Management",
+   "total": 236316,
+   "n": 5,
+   "first": "2016-07-29"
+  },
+  {
+   "agency": "National Archives and Records Administration",
+   "sub": "National Archives and Records Administration",
+   "total": 184351,
+   "n": 2,
+   "first": "2017-09-29"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 181530,
+   "n": 8,
+   "first": "2007-08-31"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 161750,
+   "n": 20,
+   "first": "2009-07-09"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Fish and Wildlife Service",
+   "total": 145750,
+   "n": 4,
+   "first": "2012-03-15"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 133000,
+   "n": 6,
+   "first": "2015-09-14"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Office of Justice Programs",
+   "total": 132500,
+   "n": 2,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 107500,
+   "n": 2,
+   "first": "2018-03-26"
+  },
+  {
+   "agency": "Corporation for National and Community Service",
+   "sub": "Corporation for National and Community Service",
+   "total": 100000,
+   "n": 1,
+   "first": "2020-08-14"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 86750,
+   "n": 2,
+   "first": "2017-01-05"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 82150,
+   "n": 4,
+   "first": "2015-09-22"
+  },
+  {
+   "agency": "National Gallery of Art",
+   "sub": "National Gallery of Art",
+   "total": 82137,
+   "n": 3,
+   "first": "2020-01-09"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 80875,
+   "n": 5,
+   "first": "2012-02-14"
+  },
+  {
+   "agency": "Institute of Museum and Library Services",
+   "sub": "Institute of Museum and Library Services",
+   "total": 74400,
+   "n": 6,
+   "first": "2008-08-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 56900,
+   "n": 4,
+   "first": "2015-10-27"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Ocean Energy Management",
+   "total": 40120,
+   "n": 3,
+   "first": "2020-09-10"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Bureau of Alcohol, Tobacco, Firearms and Explosives Acquisition and Property Management Division",
+   "total": 31900,
+   "n": 2,
+   "first": "2017-09-08"
+  },
+  {
+   "agency": "National Labor Relations Board",
+   "sub": "National Labor Relations Board",
+   "total": 31500,
+   "n": 2,
+   "first": "2009-07-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 30499,
+   "n": 1,
+   "first": "2021-03-01"
+  },
+  {
+   "agency": "Woodrow Wilson International Center for Scholars",
+   "sub": "Woodrow Wilson International Center for Scholars",
+   "total": 28350,
+   "n": 3,
+   "first": "2013-09-17"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Animal and Plant Health Inspection Service",
+   "total": 26675,
+   "n": 4,
+   "first": "2011-01-25"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 25000,
+   "n": 1,
+   "first": "2014-09-19"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 15000,
+   "n": 3,
+   "first": "2008-08-06"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 14500,
+   "n": 1,
+   "first": "2011-12-23"
+  },
+  {
+   "agency": "Overseas Private Investment Corporation",
+   "sub": "Overseas Private Investment Corporation",
+   "total": 14500,
+   "n": 1,
+   "first": "2017-05-25"
+  },
+  {
+   "agency": "U.S. Agency for Global Media",
+   "sub": "U.S. Agency for Global Media",
+   "total": 11000,
+   "n": 1,
+   "first": "2015-08-21"
+  },
+  {
+   "agency": "Smithsonian Institution",
+   "sub": "Smithsonian Institution",
+   "total": 10600,
+   "n": 2,
+   "first": "2017-03-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of Thrift Supervision",
+   "total": 10000,
+   "n": 1,
+   "first": "2007-12-05"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Farm Service Agency",
+   "total": 10000,
+   "n": 1,
+   "first": "2009-08-21"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 9999,
+   "n": 1,
+   "first": "2020-09-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 6500,
+   "n": 1,
+   "first": "2011-11-30"
+  },
+  {
+   "agency": "National Capital Planning Commission",
+   "sub": "National Capital Planning Commission",
+   "total": 4200,
+   "n": 1,
+   "first": "2016-05-01"
+  }
+ ],
+ "1156": [
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 1449579,
+   "n": 2,
+   "first": "2020-08-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 108000,
+   "n": 1,
+   "first": "2020-03-30"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Financial Resources",
+   "total": 47520,
+   "n": 1,
+   "first": "2025-06-25"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 11880,
+   "n": 1,
+   "first": "2020-09-25"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 9946,
+   "n": 1,
+   "first": "2021-12-10"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Inspector General",
+   "total": 2208,
+   "n": 1,
+   "first": "2024-06-21"
+  }
+ ],
+ "1164": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 23000,
+   "n": 4,
+   "first": "2008-06-17"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 11250,
+   "n": 1,
+   "first": "2007-10-01"
+  }
+ ],
+ "1165": [
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 140807740,
+   "n": 38,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 90687755,
+   "n": 9,
+   "first": "2007-12-19"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 90408099,
+   "n": 22,
+   "first": "2007-09-18"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 74949641,
+   "n": 10,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 62008088,
+   "n": 12,
+   "first": "2010-09-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 44670232,
+   "n": 1,
+   "first": "2019-03-28"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 44183619,
+   "n": 25,
+   "first": "2007-09-26"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 37069125,
+   "n": 10,
+   "first": "2009-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Citizenship and Immigration Services",
+   "total": 27223747,
+   "n": 11,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 27172101,
+   "n": 12,
+   "first": "2008-09-29"
+  },
+  {
+   "agency": "Executive Office of the President",
+   "sub": "Executive Office of the President",
+   "total": 24632464,
+   "n": 4,
+   "first": "2007-06-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 24150107,
+   "n": 7,
+   "first": "2008-08-27"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 19634560,
+   "n": 7,
+   "first": "2006-10-02"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 18797680,
+   "n": 3,
+   "first": "2015-09-25"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 18061064,
+   "n": 4,
+   "first": "2007-09-28"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 14705693,
+   "n": 9,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 14550904,
+   "n": 2,
+   "first": "2015-03-10"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 12035769,
+   "n": 6,
+   "first": "2005-09-14"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 10095371,
+   "n": 4,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 8893591,
+   "n": 4,
+   "first": "2010-10-15"
+  },
+  {
+   "agency": "Government Accountability Office",
+   "sub": "GAO, Except Comptroller General",
+   "total": 8256588,
+   "n": 3,
+   "first": "2010-07-12"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 6601244,
+   "n": 5,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 5640324,
+   "n": 3,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 5225894,
+   "n": 4,
+   "first": "2007-09-30"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 5217289,
+   "n": 3,
+   "first": "2010-10-01"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 4947612,
+   "n": 1,
+   "first": "2007-02-16"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 4188752,
+   "n": 4,
+   "first": "2009-10-01"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 3655863,
+   "n": 3,
+   "first": "2013-09-30"
+  },
+  {
+   "agency": "Federal Communications Commission",
+   "sub": "Federal Communications Commission",
+   "total": 3260821,
+   "n": 2,
+   "first": "2013-11-02"
+  },
+  {
+   "agency": "Commodity Futures Trading Commission",
+   "sub": "Commodity Futures Trading Commission",
+   "total": 3170653,
+   "n": 2,
+   "first": "2009-10-01"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 3131543,
+   "n": 4,
+   "first": "2009-01-16"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 3106000,
+   "n": 1,
+   "first": "2013-05-06"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 3041225,
+   "n": 1,
+   "first": "2026-04-15"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 2824520,
+   "n": 3,
+   "first": "2009-01-01"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 2715976,
+   "n": 2,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 2490660,
+   "n": 1,
+   "first": "2006-09-30"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 2382368,
+   "n": 2,
+   "first": "2011-10-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 2332742,
+   "n": 3,
+   "first": "2010-09-15"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Transportation Security Administration",
+   "total": 2117308,
+   "n": 3,
+   "first": "2024-09-23"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Federal Energy Regulatory Commission",
+   "total": 1996299,
+   "n": 1,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 1577831,
+   "n": 1,
+   "first": "2006-08-29"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 1486838,
+   "n": 2,
+   "first": "2016-12-21"
+  },
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 1285908,
+   "n": 1,
+   "first": "2023-08-01"
+  },
+  {
+   "agency": "U.S. International Development Finance Corporation",
+   "sub": "U.S. International Development Finance Corporation",
+   "total": 1242592,
+   "n": 1,
+   "first": "2021-01-04"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 1236248,
+   "n": 1,
+   "first": "2024-09-30"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Aviation Administration",
+   "total": 1109372,
+   "n": 1,
+   "first": "2016-08-18"
+  },
+  {
+   "agency": "Overseas Private Investment Corporation",
+   "sub": "Overseas Private Investment Corporation",
+   "total": 1023660,
+   "n": 1,
+   "first": "2016-01-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 863884,
+   "n": 1,
+   "first": "2014-09-29"
+  },
+  {
+   "agency": "Export-Import Bank of the United States",
+   "sub": "Export-Import Bank of the United States",
+   "total": 685409,
+   "n": 1,
+   "first": "2021-08-10"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 678936,
+   "n": 1,
+   "first": "2024-09-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Finance and Accounting Service",
+   "total": 658618,
+   "n": 1,
+   "first": "2009-10-01"
+  }
+ ],
+ "1175": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 16153010,
+   "n": 5,
+   "first": "2012-09-29"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 1614258,
+   "n": 2,
+   "first": "2010-11-02"
+  }
+ ],
+ "1192": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 526655,
+   "n": 1,
+   "first": "2020-03-17"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 401838,
+   "n": 2,
+   "first": "2016-09-27"
+  },
+  {
+   "agency": "U.S. Agency for Global Media",
+   "sub": "U.S. Agency for Global Media",
+   "total": 337356,
+   "n": 3,
+   "first": "2018-09-27"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 55000,
+   "n": 1,
+   "first": "2020-12-17"
+  }
+ ],
+ "1193": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 798550,
+   "n": 3,
+   "first": "2012-05-03"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 279191,
+   "n": 4,
+   "first": "2014-08-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 44865,
+   "n": 1,
+   "first": "2014-09-15"
+  }
+ ],
+ "1197": [
+  {
+   "agency": "National Gallery of Art",
+   "sub": "National Gallery of Art",
+   "total": 150000,
+   "n": 1,
+   "first": "2026-10-01"
+  }
+ ],
+ "1198": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 13168378,
+   "n": 29,
+   "first": "2007-07-10"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 11793267,
+   "n": 35,
+   "first": "2006-06-07"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 9578538,
+   "n": 3,
+   "first": "2017-08-21"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 5994097,
+   "n": 18,
+   "first": "2007-05-30"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 2313255,
+   "n": 4,
+   "first": "2008-09-17"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 2234519,
+   "n": 20,
+   "first": "2009-04-10"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 1601847,
+   "n": 10,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 1484156,
+   "n": 13,
+   "first": "2007-11-20"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 1028181,
+   "n": 5,
+   "first": "2007-09-18"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 716106,
+   "n": 3,
+   "first": "2007-06-07"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 591199,
+   "n": 4,
+   "first": "2014-07-18"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of Thrift Supervision",
+   "total": 467268,
+   "n": 3,
+   "first": "2008-01-22"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Bureau of Alcohol, Tobacco, Firearms and Explosives Acquisition and Property Management Division",
+   "total": 464728,
+   "n": 1,
+   "first": "2012-02-21"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Fish and Wildlife Service",
+   "total": 369120,
+   "n": 1,
+   "first": "2008-11-21"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Security Cooperation Agency",
+   "total": 322565,
+   "n": 1,
+   "first": "2008-05-16"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 280545,
+   "n": 2,
+   "first": "2006-03-14"
+  },
+  {
+   "agency": "Peace Corps",
+   "sub": "Peace Corps",
+   "total": 276522,
+   "n": 2,
+   "first": "2014-05-19"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 230505,
+   "n": 2,
+   "first": "2016-03-18"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 229897,
+   "n": 2,
+   "first": "2018-09-26"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Indian Health Service",
+   "total": 201184,
+   "n": 1,
+   "first": "2009-04-09"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Under Secretary for Farm and Foreign Agricultural Services",
+   "total": 185495,
+   "n": 2,
+   "first": "2019-09-05"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 165597,
+   "n": 1,
+   "first": "2008-04-07"
+  },
+  {
+   "agency": "Smithsonian Institution",
+   "sub": "Smithsonian Institution",
+   "total": 163845,
+   "n": 2,
+   "first": "2008-09-02"
+  },
+  {
+   "agency": "Agency for International Development",
+   "sub": "Agency for International Development",
+   "total": 141013,
+   "n": 1,
+   "first": "2019-01-28"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 134869,
+   "n": 1,
+   "first": "2023-05-15"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 119993,
+   "n": 1,
+   "first": "2007-11-06"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 107756,
+   "n": 1,
+   "first": "2010-12-12"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Farm Service Agency",
+   "total": 107245,
+   "n": 1,
+   "first": "2007-10-15"
+  },
+  {
+   "agency": "Railroad Retirement Board",
+   "sub": "Railroad Retirement Board",
+   "total": 94474,
+   "n": 1,
+   "first": "2017-06-18"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 89682,
+   "n": 1,
+   "first": "2020-09-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 87300,
+   "n": 1,
+   "first": "2009-06-07"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Transportation Security Administration",
+   "total": 83840,
+   "n": 1,
+   "first": "2023-05-07"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Office of Justice Programs",
+   "total": 80428,
+   "n": 1,
+   "first": "2011-07-29"
+  }
+ ],
+ "1201": [
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Government-wide Policy",
+   "total": 891541,
+   "n": 1,
+   "first": "2007-11-08"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Bureau of Labor Statistics",
+   "total": 168111,
+   "n": 3,
+   "first": "2008-09-01"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 46065,
+   "n": 2,
+   "first": "2010-03-03"
+  }
+ ],
+ "1204": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 995700,
+   "n": 3,
+   "first": "2020-08-27"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 771040,
+   "n": 7,
+   "first": "2021-02-18"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 530743,
+   "n": 10,
+   "first": "2016-11-28"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 245000,
+   "n": 1,
+   "first": "2019-04-16"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 135000,
+   "n": 1,
+   "first": "2022-02-01"
+  }
+ ],
+ "1212": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 613281,
+   "n": 17,
+   "first": "2008-12-09"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 282718,
+   "n": 4,
+   "first": "2019-06-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 209505,
+   "n": 2,
+   "first": "2021-09-10"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 89080,
+   "n": 1,
+   "first": "2023-08-31"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 52020,
+   "n": 1,
+   "first": "2022-09-27"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Ocean Energy Management",
+   "total": 51000,
+   "n": 4,
+   "first": "2013-10-01"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 22129,
+   "n": 2,
+   "first": "2012-09-04"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "U.S. Cyber Command",
+   "total": 19085,
+   "n": 1,
+   "first": "2026-01-22"
+  },
+  {
+   "agency": "Agency for International Development",
+   "sub": "Agency for International Development",
+   "total": 15307,
+   "n": 1,
+   "first": "2020-06-18"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 7580,
+   "n": 1,
+   "first": "2011-06-15"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Safety and Environmental Enforcement",
+   "total": 2995,
+   "n": 1,
+   "first": "2012-04-04"
+  },
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 479,
+   "n": 1,
+   "first": "2010-10-01"
+  }
+ ],
+ "1218": [
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 170000,
+   "n": 1,
+   "first": "2022-04-13"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 143500,
+   "n": 1,
+   "first": "2025-04-13"
+  }
+ ],
+ "1230": [
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 3935,
+   "n": 1,
+   "first": "2010-08-17"
+  }
+ ],
+ "1245": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 412500,
+   "n": 1,
+   "first": "2018-03-30"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 75242,
+   "n": 2,
+   "first": "2022-02-01"
+  }
+ ],
+ "1246": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 471454,
+   "n": 1,
+   "first": "2011-09-30"
+  }
+ ],
+ "1259": [
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 360519,
+   "n": 2,
+   "first": "2021-03-31"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Institute of Standards and Technology",
+   "total": 332063,
+   "n": 5,
+   "first": "2010-04-09"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 248063,
+   "n": 1,
+   "first": "2024-08-08"
+  },
+  {
+   "agency": "International Trade Commission",
+   "sub": "International Trade Commission",
+   "total": 124000,
+   "n": 1,
+   "first": "2024-06-01"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Indian Affairs and Bureau of Indian Education",
+   "total": 113500,
+   "n": 6,
+   "first": "2014-06-04"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 105000,
+   "n": 1,
+   "first": "2024-09-15"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 99128,
+   "n": 1,
+   "first": "2024-09-30"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 77730,
+   "n": 1,
+   "first": "2018-08-24"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 46500,
+   "n": 1,
+   "first": "2023-01-24"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 5444,
+   "n": 1,
+   "first": "2011-09-23"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Employment and Training Administration",
+   "total": 1800,
+   "n": 1,
+   "first": "2009-12-01"
+  }
+ ],
+ "1270": [
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 18585100,
+   "n": 5,
+   "first": "2012-09-28"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 10209015,
+   "n": 10,
+   "first": "2016-09-13"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 1114789,
+   "n": 5,
+   "first": "2015-03-31"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 193879,
+   "n": 1,
+   "first": "2024-09-12"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 137495,
+   "n": 1,
+   "first": "2026-06-24"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 109000,
+   "n": 1,
+   "first": "2026-09-30"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 76442,
+   "n": 4,
+   "first": "2009-04-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Bureau of Labor Statistics",
+   "total": 47930,
+   "n": 1,
+   "first": "2011-09-30"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 40000,
+   "n": 1,
+   "first": "2019-08-07"
+  }
+ ],
+ "1280": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Contract Management Agency",
+   "total": 28076902,
+   "n": 19,
+   "first": "2005-07-21"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 25757541,
+   "n": 100,
+   "first": "2003-05-19"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 4165826,
+   "n": 28,
+   "first": "2007-12-05"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 3422621,
+   "n": 20,
+   "first": "2006-03-14"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 2944846,
+   "n": 21,
+   "first": "2006-09-28"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Patent and Trademark Office",
+   "total": 2185317,
+   "n": 8,
+   "first": "2007-09-28"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 1683741,
+   "n": 11,
+   "first": "2006-07-11"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 930379,
+   "n": 3,
+   "first": "2006-02-10"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 782224,
+   "n": 10,
+   "first": "2006-02-08"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 777066,
+   "n": 3,
+   "first": "2006-05-24"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 654659,
+   "n": 8,
+   "first": "2008-02-07"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 534098,
+   "n": 4,
+   "first": "2009-06-29"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 511513,
+   "n": 3,
+   "first": "2010-12-01"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Fish and Wildlife Service",
+   "total": 236915,
+   "n": 4,
+   "first": "2010-01-03"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 202249,
+   "n": 7,
+   "first": "2008-01-16"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 190187,
+   "n": 3,
+   "first": "2008-07-23"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Reclamation",
+   "total": 118872,
+   "n": 1,
+   "first": "2010-09-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 93224,
+   "n": 3,
+   "first": "2007-09-24"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 82114,
+   "n": 1,
+   "first": "2011-04-07"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 79261,
+   "n": 1,
+   "first": "2010-10-06"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 75959,
+   "n": 1,
+   "first": "2011-07-21"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Geological Survey",
+   "total": 74052,
+   "n": 1,
+   "first": "2011-12-14"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Threat Reduction Agency",
+   "total": 42050,
+   "n": 1,
+   "first": "2007-09-27"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 25327,
+   "n": 2,
+   "first": "2005-09-24"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 17811,
+   "n": 1,
+   "first": "2007-12-05"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 12590,
+   "n": 2,
+   "first": "2008-09-05"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 11731,
+   "n": 1,
+   "first": "2011-04-01"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 9587,
+   "n": 1,
+   "first": "2008-06-10"
+  },
+  {
+   "agency": "Agency for International Development",
+   "sub": "Agency for International Development",
+   "total": 9306,
+   "n": 2,
+   "first": "2008-06-18"
+  },
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 6769,
+   "n": 1,
+   "first": "2009-06-02"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 6451,
+   "n": 1,
+   "first": "2011-12-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 6244,
+   "n": 1,
+   "first": "2008-09-09"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 3210,
+   "n": 1,
+   "first": "2008-09-12"
+  }
+ ],
+ "1316": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 4887000,
+   "n": 1,
+   "first": "2023-09-21"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 2563371,
+   "n": 15,
+   "first": "2003-08-15"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 1530353,
+   "n": 7,
+   "first": "2016-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 1494975,
+   "n": 2,
+   "first": "2020-09-25"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 982787,
+   "n": 3,
+   "first": "2022-09-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 522000,
+   "n": 1,
+   "first": "2015-11-19"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 382957,
+   "n": 11,
+   "first": "2008-09-29"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 315839,
+   "n": 10,
+   "first": "2015-11-23"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 184865,
+   "n": 4,
+   "first": "2007-02-02"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 179727,
+   "n": 1,
+   "first": "2022-04-29"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 157244,
+   "n": 4,
+   "first": "2007-05-11"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 125000,
+   "n": 1,
+   "first": "2023-09-15"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food Safety and Inspection Service",
+   "total": 10000,
+   "n": 1,
+   "first": "2015-05-22"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 8000,
+   "n": 1,
+   "first": "2009-09-30"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 5053,
+   "n": 1,
+   "first": "2020-07-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Commissary Agency",
+   "total": 5008,
+   "n": 1,
+   "first": "2017-09-29"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 759,
+   "n": 2,
+   "first": "2016-09-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 572,
+   "n": 1,
+   "first": "2017-05-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 451,
+   "n": 1,
+   "first": "2008-12-22"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Human Resources Activity",
+   "total": 5,
+   "n": 3,
+   "first": "2016-07-07"
+  },
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 0,
+   "n": 1,
+   "first": "2017-09-11"
+  },
+  {
+   "agency": "Government Accountability Office",
+   "sub": "GAO, Except Comptroller General",
+   "total": 0,
+   "n": 2,
+   "first": "2016-12-06"
+  },
+  {
+   "agency": "Export-Import Bank of the United States",
+   "sub": "Export-Import Bank of the United States",
+   "total": 0,
+   "n": 1,
+   "first": "2017-11-01"
+  }
+ ],
+ "1321": [
+  {
+   "agency": "Government Accountability Office",
+   "sub": "GAO, Except Comptroller General",
+   "total": 100000,
+   "n": 1,
+   "first": "2024-06-21"
+  }
+ ],
+ "1329": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 249908,
+   "n": 2,
+   "first": "2016-09-25"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Maritime Administration",
+   "total": 8000,
+   "n": 1,
+   "first": "2017-06-06"
+  }
+ ],
+ "1330": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of Assistant Secretary for Preparedness and Response",
+   "total": 476355470,
+   "n": 1,
+   "first": "2020-04-06"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 407663145,
+   "n": 268,
+   "first": "2007-10-30"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 191754370,
+   "n": 18,
+   "first": "2007-09-24"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 4780114,
+   "n": 2,
+   "first": "2008-01-09"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Logistics Agency",
+   "total": 2889366,
+   "n": 2,
+   "first": "2010-03-01"
+  }
+ ],
+ "1335": [
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 1815936,
+   "n": 14,
+   "first": "2006-12-31"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "National Highway Traffic Safety Administration",
+   "total": 280784,
+   "n": 1,
+   "first": "2014-03-14"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 103925,
+   "n": 5,
+   "first": "2011-08-17"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 94471,
+   "n": 4,
+   "first": "2011-05-24"
+  },
+  {
+   "agency": "Federal Mediation and Conciliation Service",
+   "sub": "Federal Mediation and Conciliation Service",
+   "total": 30949,
+   "n": 2,
+   "first": "2011-09-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food and Nutrition Service",
+   "total": 30455,
+   "n": 3,
+   "first": "2008-01-03"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 24000,
+   "n": 1,
+   "first": "2015-08-13"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Human Resources Activity",
+   "total": 5014,
+   "n": 1,
+   "first": "2012-06-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 0,
+   "n": 1,
+   "first": "2021-02-26"
+  }
+ ],
+ "1336": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 49338,
+   "n": 1,
+   "first": "2021-02-19"
+  }
+ ],
+ "1343": [
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 846916,
+   "n": 4,
+   "first": "2014-07-01"
+  },
+  {
+   "agency": "Agency for International Development",
+   "sub": "Agency for International Development",
+   "total": 5000,
+   "n": 1,
+   "first": "2010-08-03"
+  }
+ ],
+ "1349": [
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 2162750,
+   "n": 6,
+   "first": "2017-09-19"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 1260996,
+   "n": 4,
+   "first": "2010-03-31"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 33766,
+   "n": 1,
+   "first": "2011-05-11"
+  }
+ ],
+ "1361": [
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 50000,
+   "n": 1,
+   "first": "2022-09-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 23976,
+   "n": 1,
+   "first": "2020-02-20"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 11000,
+   "n": 1,
+   "first": "2026-12-09"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 6000,
+   "n": 1,
+   "first": "2023-04-14"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "U.S. Marshals Service",
+   "total": 2520,
+   "n": 1,
+   "first": "2017-10-01"
+  }
+ ],
+ "1370": [
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 483200,
+   "n": 1,
+   "first": "2022-08-18"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Transportation Security Administration",
+   "total": 151635,
+   "n": 1,
+   "first": "2024-07-17"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 125969,
+   "n": 3,
+   "first": "2024-09-30"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 54658,
+   "n": 1,
+   "first": "2001-07-15"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 28716,
+   "n": 1,
+   "first": "2025-09-15"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 10000,
+   "n": 1,
+   "first": "2025-07-18"
+  }
+ ],
+ "1376": [
+  {
+   "agency": "Federal Communications Commission",
+   "sub": "Federal Communications Commission",
+   "total": 1073700,
+   "n": 9,
+   "first": "2009-09-26"
+  },
+  {
+   "agency": "U.S. Agency for Global Media",
+   "sub": "U.S. Agency for Global Media",
+   "total": 600485,
+   "n": 10,
+   "first": "2008-04-25"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 418000,
+   "n": 3,
+   "first": "2008-07-07"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 254925,
+   "n": 1,
+   "first": "2008-09-11"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 148000,
+   "n": 1,
+   "first": "2020-06-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 107000,
+   "n": 1,
+   "first": "2023-04-05"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 5000,
+   "n": 1,
+   "first": "2012-09-24"
+  }
+ ],
+ "1380": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 9000,
+   "n": 1,
+   "first": "2009-04-15"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "National Park Service",
+   "total": 4200,
+   "n": 1,
+   "first": "2008-08-20"
+  }
+ ],
+ "1381": [
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 278833854,
+   "n": 20,
+   "first": "2012-06-12"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 83503101,
+   "n": 1,
+   "first": "2013-03-29"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food and Nutrition Service",
+   "total": 38394883,
+   "n": 5,
+   "first": "2016-01-27"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 13026062,
+   "n": 4,
+   "first": "2019-10-01"
+  },
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 4912996,
+   "n": 9,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 2928487,
+   "n": 17,
+   "first": "2006-10-02"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 2903195,
+   "n": 19,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 1761765,
+   "n": 13,
+   "first": "2006-05-12"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 1339380,
+   "n": 9,
+   "first": "2010-03-30"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 1305966,
+   "n": 3,
+   "first": "2012-10-01"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 828111,
+   "n": 2,
+   "first": "2021-07-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 721924,
+   "n": 11,
+   "first": "2006-09-11"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Transportation Security Administration",
+   "total": 676586,
+   "n": 7,
+   "first": "2006-06-26"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 596321,
+   "n": 4,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Bureau of Alcohol, Tobacco, Firearms and Explosives Acquisition and Property Management Division",
+   "total": 490959,
+   "n": 5,
+   "first": "2009-03-09"
+  },
+  {
+   "agency": "Railroad Retirement Board",
+   "sub": "Railroad Retirement Board",
+   "total": 270972,
+   "n": 10,
+   "first": "2016-09-16"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 231732,
+   "n": 1,
+   "first": "2026-03-30"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 186850,
+   "n": 2,
+   "first": "2012-07-16"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 168569,
+   "n": 6,
+   "first": "2006-08-10"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 160989,
+   "n": 8,
+   "first": "2016-02-03"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 157242,
+   "n": 2,
+   "first": "2020-09-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food Safety and Inspection Service",
+   "total": 147077,
+   "n": 21,
+   "first": "2006-03-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 135764,
+   "n": 3,
+   "first": "2019-09-30"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 77681,
+   "n": 5,
+   "first": "2010-09-08"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Animal and Plant Health Inspection Service",
+   "total": 50922,
+   "n": 7,
+   "first": "2011-11-03"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 47949,
+   "n": 13,
+   "first": "2004-10-01"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 46679,
+   "n": 54,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Farm Service Agency",
+   "total": 36606,
+   "n": 5,
+   "first": "2010-04-26"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Under Secretary for Farm and Foreign Agricultural Services",
+   "total": 33639,
+   "n": 4,
+   "first": "2019-09-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 27077,
+   "n": 5,
+   "first": "2019-09-30"
+  },
+  {
+   "agency": "National Archives and Records Administration",
+   "sub": "National Archives and Records Administration",
+   "total": 25402,
+   "n": 4,
+   "first": "2010-03-09"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 23029,
+   "n": 5,
+   "first": "2007-09-20"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 22629,
+   "n": 4,
+   "first": "2010-09-30"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of the Administrator",
+   "total": 22204,
+   "n": 2,
+   "first": "2013-11-14"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Administrative Services",
+   "total": 17215,
+   "n": 3,
+   "first": "2016-09-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 11760,
+   "n": 4,
+   "first": "2011-10-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Marketing Service",
+   "total": 8301,
+   "n": 1,
+   "first": "2014-07-31"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of Government-wide Policy",
+   "total": 4965,
+   "n": 1,
+   "first": "2011-10-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 1543,
+   "n": 1,
+   "first": "2019-09-28"
+  }
+ ],
+ "1382": [
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 330000,
+   "n": 6,
+   "first": "2018-08-07"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 100000,
+   "n": 1,
+   "first": "2024-07-31"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 25000,
+   "n": 1,
+   "first": "2018-04-11"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 20000,
+   "n": 1,
+   "first": "2020-09-10"
+  }
+ ],
+ "1417": [
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 982217,
+   "n": 4,
+   "first": "2013-06-25"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 781319,
+   "n": 8,
+   "first": "2013-02-15"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 439706,
+   "n": 1,
+   "first": "2020-09-15"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 228492,
+   "n": 3,
+   "first": "2008-09-10"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 159067,
+   "n": 5,
+   "first": "2016-02-14"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 92999,
+   "n": 1,
+   "first": "2024-01-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Treasury Common Services Center",
+   "total": 64000,
+   "n": 1,
+   "first": "2026-09-30"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 57650,
+   "n": 6,
+   "first": "2017-09-18"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 40900,
+   "n": 2,
+   "first": "2016-09-28"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 17500,
+   "n": 1,
+   "first": "2024-09-16"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 7950,
+   "n": 1,
+   "first": "2016-09-20"
+  }
+ ],
+ "1424": [
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 59681983,
+   "n": 13,
+   "first": "2004-12-31"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 52669526,
+   "n": 8,
+   "first": "2015-02-25"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 14900750,
+   "n": 19,
+   "first": "2007-08-01"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 6834622,
+   "n": 4,
+   "first": "2015-07-15"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 4968894,
+   "n": 6,
+   "first": "2011-09-27"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 3153014,
+   "n": 4,
+   "first": "2011-02-18"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 2558217,
+   "n": 5,
+   "first": "2010-05-04"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 1806823,
+   "n": 11,
+   "first": "2003-08-15"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 1449002,
+   "n": 8,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 965949,
+   "n": 27,
+   "first": "2008-07-01"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 755772,
+   "n": 3,
+   "first": "2008-09-18"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Prison System / Bureau of Prisons",
+   "total": 728112,
+   "n": 7,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 579459,
+   "n": 11,
+   "first": "2008-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 496793,
+   "n": 13,
+   "first": "2005-04-18"
+  },
+  {
+   "agency": "Department of Education",
+   "sub": "Department of Education",
+   "total": 440655,
+   "n": 21,
+   "first": "2005-06-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Citizenship and Immigration Services",
+   "total": 417706,
+   "n": 11,
+   "first": "2006-10-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 379045,
+   "n": 13,
+   "first": "2013-10-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 295479,
+   "n": 6,
+   "first": "2015-01-24"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 288902,
+   "n": 16,
+   "first": "2003-09-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Farm Service Agency",
+   "total": 222961,
+   "n": 1,
+   "first": "2007-04-26"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 210700,
+   "n": 13,
+   "first": "2007-10-03"
+  },
+  {
+   "agency": "Equal Employment Opportunity Commission",
+   "sub": "Equal Employment Opportunity Commission",
+   "total": 186229,
+   "n": 8,
+   "first": "2012-05-29"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Information Systems Agency",
+   "total": 166650,
+   "n": 18,
+   "first": "2007-10-01"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Federal Energy Regulatory Commission",
+   "total": 133178,
+   "n": 1,
+   "first": "2008-03-24"
+  },
+  {
+   "agency": "Consumer Financial Protection Bureau",
+   "sub": "Consumer Financial Protection Bureau",
+   "total": 121000,
+   "n": 1,
+   "first": "2024-09-05"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 119910,
+   "n": 2,
+   "first": "2007-05-30"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 119255,
+   "n": 6,
+   "first": "2005-05-31"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Human Resources Activity",
+   "total": 108600,
+   "n": 1,
+   "first": "2011-07-01"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 43472,
+   "n": 1,
+   "first": "2011-10-13"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Bureau of Alcohol, Tobacco, Firearms and Explosives Acquisition and Property Management Division",
+   "total": 36500,
+   "n": 5,
+   "first": "2008-01-15"
+  },
+  {
+   "agency": "Federal Housing Finance Agency",
+   "sub": "Federal Housing Finance Agency",
+   "total": 31000,
+   "n": 1,
+   "first": "2010-03-17"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 25332,
+   "n": 7,
+   "first": "2007-10-17"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 24358,
+   "n": 4,
+   "first": "2006-11-15"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "Office of the Secretary",
+   "total": 15842,
+   "n": 4,
+   "first": "2006-09-28"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 12996,
+   "n": 1,
+   "first": "2008-09-11"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Office of the Administrator",
+   "total": 12278,
+   "n": 3,
+   "first": "2014-08-21"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 11761,
+   "n": 2,
+   "first": "2007-07-23"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 10400,
+   "n": 1,
+   "first": "2007-09-11"
+  },
+  {
+   "agency": "Government Accountability Office",
+   "sub": "GAO, Except Comptroller General",
+   "total": 9856,
+   "n": 1,
+   "first": "2010-09-23"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of Defense Education Activity",
+   "total": 8545,
+   "n": 1,
+   "first": "2008-12-19"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Counterintelligence and Security Agency",
+   "total": 8512,
+   "n": 1,
+   "first": "2009-09-26"
+  },
+  {
+   "agency": "National Aeronautics and Space Administration",
+   "sub": "National Aeronautics and Space Administration",
+   "total": 7000,
+   "n": 1,
+   "first": "2006-01-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 4191,
+   "n": 1,
+   "first": "2013-04-16"
+  },
+  {
+   "agency": "Court Services and Offender Supervision Agency",
+   "sub": "Court Services and Offender Supervision Agency",
+   "total": 2534,
+   "n": 1,
+   "first": "2009-06-18"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Office of Justice Programs",
+   "total": 2456,
+   "n": 2,
+   "first": "2007-08-15"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 1824,
+   "n": 1,
+   "first": "2010-08-11"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 1424,
+   "n": 1,
+   "first": "2009-06-02"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Public Buildings Service",
+   "total": 1332,
+   "n": 1,
+   "first": "2009-08-20"
+  },
+  {
+   "agency": "Commodity Futures Trading Commission",
+   "sub": "Commodity Futures Trading Commission",
+   "total": 997,
+   "n": 1,
+   "first": "2014-11-04"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 950,
+   "n": 1,
+   "first": "2008-03-04"
+  },
+  {
+   "agency": "Court Services and Offender Supervision Agency",
+   "sub": "Pretrial Services Agency",
+   "total": 740,
+   "n": 1,
+   "first": "2014-11-03"
+  }
+ ],
+ "1427": [
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 5268673,
+   "n": 10,
+   "first": "2008-04-09"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 4029695,
+   "n": 2,
+   "first": "2012-09-30"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 2545359,
+   "n": 26,
+   "first": "2010-09-09"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Food and Nutrition Service",
+   "total": 1104760,
+   "n": 3,
+   "first": "2025-09-29"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 621735,
+   "n": 27,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 579600,
+   "n": 1,
+   "first": "2026-03-01"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 573923,
+   "n": 32,
+   "first": "2012-01-05"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 404812,
+   "n": 17,
+   "first": "2011-08-11"
+  },
+  {
+   "agency": "Pension Benefit Guaranty Corporation",
+   "sub": "Pension Benefit Guaranty Corporation",
+   "total": 338528,
+   "n": 10,
+   "first": "2008-10-01"
+  },
+  {
+   "agency": "National Science Foundation",
+   "sub": "National Science Foundation",
+   "total": 309477,
+   "n": 14,
+   "first": "2010-01-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Treasury Common Services Center",
+   "total": 287872,
+   "n": 3,
+   "first": "2026-09-26"
+  },
+  {
+   "agency": "Corporation for National and Community Service",
+   "sub": "Corporation for National and Community Service",
+   "total": 197722,
+   "n": 6,
+   "first": "2009-04-06"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 175577,
+   "n": 15,
+   "first": "2009-04-15"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Food and Drug Administration",
+   "total": 116450,
+   "n": 6,
+   "first": "2011-09-13"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 70000,
+   "n": 2,
+   "first": "2009-04-22"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Financial Crime Enforcement Network",
+   "total": 66150,
+   "n": 2,
+   "first": "2011-01-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 49315,
+   "n": 7,
+   "first": "2008-12-31"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 37865,
+   "n": 2,
+   "first": "2012-05-25"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 28560,
+   "n": 4,
+   "first": "2011-04-06"
+  },
+  {
+   "agency": "Nuclear Regulatory Commission",
+   "sub": "Nuclear Regulatory Commission",
+   "total": 28080,
+   "n": 1,
+   "first": "2015-05-18"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 17700,
+   "n": 2,
+   "first": "2008-04-22"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 17100,
+   "n": 1,
+   "first": "2026-09-01"
+  },
+  {
+   "agency": "Department of Labor",
+   "sub": "Office of the Assistant Secretary for Administration and Management",
+   "total": 13865,
+   "n": 2,
+   "first": "2009-09-01"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 7107,
+   "n": 1,
+   "first": "2013-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of Defense Education Activity",
+   "total": 6100,
+   "n": 1,
+   "first": "2011-02-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Financial Management Service",
+   "total": 4765,
+   "n": 1,
+   "first": "2012-06-05"
+  },
+  {
+   "agency": "Office of Personnel Management",
+   "sub": "Office of Personnel Management",
+   "total": 4031,
+   "n": 1,
+   "first": "2009-09-21"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 2650,
+   "n": 1,
+   "first": "2006-02-23"
+  }
+ ],
+ "1430": [
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 3681061,
+   "n": 1,
+   "first": "2019-09-12"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 2952528,
+   "n": 3,
+   "first": "2015-09-28"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 1660673,
+   "n": 2,
+   "first": "2021-08-09"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 1047891,
+   "n": 15,
+   "first": "2017-09-25"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 693779,
+   "n": 6,
+   "first": "2015-08-11"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 494803,
+   "n": 3,
+   "first": "2015-04-05"
+  },
+  {
+   "agency": "Nuclear Regulatory Commission",
+   "sub": "Nuclear Regulatory Commission",
+   "total": 298747,
+   "n": 1,
+   "first": "2024-04-26"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Washington Headquarters Services",
+   "total": 265765,
+   "n": 2,
+   "first": "2015-06-17"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 238878,
+   "n": 2,
+   "first": "2019-04-16"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of Assistant Secretary for Preparedness and Response",
+   "total": 234357,
+   "n": 1,
+   "first": "2014-06-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 229504,
+   "n": 2,
+   "first": "2018-08-30"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "U.S. Marshals Service",
+   "total": 222553,
+   "n": 4,
+   "first": "2016-06-29"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Fish and Wildlife Service",
+   "total": 141460,
+   "n": 1,
+   "first": "2022-04-01"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 121816,
+   "n": 1,
+   "first": "2021-07-15"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 48800,
+   "n": 3,
+   "first": "2014-06-06"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 19340,
+   "n": 1,
+   "first": "2021-09-30"
+  }
+ ],
+ "1494": [
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 5676864,
+   "n": 1,
+   "first": "2011-04-08"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "U.S. Marshals Service",
+   "total": 224404,
+   "n": 3,
+   "first": "2007-10-15"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 69241,
+   "n": 1,
+   "first": "2010-04-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Secret Service",
+   "total": 40000,
+   "n": 1,
+   "first": "2008-08-22"
+  }
+ ],
+ "1501": [
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 215761,
+   "n": 4,
+   "first": "2013-06-24"
+  }
+ ],
+ "1580": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 80000,
+   "n": 2,
+   "first": "2022-08-01"
+  }
+ ],
+ "1595": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Medicare and Medicaid Services",
+   "total": 15979145,
+   "n": 1,
+   "first": "2026-09-25"
+  }
+ ],
+ "1598": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 1620555,
+   "n": 9,
+   "first": "2016-09-20"
+  },
+  {
+   "agency": "Social Security Administration",
+   "sub": "Social Security Administration",
+   "total": 753318,
+   "n": 14,
+   "first": "2017-10-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 5000,
+   "n": 1,
+   "first": "2024-03-05"
+  }
+ ],
+ "1636": [
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Rural Housing Service",
+   "total": 71668170,
+   "n": 17,
+   "first": "2011-09-30"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Federal Emergency Management Agency",
+   "total": 31792400,
+   "n": 92,
+   "first": "2015-05-29"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 21407228,
+   "n": 11,
+   "first": "2013-02-26"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Office of the Chief Financial Officer",
+   "total": 15562823,
+   "n": 5,
+   "first": "2017-03-24"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 14930058,
+   "n": 13,
+   "first": "2005-08-19"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Bureau of the Fiscal Service",
+   "total": 5284944,
+   "n": 13,
+   "first": "2012-09-25"
+  },
+  {
+   "agency": "Small Business Administration",
+   "sub": "Small Business Administration",
+   "total": 4518154,
+   "n": 14,
+   "first": "2007-12-17"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Departmental Offices",
+   "total": 3217485,
+   "n": 1,
+   "first": "2016-09-26"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Federal Bureau of Investigation",
+   "total": 2547868,
+   "n": 11,
+   "first": "2010-07-15"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Agricultural Research Service",
+   "total": 2483499,
+   "n": 13,
+   "first": "2009-08-28"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 2187254,
+   "n": 2,
+   "first": "2014-09-19"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Internal Revenue Service",
+   "total": 1451827,
+   "n": 22,
+   "first": "2006-01-11"
+  },
+  {
+   "agency": "Securities and Exchange Commission",
+   "sub": "Securities and Exchange Commission",
+   "total": 1275000,
+   "n": 2,
+   "first": "2015-08-26"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Departmental Offices",
+   "total": 1021168,
+   "n": 5,
+   "first": "2013-09-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Animal and Plant Health Inspection Service",
+   "total": 955644,
+   "n": 1,
+   "first": "2021-07-09"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 791179,
+   "n": 10,
+   "first": "2005-09-07"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 635066,
+   "n": 22,
+   "first": "2008-09-26"
+  },
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of Thrift Supervision",
+   "total": 351000,
+   "n": 1,
+   "first": "2007-05-23"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Health Resources and Services Administration",
+   "total": 332607,
+   "n": 7,
+   "first": "2014-09-17"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 259975,
+   "n": 9,
+   "first": "2012-09-25"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 185773,
+   "n": 2,
+   "first": "2018-09-30"
+  },
+  {
+   "agency": "Environmental Protection Agency",
+   "sub": "Environmental Protection Agency",
+   "total": 157229,
+   "n": 5,
+   "first": "2012-09-26"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Immigration and Customs Enforcement",
+   "total": 152424,
+   "n": 4,
+   "first": "2005-12-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Human Resources Activity",
+   "total": 140000,
+   "n": 1,
+   "first": "2015-07-08"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Oceanic and Atmospheric Administration",
+   "total": 131000,
+   "n": 1,
+   "first": "2024-09-13"
+  },
+  {
+   "agency": "Department of Energy",
+   "sub": "Department of Energy",
+   "total": 77085,
+   "n": 3,
+   "first": "2014-09-01"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 14433,
+   "n": 2,
+   "first": "2010-05-11"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Forest Service",
+   "total": 7500,
+   "n": 1,
+   "first": "2015-06-22"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "Bureau of Reclamation",
+   "total": 7079,
+   "n": 1,
+   "first": "2006-11-03"
+  }
+ ],
+ "1666": [
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Air Force",
+   "total": 2834395,
+   "n": 10,
+   "first": "2019-04-01"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Army",
+   "total": 1675376,
+   "n": 10,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 696165,
+   "n": 2,
+   "first": "2022-04-26"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "U.S. Census Bureau",
+   "total": 549868,
+   "n": 6,
+   "first": "2016-05-09"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 415933,
+   "n": 2,
+   "first": "2021-09-30"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Immediate Office of the Secretary of Transportation",
+   "total": 401685,
+   "n": 1,
+   "first": "2021-09-30"
+  },
+  {
+   "agency": "General Services Administration",
+   "sub": "Federal Acquisition Service",
+   "total": 378732,
+   "n": 2,
+   "first": "2022-09-19"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Offices, Boards and Divisions",
+   "total": 160765,
+   "n": 1,
+   "first": "2023-03-30"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Customs and Border Protection",
+   "total": 117314,
+   "n": 1,
+   "first": "2024-09-30"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "U.S. Cyber Command",
+   "total": 116062,
+   "n": 2,
+   "first": "2020-09-10"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 96013,
+   "n": 1,
+   "first": "2025-11-13"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Defense Finance and Accounting Service",
+   "total": 80200,
+   "n": 1,
+   "first": "2023-10-01"
+  },
+  {
+   "agency": "Federal Mediation and Conciliation Service",
+   "sub": "Federal Mediation and Conciliation Service",
+   "total": 69960,
+   "n": 1,
+   "first": "2024-02-20"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 61955,
+   "n": 1,
+   "first": "2023-08-03"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Railroad Administration",
+   "total": 49694,
+   "n": 1,
+   "first": "2023-03-27"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 49363,
+   "n": 1,
+   "first": "2026-07-17"
+  },
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 36308,
+   "n": 2,
+   "first": "2025-03-03"
+  },
+  {
+   "agency": "Railroad Retirement Board",
+   "sub": "Railroad Retirement Board",
+   "total": 28010,
+   "n": 1,
+   "first": "2026-09-01"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Transit Administration",
+   "total": 18404,
+   "n": 1,
+   "first": "2025-09-19"
+  },
+  {
+   "agency": "Executive Office of the President",
+   "sub": "Executive Office of the President",
+   "total": 8242,
+   "n": 1,
+   "first": "2025-09-23"
+  }
+ ],
+ "1683": [
+  {
+   "agency": "Department of Justice",
+   "sub": "U.S. Marshals Service",
+   "total": 120000,
+   "n": 1,
+   "first": "2018-09-21"
+  }
+ ],
+ "1733": [
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Centers for Disease Control and Prevention",
+   "total": 1277244,
+   "n": 13,
+   "first": "2018-07-31"
+  },
+  {
+   "agency": "Smithsonian Institution",
+   "sub": "Smithsonian Institution",
+   "total": 1108530,
+   "n": 6,
+   "first": "2019-10-29"
+  },
+  {
+   "agency": "Department of the Interior",
+   "sub": "U.S. Fish and Wildlife Service",
+   "total": 450407,
+   "n": 2,
+   "first": "2012-09-21"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "National Institutes of Health",
+   "total": 289165,
+   "n": 4,
+   "first": "2019-10-31"
+  },
+  {
+   "agency": "Federal Trade Commission",
+   "sub": "Federal Trade Commission",
+   "total": 266652,
+   "n": 1,
+   "first": "2020-09-30"
+  },
+  {
+   "agency": "Peace Corps",
+   "sub": "Peace Corps",
+   "total": 173821,
+   "n": 1,
+   "first": "2022-06-06"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "U.S. Coast Guard",
+   "total": 157384,
+   "n": 1,
+   "first": "2024-09-09"
+  },
+  {
+   "agency": "National Gallery of Art",
+   "sub": "National Gallery of Art",
+   "total": 132195,
+   "n": 5,
+   "first": "2022-07-29"
+  },
+  {
+   "agency": "Department of Homeland Security",
+   "sub": "Office of Procurement Operations",
+   "total": 108441,
+   "n": 3,
+   "first": "2022-09-30"
+  },
+  {
+   "agency": "Executive Office of the President",
+   "sub": "Executive Office of the President",
+   "total": 87872,
+   "n": 4,
+   "first": "2017-06-01"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Office of the Assistant Secretary for Administration",
+   "total": 80400,
+   "n": 1,
+   "first": "2013-09-30"
+  },
+  {
+   "agency": "Department of Agriculture",
+   "sub": "Under Secretary for Farm and Foreign Agricultural Services",
+   "total": 79747,
+   "n": 2,
+   "first": "2021-07-28"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 25740,
+   "n": 4,
+   "first": "2014-09-30"
+  },
+  {
+   "agency": "Department of Veterans Affairs",
+   "sub": "Department of Veterans Affairs",
+   "total": 14850,
+   "n": 1,
+   "first": "2015-09-30"
+  },
+  {
+   "agency": "Department of Health and Human Services",
+   "sub": "Health Resources and Services Administration",
+   "total": 1380,
+   "n": 1,
+   "first": "2021-05-21"
+  },
+  {
+   "agency": "Federal Communications Commission",
+   "sub": "Federal Communications Commission",
+   "total": 708,
+   "n": 1,
+   "first": "2014-09-29"
+  }
+ ],
+ "1816": [
+  {
+   "agency": "Commodity Futures Trading Commission",
+   "sub": "Commodity Futures Trading Commission",
+   "total": 269000,
+   "n": 2,
+   "first": "2015-09-24"
+  }
+ ],
+ "1829": [
+  {
+   "agency": "Department of the Treasury",
+   "sub": "Office of the Comptroller of the Currency",
+   "total": 1237500,
+   "n": 1,
+   "first": "2017-10-01"
+  },
+  {
+   "agency": "Department of Transportation",
+   "sub": "Federal Aviation Administration",
+   "total": 1225000,
+   "n": 1,
+   "first": "2021-11-23"
+  },
+  {
+   "agency": "Department of Housing and Urban Development",
+   "sub": "Department of Housing and Urban Development",
+   "total": 1210796,
+   "n": 2,
+   "first": "2015-03-27"
+  },
+  {
+   "agency": "Department of Commerce",
+   "sub": "National Institute of Standards and Technology",
+   "total": 5000,
+   "n": 1,
+   "first": "2020-11-10"
+  }
+ ],
+ "1907": [
+  {
+   "agency": "Department of State",
+   "sub": "Department of State",
+   "total": 8393,
+   "n": 1,
+   "first": "2008-09-20"
+  },
+  {
+   "agency": "Department of Defense",
+   "sub": "Department of the Navy",
+   "total": 7744,
+   "n": 2,
+   "first": "2008-03-19"
+  },
+  {
+   "agency": "Department of Justice",
+   "sub": "Drug Enforcement Administration",
+   "total": 3011,
+   "n": 2,
+   "first": "2009-09-01"
+  },
+  {
+   "agency": "Federal Election Commission",
+   "sub": "Federal Election Commission",
+   "total": 1260,
+   "n": 1,
+   "first": "2008-02-08"
+  }
+ ]
+}

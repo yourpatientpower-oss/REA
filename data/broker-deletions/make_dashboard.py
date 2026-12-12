@@ -9,9 +9,11 @@ base, latest = snaps[0], snaps[-1]
 prev = {i: s for i, s in c.execute("select broker_id,status from snapshots where snapshot=?", (base,))}
 research = json.loads((d / "research.json").read_text())
 regd = {i: dict(dba=a, web=w, loc=", ".join(x for x in (ci, st, co) if x)) for i, a, w, ci, st, co in c.execute("select broker_id,dba,website,city,state,country from registry")}
+fcp = d / "federal_contracts.json"
+fc = json.loads(fcp.read_text()) if fcp.exists() else {}
 hist = {}
 for sn, i, st in c.execute("select snapshot,broker_id,status from snapshots order by snapshot"): hist.setdefault(i, []).append([sn, st])
-rows = [dict(id=i, name=n, status=s, date=dt, reg=i in reg, tags=tags.get(i, []), prev=prev.get(i, "New"), p=regd.get(i), h=hist.get(i, []), r=research.get(str(i)))
+rows = [dict(id=i, name=n, status=s, date=dt, reg=i in reg, tags=tags.get(i, []), prev=prev.get(i, "New"), p=regd.get(i), h=hist.get(i, []), r=research.get(str(i)), fc=fc.get(str(i)))
         for i, n, s, dt in c.execute("select broker_id,name,status,date_updated from brokers order by name")]
 removed = [n for i, n in c.execute("select broker_id,name from snapshots where snapshot=?", (base,)) if i not in {r["id"] for r in rows}]
 base_counts = dict(c.execute("select status,count(*) from snapshots where snapshot=? group by 1", (base,)).fetchall())
