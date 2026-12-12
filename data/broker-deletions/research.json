@@ -1,0 +1,530 @@
+{
+ "1683": {
+  "cat": "Location data",
+  "le": "reported",
+  "parent": "",
+  "who": "Sells 'Fog Reveal' location search to local, state and federal agencies.",
+  "how": "Buys location data harvested from smartphone apps.",
+  "note": "Reported contracts with at least 18 agencies; a 2018 US Marshals contract of $120,000. Searches reportedly need no warrant.",
+  "src": [
+   {
+    "t": "EFF, 2022: Inside Fog Data Science",
+    "u": "https://www.eff.org/deeplinks/2022/08/inside-fog-data-science-secretive-company-selling-mass-surveillance-local-police"
+   },
+   {
+    "t": "AP / PBS reporting, 2022",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting + advocacy"
+ },
+ "1382": {
+  "cat": "Location data",
+  "le": "reported",
+  "parent": "Gravy Analytics",
+  "who": "Sells location data to government customers; EFF lists IRS, DHS/ICE/CBP, DEA, FBI.",
+  "how": "Location data from smartphone apps.",
+  "note": "FTC order against Gravy Analytics/Venntel finalized Jan 2025 bars selling sensitive location data except for limited national-security/law-enforcement uses.",
+  "src": [
+   {
+    "t": "EFF, 2022: how the federal government buys our cell phone location data",
+    "u": null
+   },
+   {
+    "t": "FTC press release, Jan 2025",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting + regulator"
+ },
+ "1430": {
+  "cat": "Location data",
+  "le": "reported",
+  "parent": "",
+  "who": "Locate X product; reported buyers include CBP, ICE, Secret Service and Treasury.",
+  "how": "Location data from apps and real-time ad-bidding auctions.",
+  "note": "2024 search of abortion-clinic visits by a privacy researcher was reported.",
+  "src": [
+   {
+    "t": "The Intercept, 4 Nov 2021",
+    "u": null
+   },
+   {
+    "t": "EFF",
+    "u": null
+   },
+   {
+    "t": "404 Media",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting"
+ },
+ "1557": {
+  "cat": "Location data",
+  "le": "reported",
+  "parent": "",
+  "who": "Sells bulk device-level GPS data to governments, hedge funds, real-estate firms and advertisers.",
+  "how": "Data from thousands of apps and SDKs.",
+  "note": "Gave DC government a data feed in 2020.",
+  "src": [
+   {
+    "t": "EFF, Nov 2021",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting"
+ },
+ "1574": {
+  "cat": "Location data",
+  "le": "company denies",
+  "parent": "",
+  "who": "Location analytics for advertisers and researchers.",
+  "how": "SDK embedded in partner apps (company says users opt in).",
+  "note": "Company states it has no government or law-enforcement contracts. That is its own claim and was not independently confirmed.",
+  "src": [
+   {
+    "t": "Cuebiq privacy policy",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1095": {
+  "cat": "Location data",
+  "le": "reported",
+  "parent": "Formerly X-Mode Social",
+  "who": "Location data; had sold to US military contractors.",
+  "how": "App SDKs.",
+  "note": "FTC order, Jan 2024, bars selling sensitive location data.",
+  "src": [
+   {
+    "t": "FTC press release, Jan 2024",
+    "u": null
+   },
+   {
+    "t": "TechCrunch",
+    "u": null
+   }
+  ],
+  "claim": "regulator + reporting"
+ },
+ "1512": {
+  "cat": "Location data",
+  "le": "none found",
+  "parent": "",
+  "who": "Advertising and consumer-insight data.",
+  "how": "Data from apps and ad exchanges.",
+  "note": "FTC order, Dec 2024, bars selling sensitive location data (health facilities, places of worship, etc.).",
+  "src": [
+   {
+    "t": "FTC press release, Dec 2024",
+    "u": null
+   }
+  ],
+  "claim": "regulator"
+ },
+ "1364": {
+  "cat": "Location data",
+  "le": "none found",
+  "parent": "",
+  "who": "Location and foot-traffic analytics.",
+  "how": "Per its privacy statement, from partners such as app developers and aggregators.",
+  "note": "",
+  "src": [
+   {
+    "t": "Unacast privacy statement",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1129": {
+  "cat": "Location data",
+  "le": "none found",
+  "parent": "",
+  "who": "Location/places data for advertisers and developers.",
+  "how": "Movement SDK in apps plus its own consumer apps.",
+  "note": "",
+  "src": [
+   {
+    "t": "Foursquare documentation",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1071": {
+  "cat": "Face recognition",
+  "le": "reported",
+  "parent": "",
+  "who": "Face-search tool sold to police and federal agencies (FBI, ICE, CBP, ATF, Secret Service) and some private firms.",
+  "how": "Scraped billions of face images from public websites without permission.",
+  "note": "BuzzFeed reported use by 1,803 agencies.",
+  "src": [
+   {
+    "t": "BuzzFeed News",
+    "u": null
+   },
+   {
+    "t": "TechCrunch",
+    "u": null
+   },
+   {
+    "t": "EPIC",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting"
+ },
+ "1427": {
+  "cat": "Credit & identity",
+  "le": "reported",
+  "parent": "RELX",
+  "who": "Accurint and risk products for insurers, collections and government. 2021 ICE contract reported at roughly $16.8M-$22.1M.",
+  "how": "Public records plus commercial sources; also received driving data from General Motors.",
+  "note": "1.2M+ Accurint searches by ICE in Mar-Sep 2021. 2026 reports of a further ICE sole-source plan.",
+  "src": [
+   {
+    "t": "The Intercept",
+    "u": null
+   },
+   {
+    "t": "TechCrunch",
+    "u": null
+   },
+   {
+    "t": "biometricupdate.com, 2026",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting"
+ },
+ "1165": {
+  "cat": "Credit & identity",
+  "le": "none found",
+  "parent": "Parent of LexisNexis Risk Solutions",
+  "who": "Parent company of the LexisNexis group.",
+  "how": "See LexisNexis Risk Solutions.",
+  "note": "Parent of LexisNexis Risk Solutions, which has the reported ICE contracts; this entity itself was not separately researched.",
+  "src": [],
+  "claim": ""
+ },
+ "1112": {
+  "cat": "Credit & identity",
+  "le": "reported",
+  "parent": "Thomson Reuters",
+  "who": "CLEAR investigative database; over $46M in potential ICE contracts, renewed by sole source in 2026.",
+  "how": "Public records, utility and commercial data.",
+  "note": "Company FAQ disputes an immigration-tracking purpose.",
+  "src": [
+   {
+    "t": "NPR, 21 Apr 2026",
+    "u": null
+   },
+   {
+    "t": "LawNext, Apr 2026",
+    "u": null
+   },
+   {
+    "t": "Privacy International",
+    "u": null
+   }
+  ],
+  "claim": "independent reporting; company disputes"
+ },
+ "1454": {
+  "cat": "Surveillance tools",
+  "le": "reported",
+  "parent": "Owns Cobwebs / Webloc",
+  "who": "Customers reported to include ICE ($2.7M over 2 years), Texas DPS ($5.3M), US military and NYC district attorneys.",
+  "how": "Webloc: location data bought from ad ecosystem.",
+  "note": "Requires customer NDAs; sued to keep contracts secret.",
+  "src": [
+   {
+    "t": "Citizen Lab Webloc report",
+    "u": null
+   },
+   {
+    "t": "EFF",
+    "u": null
+   }
+  ],
+  "claim": "independent research"
+ },
+ "1316": {
+  "cat": "Credit & identity",
+  "le": "reported",
+  "parent": "TransUnion",
+  "who": "Credit bureau; TLOxp/TRADS investigative products marketed to law enforcement and investigators.",
+  "how": "Lenders and other data furnishers, public records.",
+  "note": "Advocacy groups say it has ICE/CBP contracts (advocacy claim).",
+  "src": [
+   {
+    "t": "transunion.com law-enforcement page",
+    "u": null
+   },
+   {
+    "t": "AFSC Investigate",
+    "u": null
+   }
+  ],
+  "claim": "company page + advocacy"
+ },
+ "1353": {
+  "cat": "Credit & identity",
+  "le": "reported",
+  "parent": "TransUnion",
+  "who": "Credit bureau; TLOxp/TRADS investigative products marketed to law enforcement and investigators.",
+  "how": "Lenders and other data furnishers, public records.",
+  "note": "Advocacy groups say it has ICE/CBP contracts (advocacy claim).",
+  "src": [
+   {
+    "t": "transunion.com law-enforcement page",
+    "u": null
+   },
+   {
+    "t": "AFSC Investigate",
+    "u": null
+   }
+  ],
+  "claim": "company page + advocacy"
+ },
+ "1408": {
+  "cat": "Credit & identity",
+  "le": "none found",
+  "parent": "TransUnion",
+  "who": "Credit bureau; TLOxp/TRADS investigative products marketed to law enforcement and investigators.",
+  "how": "Lenders and other data furnishers, public records.",
+  "note": "Advocacy groups say it has ICE/CBP contracts (advocacy claim).",
+  "src": [
+   {
+    "t": "transunion.com law-enforcement page",
+    "u": null
+   },
+   {
+    "t": "AFSC Investigate",
+    "u": null
+   }
+  ],
+  "claim": "company page + advocacy"
+ },
+ "1409": {
+  "cat": "Credit & identity",
+  "le": "none found",
+  "parent": "TransUnion",
+  "who": "Credit bureau; TLOxp/TRADS investigative products marketed to law enforcement and investigators.",
+  "how": "Lenders and other data furnishers, public records.",
+  "note": "Advocacy groups say it has ICE/CBP contracts (advocacy claim).",
+  "src": [
+   {
+    "t": "transunion.com law-enforcement page",
+    "u": null
+   },
+   {
+    "t": "AFSC Investigate",
+    "u": null
+   }
+  ],
+  "claim": "company page + advocacy"
+ },
+ "1381": {
+  "cat": "Credit & identity",
+  "le": "none found",
+  "parent": "Equifax",
+  "who": "The Work Number: employment/income verification; used by agencies for benefit eligibility.",
+  "how": "Employers and payroll providers.",
+  "note": "Equifax reports 25.5M verifications in 2024.",
+  "src": [
+   {
+    "t": "equifax.com",
+    "u": null
+   },
+   {
+    "t": "CFPB",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1424": {
+  "cat": "Credit & identity",
+  "le": "none found",
+  "parent": "Equifax",
+  "who": "Credit bureau.",
+  "how": "Lenders and other furnishers.",
+  "note": "",
+  "src": [],
+  "claim": ""
+ },
+ "1175": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Interpublic (marketing unit, bought 2018 for $2.3B)",
+  "who": "Audience and marketing data for brands.",
+  "how": "Commercial and public sources.",
+  "note": "Later Omnicom/IPG ownership not confirmed from a primary source.",
+  "src": [],
+  "claim": ""
+ },
+ "1026": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Publicis Groupe",
+  "who": "Marketing data and loyalty services.",
+  "how": "Commercial sources.",
+  "note": "Publicis bought it for $4.4B in 2019 from Alliance Data (now Bread Financial).",
+  "src": [],
+  "claim": ""
+ },
+ "1044": {
+  "cat": "TV & devices",
+  "le": "none found",
+  "parent": "",
+  "who": "Smart-TV viewing analytics for advertisers.",
+  "how": "Automatic content recognition on smart TVs.",
+  "note": "A complaint alleges viewing-data collection; allegation, not a finding.",
+  "src": [],
+  "claim": "allegation"
+ },
+ "1758": {
+  "cat": "TV & devices",
+  "le": "none found",
+  "parent": "VIZIO",
+  "who": "TV viewing data services.",
+  "how": "Smart-TV viewing data.",
+  "note": "2016-17 FTC/class-action precedent over selling viewing data.",
+  "src": [],
+  "claim": "regulator precedent"
+ },
+ "1330": {
+  "cat": "Automaker",
+  "le": "none found",
+  "parent": "",
+  "who": "Automaker; data sold to LexisNexis and Verisk.",
+  "how": "Connected-car driving and location data.",
+  "note": "FTC order finalized Jan 2026: 5-year ban on sharing location/driving data with consumer reporting agencies.",
+  "src": [
+   {
+    "t": "FTC order, Jan 2026",
+    "u": null
+   }
+  ],
+  "claim": "regulator"
+ },
+ "1137": {
+  "cat": "Sales & B2B contacts",
+  "le": "none found",
+  "parent": "",
+  "who": "B2B contact database sold to sales and recruiting teams.",
+  "how": "Public web crawling, contributory community (email-signature data), partners, 300+ human researchers.",
+  "note": "",
+  "src": [
+   {
+    "t": "ZoomInfo documentation",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1361": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "",
+  "who": "People-search site selling reports to the public.",
+  "how": "Mainly public records, plus commercial and social sources.",
+  "note": "Spokeo reportedly white-labels reports to other sites.",
+  "src": [
+   {
+    "t": "Experian explainer; removal guides (weaker, secondary sources)",
+    "u": null
+   }
+  ],
+  "claim": "secondary sources"
+ },
+ "1322": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "",
+  "who": "People-search site selling reports to the public.",
+  "how": "Mainly public records, plus commercial and social sources.",
+  "note": "",
+  "src": [
+   {
+    "t": "Experian explainer; removal guides (weaker, secondary sources)",
+    "u": null
+   }
+  ],
+  "claim": "secondary sources"
+ },
+ "1242": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "",
+  "who": "People-search site selling reports to the public.",
+  "how": "Mainly public records, plus commercial and social sources.",
+  "note": "",
+  "src": [
+   {
+    "t": "Experian explainer; removal guides (weaker, secondary sources)",
+    "u": null
+   }
+  ],
+  "claim": "secondary sources"
+ },
+ "1170": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "",
+  "who": "People-search site selling reports to the public.",
+  "how": "Mainly public records, plus commercial and social sources.",
+  "note": "",
+  "src": [
+   {
+    "t": "Experian explainer; removal guides (weaker, secondary sources)",
+    "u": null
+   }
+  ],
+  "claim": "secondary sources"
+ },
+ "1243": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "",
+  "who": "People-search site selling reports to the public.",
+  "how": "Mainly public records, plus commercial and social sources.",
+  "note": "",
+  "src": [
+   {
+    "t": "Experian explainer; removal guides (weaker, secondary sources)",
+    "u": null
+   }
+  ],
+  "claim": "secondary sources"
+ },
+ "1241": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "",
+  "who": "People-search site selling reports to the public.",
+  "how": "Mainly public records, plus commercial and social sources.",
+  "note": "",
+  "src": [
+   {
+    "t": "Experian explainer; removal guides (weaker, secondary sources)",
+    "u": null
+   }
+  ],
+  "claim": "secondary sources"
+ },
+ "1308": {
+  "cat": "Unclassified",
+  "le": "none found",
+  "parent": "",
+  "who": "Mobile audience data.",
+  "how": "Little found.",
+  "note": "Not researched beyond a basic search.",
+  "src": [],
+  "claim": ""
+ }
+}

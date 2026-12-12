@@ -57,6 +57,13 @@ tr:last-child td{border-bottom:0}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .count{color:var(--muted);font-size:13px;margin:8px 0 0}
 .note{color:var(--muted);font-size:12px}
+.nm{all:unset;cursor:pointer;color:var(--accent)}.nm:hover{text-decoration:underline}.nm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+dialog{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;max-width:640px;width:calc(100% - 32px);padding:20px;max-height:85vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 4px;font-size:20px}dialog dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:14px 0}dialog dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}dialog dd{margin:0}
+.le{display:inline-block;font-size:11px;border-radius:4px;padding:0 6px;border:1px solid var(--pending);color:var(--pending)}
+.gcard{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 14px;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.gcard{grid-template-columns:1fr}dialog dl{grid-template-columns:1fr}}
 </style>
 <main>
   <header>
@@ -82,6 +89,11 @@ tr:last-child td{border-bottom:0}
     <div id="themes"></div>
     <p class="note">Registry flags (minors, geolocation, reproductive health, regulated sectors, headquarters) are what brokers answered yes or no to. Identity, contact, financial and similar tags are inferred from brokers' optional free-text comments, so a missing tag does not mean the data is not collected.</p>
   </section>
+  <section class="panel" aria-label="Researched profiles"><h2>Researched profiles</h2>
+    <p class="note" style="margin:0 0 12px"><span id="nres" class="mono"></span> brokers have a researched profile (who they sell to, how they collect, parent company). Sources are mostly 2020-2026 press, regulator and advocacy reports, so contracts may have changed. A "government link reported" label means a news, regulator or advocacy source said so; it is not proof of a current contract. Company statements are labeled as company claims. Click a name for the full profile.</p>
+    <div class="controls"><span id="gchips" style="display:contents"></span></div>
+    <div id="groups"></div>
+  </section>
   <section aria-label="Broker register"><h2>Broker register</h2>
     <div class="controls">
       <input type="search" id="q" placeholder="Search broker name" aria-label="Search broker name">
@@ -94,6 +106,7 @@ tr:last-child td{border-bottom:0}
     <p class="count" id="count"></p>
   </section>
 </main>
+<dialog id="dlg" aria-label="Broker profile"></dialog>
 <script>
 const DATA=/*DATA*/[];
 const META=/*META*/{};
@@ -125,7 +138,7 @@ function render(){
   const q=$("q").value.trim().toLowerCase();
   let r=DATA.filter(d=>(!filter||d.status===filter)&&(!tagf||d.tags.some(x=>x[0]===tagf))&&(!chgOnly||d.prev!==d.status)&&(!q||d.name.toLowerCase().includes(q)));
   r.sort((a,b)=>{const x=a[sort.k]??"",y=b[sort.k]??"";return (x>y?1:x<y?-1:0)*sort.dir});
-  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name">${d.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td><td>${d.prev==="New"?`<span class="tag">New broker</span>`:d.prev===d.status?`<span class="note">no change</span>`:`<span class="note">${d.prev} →</span> <b>${d.status}</b>`}</td><td class="tags">${d.reg?(d.tags.map(x=>`<span class="tag">${x[0]}</span>`).join("")||'<span class="note">none reported</span>'):'<span class="note">not in registry file</span>'}</td></tr>`).join("");
+  $("rows").innerHTML=r.slice(0,300).map(d=>`<tr><td class="name"><button class="nm" data-p="${d.id}">${esc(d.name)}</button>${d.r?` <span class="tag">researched</span>`:""}</td><td><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span></td><td class="num">${d.date||"—"}</td><td class="num">${d.id}</td><td>${d.prev==="New"?`<span class="tag">New broker</span>`:d.prev===d.status?`<span class="note">no change</span>`:`<span class="note">${d.prev} →</span> <b>${d.status}</b>`}</td><td class="tags">${d.reg?(d.tags.map(x=>`<span class="tag">${x[0]}</span>`).join("")||'<span class="note">none reported</span>'):'<span class="note">not in registry file</span>'}</td></tr>`).join("");
   document.querySelectorAll(".trow").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.t===tagf)));
   $("count").textContent=(tagf?`Tag: ${tagf}. `:"")+`Showing ${Math.min(r.length,300)} of ${r.length} matching brokers`+(r.length>300?" (narrow the search to see the rest)":"");
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String((c.dataset.f||null)===filter)));
@@ -145,6 +158,25 @@ $("moves").innerHTML=`<div class="tablewrap"><table style="min-width:420px"><the
 const nb=DATA.filter(d=>d.prev==="New");
 $("newb").innerHTML=`<b>${nb.length} new brokers</b> since ${META.base}: `+nb.map(d=>d.name+" ("+d.status+")").join("; ")+`.`+(META.removed.length?` <b>Removed from the list:</b> ${META.removed.join(", ")}`:"");
 $("chg").addEventListener("click",()=>{chgOnly=!chgOnly;$("chg").setAttribute("aria-pressed",String(chgOnly));$("chg").textContent=chgOnly?"Showing only changed brokers. Click to show all":"Show only changed brokers in the register";render()});
+const esc=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const link=x=>x.u&&/^https:\/\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t);
+const LE={"reported":"Government link reported","company denies":"Company denies government link","none found":"No government link found"};
+function profile(id){const d=DATA.find(x=>x.id==id);if(!d)return;const r=d.r,p=d.p;
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
+  $("dlg").innerHTML=`<h3>${esc(d.name)}</h3><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span>
+  <dl>${row("Also known as",p&&esc(p.dba))}${row("Website",p&&p.web&&/^https?:\/\//.test(p.web)?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web)}</a>`:"")}${row("Location",p&&esc(p.loc))}
+  ${row("Status history",d.h.map(([s,t])=>`${s}: ${t}`).map(esc).join("<br>"))}
+  ${r?row("Category",esc(r.cat))+row("Who they work for",esc(r.who))+row("How they get data",esc(r.how))+row("Government link",`<span class="le">${LE[r.le]||esc(r.le)}</span>`)+row("Parent / owner",esc(r.parent))+row("Notes",esc(r.note))+row("Basis",esc(r.claim))+row("Sources",r.src.map(link).join("<br>")):row("Research","Not yet researched. Registry details only.")}
+  ${d.tags.length?row("Reported tags",d.tags.map(x=>`<span class="tag">${esc(x[0])}</span>`).join("")):""}</dl>
+  <button class="chip" onclick="$('dlg').close()">Close</button>`;$("dlg").showModal();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)profile(b.dataset.p);});
+const RES=DATA.filter(d=>d.r);$("nres").textContent=RES.length;
+let gf=null;
+function groups(){const g={};RES.filter(d=>!gf||(gf==="le"?d.r.le==="reported":d.r.cat===gf)).forEach(d=>(g[d.r.cat]??=[]).push(d));
+  $("groups").innerHTML=Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<div class="gcard"><div><b>${esc(c)}</b><div class="note">${a.length} broker${a.length>1?"s":""}</div></div><div>${a.map(d=>`<div style="margin:2px 0"><button class="nm" data-p="${d.id}">${esc(d.name)}</button> <i class="dot" style="background:${col(d.status)};display:inline-block" title="${d.status}"></i> ${d.r.le==="reported"?'<span class="le">gov link reported</span>':""}</div>`).join("")}</div></div>`).join("");
+  $("gchips").innerHTML=[["","All"],["le","Government link reported"],...[...new Set(RES.map(d=>d.r.cat))].sort().map(c=>[c,c])].map(([v,l])=>`<button class="chip" data-g="${esc(v)}" aria-pressed="${(gf||"")===v}">${esc(l)}</button>`).join("");}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){gf=b.dataset.g||null;groups();}});
+groups();
 $("q").addEventListener("input",render);
 render();
 </script>
