@@ -526,5 +526,611 @@
   "note": "Not researched beyond a basic search.",
   "src": [],
   "claim": ""
+ },
+ "1261": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Unclear",
+  "who": "Marketing data and list services (CONSUMERPLUS, BIZPLUS, ACCULEADS) for marketers and resellers.",
+  "how": "Combines multiple consumer and business marketing data sources (per its trademark descriptions).",
+  "note": "Based in Fort Myers, FL. One source says it is now known as Deep Sync; not confirmed. No government customer found.",
+  "src": [
+   {
+    "t": "California AG data broker registry",
+    "u": "https://oag.ca.gov/node/186476"
+   },
+   {
+    "t": "Justia trademark records",
+    "u": null
+   }
+  ],
+  "claim": "company descriptions; ownership unconfirmed"
+ },
+ "1119": {
+  "cat": "Retail & purchase data",
+  "le": "none found",
+  "parent": "Cardlytics (acquired 2021); later reported sale to PAR Technology",
+  "who": "Sells advertising and measurement to brands and retailers.",
+  "how": "Point-of-sale and SKU-level purchase data from retailers' systems; links in-store transactions to customer profiles.",
+  "note": "Cardlytics bought Bridg in May 2021 ($350M cash up front; SEC filings put total consideration at $578.9M). A separate article reports PAR Technology agreeing to buy Bridg; the date was not confirmed. No government customer found.",
+  "src": [
+   {
+    "t": "Cardlytics press release, 2021",
+    "u": "https://cardlytics.gcs-web.com/node/9776"
+   },
+   {
+    "t": "Cardlytics SEC 8-K, 2021",
+    "u": "https://www.sec.gov/Archives/edgar/data/1666071/000119312521115479/d158999dex991.htm"
+   },
+   {
+    "t": "Yahoo Finance: PAR to buy Bridg",
+    "u": null
+   }
+  ],
+  "claim": "company filings + reporting; PAR deal unconfirmed"
+ },
+ "1457": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Reported: private-equity firm Novacap agreed to buy it from Lee Equity Partners (owner since 2013); closing not confirmed",
+  "who": "Advanced-TV advertising platform (Aperture) for targeting, planning and measurement.",
+  "how": "Data-driven TV ad tools; specific data sources not found.",
+  "note": "Sources conflict on founding year (2005 vs 2007). Linked to Cross MediaWorks rebrand. No government customer found.",
+  "src": [
+   {
+    "t": "AdExchanger: Cadent switches private equity owners",
+    "u": null
+   },
+   {
+    "t": "Craft.co",
+    "u": null
+   }
+  ],
+  "claim": "trade press"
+ },
+ "1571": {
+  "cat": "Political & advocacy data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Political campaigns, advocacy and corporate-reputation advertisers.",
+  "how": "Voter-file and demographic data from third-party providers, plus TV viewing data; licenses segments to D2 Media Sales and Tru Optik.",
+  "note": "Reported as a Republican-aligned data firm. Customers are campaigns and advertisers, not government agencies. No government-agency customer found.",
+  "src": [
+   {
+    "t": "Tru Optik release",
+    "u": "https://www.prweb.com/releases/tru_optik_and_deep_root_analytics_enter_agreement_to_enhance_audience_based_targeting_capabilities_within_tru_optiks_political_data_cloud/prweb17164730.htm"
+   },
+   {
+    "t": "PR Newswire: D2 Media Sales",
+    "u": null
+   }
+  ],
+  "claim": "company releases + trade press"
+ },
+ "1343": {
+  "cat": "Financial data",
+  "le": "none found",
+  "parent": "Deutsche Boerse Group (about 81%); Genstar Capital and management hold the rest",
+  "who": "Institutional investors and companies (governance research, ESG data, market intelligence).",
+  "how": "Proprietary research and acquired data businesses (oekom, Discovery Data).",
+  "note": "Deutsche Boerse says ISS operates at arm's length. No government customer found beyond financial regulators listed as users of ISS market data.",
+  "src": [
+   {
+    "t": "Deutsche Boerse acquisition release",
+    "u": null
+   },
+   {
+    "t": "Deutsche Boerse completion release",
+    "u": null
+   }
+  ],
+  "claim": "company releases"
+ },
+ "1587": {
+  "cat": "Financial data",
+  "le": "none found",
+  "parent": "Crisil Limited, majority owned by S&P Global (about 66-67%)",
+  "who": "Research and analytics for financial institutions (includes the former Greenwich Associates).",
+  "how": "Industry surveys and research.",
+  "note": "Greenwich Associates merged into Crisil Irevna US LLC on 1 Apr 2023.",
+  "src": [
+   {
+    "t": "Crisil: Greenwich acquisition release",
+    "u": null
+   },
+   {
+    "t": "S&P Global release, 19 Dec 2019",
+    "u": "https://press.spglobal.com/2019-12-19-CRISIL-to-acquire-Greenwich-Associates-LLC?asPDF=1"
+   }
+  ],
+  "claim": "company releases"
+ },
+ "1234": {
+  "cat": "Healthcare finance",
+  "le": "none found",
+  "parent": "FinThrive reported owned by Bregal Sagemount (acquired Dec 2021, one source); link to the TSG Holdco entity unverified",
+  "who": "Healthcare revenue-cycle software for hospitals and providers (registry website is finthrive.com).",
+  "how": "Not found.",
+  "note": "Treat the ownership chain as unconfirmed.",
+  "src": [
+   {
+    "t": "Mergr: FinThrive ownership",
+    "u": null
+   }
+  ],
+  "claim": "aggregator; unconfirmed"
+ },
+ "1230": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Mailing lists, sales leads and data enrichment for marketers.",
+  "how": "Not found.",
+  "note": "Customers described only generically. Do not confuse with US Data Corporation (separate firm).",
+  "src": [
+   {
+    "t": "ZoomInfo company profile",
+    "u": null
+   },
+   {
+    "t": "Business Wire profile",
+    "u": null
+   }
+  ],
+  "claim": "company/aggregator profiles"
+ },
+ "1907": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Haines & Company, Inc. (trademark owner); current ownership not confirmed",
+  "who": "Criss-Cross directory products (residential and business data).",
+  "how": "Directory compilation; sources not found.",
+  "note": "Salt Lake City, UT per a business directory.",
+  "src": [
+   {
+    "t": "Justia trademark records",
+    "u": null
+   }
+  ],
+  "claim": "trademark records"
+ },
+ "1595": {
+  "cat": "Healthcare data",
+  "le": "none found",
+  "parent": "H1 Inc., New York",
+  "who": "Pharma companies, health plans, hospitals, digital-health firms; company says government agencies too.",
+  "how": "Healthcare-provider data. Acquired Ribbon Health (Jan 2025), Veda and Defacto Health (2026).",
+  "note": "Customer claims are H1's own (85% of top-20 pharma; 9 of 10 top health plans). Company lists government agencies among customers; not independently checked.",
+  "src": [
+   {
+    "t": "Fierce Healthcare: H1 acquires Defacto Health",
+    "u": null
+   },
+   {
+    "t": "HLTH",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1745": {
+  "cat": "Sales software",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Companies using it to analyze their own sales calls.",
+  "how": "Records customers' sales conversations on their behalf.",
+  "note": "Searches found no sign it sells personal data to third parties; its pages describe sending data to customers' own systems. Check its privacy policy.",
+  "src": [
+   {
+    "t": "gong.io product pages",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1599": {
+  "cat": "Recruiting data",
+  "le": "none found",
+  "parent": "ZipStorm Inc. operates SeekOut (Bellevue, WA)",
+  "who": "Employers and recruiters (SeekOut talent search). Company says 750+ customers.",
+  "how": "Public profiles, GitHub, academic papers, patents, referrals; reported open-web scraping (competitor-written source).",
+  "note": "Customer names vary by source; treat as unverified.",
+  "src": [
+   {
+    "t": "SeekOut trial terms",
+    "u": "https://www.seekout.com/terms/trial/"
+   },
+   {
+    "t": "Greenhouse integration page",
+    "u": null
+   }
+  ],
+  "claim": "company terms + competitor review"
+ },
+ "1490": {
+  "cat": "Home services reviews",
+  "le": "none found",
+  "parent": "EverCommerce (sister company GuildQuality)",
+  "who": "Homeowners (ratings) and home-service companies (certification).",
+  "how": "Customer-satisfaction surveys and reviews; verifies state licensing and insurance.",
+  "note": "",
+  "src": [
+   {
+    "t": "Best Pick Reports: About us",
+    "u": "https://bestpickreports.com/content/about-us"
+   }
+  ],
+  "claim": "company statement"
+ },
+ "1492": {
+  "cat": "Lead generation",
+  "le": "none found",
+  "parent": "Not confirmed",
+  "who": "Home-improvement companies buying exclusive leads.",
+  "how": "Online lead generation.",
+  "note": "Profiles place it in Waltham, MA while the registry lists Denver. No link to Remodeling.com found.",
+  "src": [
+   {
+    "t": "Built In profile",
+    "u": null
+   },
+   {
+    "t": "CB Insights",
+    "u": null
+   }
+  ],
+  "claim": "aggregator profiles"
+ },
+ "1491": {
+  "cat": "Lead generation",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Home-services lead or review sites.",
+  "how": "Not found.",
+  "note": "Registry lists Atlanta/Denver addresses shared with sister listings; no ownership source found in searches.",
+  "src": [],
+  "claim": ""
+ },
+ "1493": {
+  "cat": "Lead generation",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Home-services lead or review sites.",
+  "how": "Not found.",
+  "note": "Registry lists Atlanta/Denver addresses shared with sister listings; no ownership source found in searches.",
+  "src": [],
+  "claim": ""
+ },
+ "1304": {
+  "cat": "Life-science sales data",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not confirmed.",
+  "how": "Not confirmed.",
+  "note": "Only press-release headlines about a 'Biointelli' sales-intelligence product were visible; not confirmed to be this registrant. Do not confuse with BioIntelliSense.",
+  "src": [],
+  "claim": ""
+ },
+ "1879": {
+  "cat": "Real estate data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Commercial real-estate brokers, investors and property owners.",
+  "how": "Parcel and transaction data (company claims all 50 states and 46M+ transactions); owner records.",
+  "note": "Mostly company marketing pages. No government customer found.",
+  "src": [
+   {
+    "t": "Crexi Intelligence pages",
+    "u": "https://www.crexi.com/intelligence/product-overview"
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1425": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Advertisers (audience targeting, programmatic buying).",
+  "how": "Says it works with 5,500+ websites and integrates with 40+ ad platforms.",
+  "note": "Founded 2010 per a marketplace listing.",
+  "src": [
+   {
+    "t": "IQM marketplace listing",
+    "u": null
+   },
+   {
+    "t": "CB Insights",
+    "u": null
+   }
+  ],
+  "claim": "company/marketplace listing"
+ },
+ "1558": {
+  "cat": "People search",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Consumers running dating-safety checks.",
+  "how": "Public records and criminal history; anonymous reviews.",
+  "note": "Do not confuse with DateDetectives.com (older, Intelius-linked).",
+  "src": [
+   {
+    "t": "App Store listing",
+    "u": "https://apps.apple.com/ca/app/date-detective/id6474905998"
+   },
+   {
+    "t": "Journal of Cyber Policy press release",
+    "u": null
+   }
+  ],
+  "claim": "company/promotional"
+ },
+ "1419": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Not confirmed",
+  "who": "Brands (commerce media / personalized offers).",
+  "how": "Not found.",
+  "note": "An aggregator profile says founded 2020 in San Francisco, $20M Series A led by Felicis (2022), previously Co-op Commerce. Unverified.",
+  "src": [
+   {
+    "t": "yespress.io profile",
+    "u": "https://yespress.io/disco.md"
+   }
+  ],
+  "claim": "aggregator; unverified"
+ },
+ "1225": {
+  "cat": "Lead generation",
+  "le": "none found",
+  "parent": "College Loan Corporation (Las Vegas) per Edvisors' team page",
+  "who": "Student-loan lenders and education advertisers.",
+  "how": "Online comparison and scholarship sites (ScholarshipPoints); lead generation sold per lead/click.",
+  "note": "Edvisors says it is not a lender.",
+  "src": [
+   {
+    "t": "Edvisors advertiser page",
+    "u": "https://edvisors.com/advertisers"
+   },
+   {
+    "t": "Edvisors team page",
+    "u": "https://edvisors.com/about/team"
+   }
+  ],
+  "claim": "company statement"
+ },
+ "1284": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Marketers buying lists of names, emails and phones.",
+  "how": "Resells data from vendors it sources from (per a third-party removal service).",
+  "note": "California registry lists East Orange, NJ; another source says New York.",
+  "src": [
+   {
+    "t": "California AG registration",
+    "u": "https://oag.ca.gov/data-broker/registration/191547"
+   },
+   {
+    "t": "DeleteMe opt-out guide",
+    "u": null
+   }
+  ],
+  "claim": "registry + secondary source"
+ },
+ "1450": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Direct-mail marketers.",
+  "how": "Data-driven models; list sources not found. A removal service claims it may sell data (unverified).",
+  "note": "Founded 2010, O'Fallon MO, per profiles.",
+  "src": [
+   {
+    "t": "LeadIQ profile",
+    "u": null
+   },
+   {
+    "t": "OffListMe",
+    "u": null
+   }
+  ],
+  "claim": "aggregator profiles"
+ },
+ "1953": {
+  "cat": "Business cards & lead capture",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Companies whose staff use digital business cards.",
+  "how": "Contacts captured by its users go to their CRM.",
+  "note": "Searches found no sign of selling data. Self-described SOC 2 Type II.",
+  "src": [
+   {
+    "t": "popl.co",
+    "u": null
+   },
+   {
+    "t": "App Store listing",
+    "u": null
+   }
+  ],
+  "claim": "company claim"
+ },
+ "1607": {
+  "cat": "Marketing & ad data",
+  "le": "none found",
+  "parent": "Not found",
+  "who": "Podcast advertisers.",
+  "how": "Formerly a podcast app; now an ad marketplace (per Gust).",
+  "note": "",
+  "src": [
+   {
+    "t": "Gust profile",
+    "u": null
+   },
+   {
+    "t": "Product Hunt",
+    "u": null
+   }
+  ],
+  "claim": "aggregator"
+ },
+ "1970": {
+  "cat": "Automotive data",
+  "le": "none found",
+  "parent": "Urban Science (acquired 2015)",
+  "who": "Car dealerships (lead scoring).",
+  "how": "Third-party leads scored with partner data from Polk and Dataium.",
+  "note": "",
+  "src": [
+   {
+    "t": "Auto Dealer Today, 2015",
+    "u": null
+   },
+   {
+    "t": "Channel Vantage",
+    "u": null
+   }
+  ],
+  "claim": "trade press"
+ },
+ "1509": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1941": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1975": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1334": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1435": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1957": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1560": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1850": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1963": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1184": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1917": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1976": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1082": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
+ },
+ "1676": {
+  "cat": "Unclassified",
+  "le": "unknown",
+  "parent": "Not found",
+  "who": "Not found.",
+  "how": "Not found.",
+  "note": "Web searches found no reliable public information about this registrant (a few shared a search with other brokers and returned nothing). Next step: its own site and state registry filings.",
+  "src": [],
+  "claim": ""
  }
 }

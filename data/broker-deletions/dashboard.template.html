@@ -160,7 +160,7 @@ $("newb").innerHTML=`<b>${nb.length} new brokers</b> since ${META.base}: `+nb.ma
 $("chg").addEventListener("click",()=>{chgOnly=!chgOnly;$("chg").setAttribute("aria-pressed",String(chgOnly));$("chg").textContent=chgOnly?"Showing only changed brokers. Click to show all":"Show only changed brokers in the register";render()});
 const esc=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const link=x=>x.u&&/^https:\/\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t);
-const LE={"reported":"Government link reported","company denies":"Company denies government link","none found":"No government link found"};
+const LE={"reported":"Government link reported","company denies":"Company denies government link","none found":"No government link found","unknown":"Not enough public information"};
 function profile(id){const d=DATA.find(x=>x.id==id);if(!d)return;const r=d.r,p=d.p;
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
   $("dlg").innerHTML=`<h3>${esc(d.name)}</h3><span class="pill"><i class="dot" style="background:${col(d.status)}"></i>${d.status}</span>
