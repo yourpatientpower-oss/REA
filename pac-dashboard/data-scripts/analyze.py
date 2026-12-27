@@ -1,7 +1,7 @@
 import json,csv,re,collections,datetime as dt
 det=json.load(open('api/detail_part.json')); act=json.load(open('api/activity.json'))
 ven=json.load(open('api/vendors.json')); don=json.load(open('api/donors.json'))
-rec=json.load(open('api/recips.json')); ie=json.load(open('api/ie.json'))
+rec=json.load(open('api/recips.json')); ie=json.load(open('api/ie_clean.json'))
 base={r['id']:r for r in csv.DictReader(open('pacs_fec.csv'))}
 def norm(s): return re.sub(r'[^A-Z0-9 ]','',re.sub(r'\b(INC|LLC|L L C|CORP|CO|THE|PLLC|LLP|LTD)\b','',(s or '').upper().replace('&',' AND '))).strip()
 def nm(s): return re.sub(r'\s+',' ',norm(s))

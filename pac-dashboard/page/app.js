@@ -9,7 +9,7 @@
       const sheet = pacs.filter((p) => !p.added);
       return [{total: pacs.length, active: pacs.filter((p) => p.status === 'Active').length, closed: pacs.filter((p) => p.status !== 'Active').length,
         raised: sum('raised'), spent: sum('spent'), ads: sum('ads'), adelson, adelsonCents: Math.round(100 * adelson / sum('raised')),
-        sheet: sheet.length, differs: sheet.filter((p) => p.status !== p.sheet_status).length, added: pacs.length - sheet.length}];
+        sheet: sheet.length, differs: sheet.filter((p) => p.sheet_status && p.status !== p.sheet_status).length, blank: sheet.filter((p) => !p.sheet_status).length, added: pacs.length - sheet.length}];
     }
   });
   dash.calc('cycles', {
@@ -117,7 +117,7 @@
   /* ---------- header and headline numbers ---------- */
   const fact = (name, field, f = String) => dash.draw(name, (e) => { const r = rowsOf('facts'); e.textContent = r ? f(r[0][field]) : '—'; });
   fact('k-total', 'total'); fact('f-amt', 'adelson', short); fact('f-cents', 'adelsonCents'); fact('k-raised', 'raised', short); fact('k-spent', 'spent', short); fact('k-ads', 'ads', short);
-  fact('k-active', 'active'); fact('k-closed', 'closed'); fact('s-listed', 'sheet'); fact('s-diff', 'differs'); fact('s-added', 'added');
+  fact('k-active', 'active'); fact('k-closed', 'closed'); fact('s-listed', 'sheet'); fact('s-diff', 'differs'); fact('s-added', 'added'); fact('s-blank', 'blank');
 
   dash.draw('hits', (box) => {
     const s = val('q').trim().toLowerCase(), pacs = rowsOf('pacs'); box.replaceChildren();
@@ -227,7 +227,7 @@
     if (waiting(box, 'year_totals', 'profiles', 'pacs')) return;
     const P = new Map(rowsOf('pacs').map((p) => [p.id, p])), Y = d3.group(rowsOf('year_totals'), (r) => r.id);
     const rows = rowsOf('profiles').filter((p) => !S.pattern || p.pattern === S.pattern).map((p) => ({...p, m: new Map((Y.get(p.id) || []).map((r) => [+r.cycle, +r.spent || 0]))})).sort((a, b) => (a.registered || '9').localeCompare(b.registered || '9'));
-    const a = d3.scaleLog().domain([1e3, 1e8]).range([.22, 1]).clamp(true);
+    const a = d3.scaleLog().domain([3e3, 2e7]).range([.18, 1]).clamp(true);
     list(box, 'heat-' + S.pattern, rows, (p) => { const hx = el('span', 'hx', ...CY.map((c) => { const i = el('i'), v = p.m.get(c) || 0; if (v > 0) { i.style.background = 'var(--out)'; i.style.opacity = a(v); } return i; }));
       return {id: p.id, title: p.name, right: pill(P.get(p.id)?.status === 'Active'), under: hx, more: () => { const ys = [...p.m].filter(([, v]) => v > 0); return [facts([['Pattern', PAT[p.pattern]?.[0]], ['Spent the most', ys.length ? (([c, v]) => `${full(v)} in ${cyc(c)}`)(d3.greatest(ys, (q) => q[1])) : 'Nothing reported']]), el('div', 'links', Object.assign(el('button', 'btn', 'See donors and payments'), {onclick: () => openPac(p.id)}))]; }}; });
   });
@@ -278,7 +278,7 @@
   dash.draw('p-cover', (e) => {
     const r = moneyRows(); if (!r) { e.textContent = ''; return; }
     const tot = d3.sum(years().filter(inCycle), (y) => +y[S.side === 'in' ? 'raised' : 'spent'] || 0), got = d3.sum(r, (x) => x.amount), w = S.cycle ? cyc(+S.cycle) : 'all years';
-    e.textContent = !r.length ? '' : `${val('mq') ? 'These matches' : 'The names below'} add up to ${full(got)}` + (tot >= got ? `, out of ${full(tot)} ${S.side === 'in' ? 'raised' : 'spent'} in ${w}.` : '.');
+    e.textContent = !r.length ? '' : `${val('mq') ? 'These matches' : 'The names below'} add up to ${full(got)}` + (tot >= got ? `, out of ${full(tot)} ${S.side === 'in' ? 'raised' : 'spent'} in ${w}.` + (got < tot / 2 ? ` The rest is spread across ${S.side === 'in' ? 'donors' : 'payments'} too small to make these lists.` : '') : S.side === 'out' ? '. That is more than the reported total because some ad buys appear twice: once as a prepayment to a company and once as the ad itself.' : '.');
   });
   dash.draw('p-money', (box) => {
     const inn = S.side === 'in'; if (waiting(box, inn ? 'money_in' : 'money_out')) return;
@@ -319,7 +319,7 @@
   $('#pt').forEach((root) => root.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pac]'), t = e.target.closest('[data-tab]'), s = e.target.closest('[data-seg]');
     if (p) openPac(p.dataset.pac);
-    else if (t) show(t.dataset.tab);
+    else if (t) { $('#q').forEach((i) => { i.value = ''; }); dash.draw('hits'); show(t.dataset.tab); }
     else if (e.target.closest('[data-back]')) show(S.back);
     else if (s) {
       const {seg: k, val: v} = s.dataset;

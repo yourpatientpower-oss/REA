@@ -13,7 +13,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:var(--fo
 .pt .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .pt .cin{color:var(--in)}.pt .cout{color:var(--out)}.pt .con{color:var(--on)}
 /* header */
-.pt .hero{position:relative;isolation:isolate;padding:104px 0 28px}
+.pt .hero{position:relative;z-index:5;isolation:isolate;padding:104px 0 28px}
 .pt .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,9,13,.05) 0,rgba(11,9,13,.55) 90px,rgba(11,9,13,.93) 165px,var(--ground) 230px),url("LEOPARD") center top/380px auto}
 .pt .hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 .pt .hero .what{margin-top:10px;max-width:60ch;color:#ddd6e0}
@@ -38,6 +38,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:var(--fo
 .pt .tabs button[aria-selected=true]{background:var(--mag-deep);color:#fff;box-shadow:0 0 18px rgba(255,61,166,.5)}
 /* layout */
 .pt .tab{padding-top:26px;display:grid;gap:22px}
+.pt section[id],.pt details[id]{scroll-margin-top:80px}
 .pt .card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:20px}
 .pt h2{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .pt h2+p{margin-top:5px;max-width:64ch}
@@ -62,6 +63,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:var(--fo
 .pt .key{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin-top:12px}
 .pt .key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
 .pt .chart{position:relative;min-height:260px;margin-top:10px}
+.pt #opened-chart .chart{min-height:0}
 .pt .chart svg{display:block;width:100%;overflow:visible}
 .pt .chart text{fill:var(--dim);font-size:12px;font-family:var(--font-anthropic-sans)}
 .pt .chart .g{cursor:pointer}
@@ -90,7 +92,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:var(--fo
 .pt .links{display:flex;flex-wrap:wrap;gap:8px}
 .pt .lk{border:0;background:none;padding:4px 0;min-height:32px;text-decoration:underline;text-decoration-color:var(--mag);text-underline-offset:4px;text-align:left}
 .pt .pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;font-weight:500}
-.pt .pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.pt .pill::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
 .pt .pill.on{color:var(--on)}.pt .pill.off{color:#aaa2b1}
 .pt .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--dim);font-size:14px}
 .pt .clue{border-radius:14px;background:#2a0b1d;padding:14px 18px;max-width:80ch}
@@ -118,7 +120,7 @@ color-scheme:dark;background:var(--ground);color:var(--ink);font-family:var(--fo
 .pt .pat .n{font-size:22px;font-weight:600;display:inline-block;margin-right:6px}
 .pt .pat small{display:block;color:var(--dim);font-size:14px;line-height:1.4;margin-top:2px}
 @media (max-width:760px){
-.pt .wrap{padding:0 16px}.pt .two,.pt .pat{grid-template-columns:1fr}
+.pt .wrap{padding:0 16px}.pt .two{grid-template-columns:1fr}.pt .pat{grid-template-columns:1fr 1fr}.pt .tools .dash-select{flex:1 1 100%}
 .pt .kpis{grid-template-columns:1fr 1fr;gap:10px}.pt .kpi{padding:12px 14px}.pt .kpi .n{font-size:25px;min-height:29px}
 .pt .card{padding:16px}.pt .hero{padding:84px 0 22px}.pt .hero::before{background-size:auto,300px auto}
 .pt .search input{font-size:16px;height:54px;padding:0 16px}

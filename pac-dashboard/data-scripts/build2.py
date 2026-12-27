@@ -85,7 +85,7 @@ for i in ids:
         for r in br:
             nm=org(r['recipient_name']) if ',' not in r['recipient_name'] or BIZ.search(r['recipient_name']) else flip(r['recipient_name'])
             cid=r.get('recipient_committee_id'); ln=r.get('line_number') or ''
-            kd='Candidate or committee' if cid or ln in('22','23') or r.get('entity_type') in('CCM','CAN','PAC','PTY','COM') else 'Business or person'
+            kd='Candidate or committee' if cid or ln in('22','23') or r.get('entity_type') in('CCM','CAN','PAC','PTY','COM') else 'Business, group or person'
             e=g.setdefault((nm.upper(),kd),{'recipient':nm,'kind':kd,'purpose':'','amount':0,'payments':0,'big':-1})
             a=r['disbursement_amount']; e['amount']+=a; e['payments']+=1
             if a>e['big']: e['big']=a; e['purpose']=t(r.get('disbursement_description')).capitalize()[:90]; e['filing']=https(r.get('pdf_url'))
