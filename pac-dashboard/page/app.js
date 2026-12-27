@@ -53,12 +53,14 @@
   const web = (url, text) => { if (!/^https:\/\//.test(url || '')) return null; const a = el('a', 'lk', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
   const pacLink = (id, name) => { const b = el('button', 'lk', name); b.dataset.pac = id; return b; };
   const pill = (active, text) => el('span', 'pill ' + (active ? 'on' : 'off'), text || (active ? 'Active' : 'Closed'));
+  const tr = (cells) => { const r = document.createElement('tr'); r.append(...cells.map((c) => { const d = document.createElement('td'); d.textContent = c; return d; })); return r; };
   const facts = (pairs) => { const d = el('dl'); for (const [k, v] of pairs) if (v) d.append(el('dt', '', k), el('dd', '', v)); return d; };
   const rowsOf = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   const waiting = (e, ...ids) => {
     const st = ids.map((i) => dash.data(i).status), bad = st.find((s) => s !== 'ok');
     if (!bad) return false;
-    e.replaceChildren(el('p', 'dim', bad === 'error' ? 'This part couldn’t load. Reload the page to try again.' : 'Loading…'));
+    if (bad === 'error') e.replaceChildren(el('p', 'dim', 'This part couldn’t load. Reload the page to try again.'));
+    else { const s = el('div', 'skel', ...[0, 1, 2, 3].map(() => el('i'))); s.setAttribute('role', 'status'); s.setAttribute('aria-label', 'Loading'); e.replaceChildren(s); }
     return true;
   };
 
@@ -82,7 +84,7 @@
     if (!rows.length) { box.append(el('p', 'dim', empty)); return; }
     if (foot) {
       const f = el('div', 'foot', `Showing ${shown.length} of ${rows.length}`);
-      if (rows.length > shown.length) { const b = el('button', 'btn ghost', 'Show more'); b.onclick = () => { limit[key] += step; list(box, key, rows, make, {step, empty, foot}); }; f.append(b); }
+      if (rows.length > shown.length) { const b = el('button', 'btn ghost', `Show ${Math.min(step, rows.length - shown.length)} more`); b.onclick = () => { limit[key] += step; list(box, key, rows, make, {step, empty, foot}); }; f.append(b); }
       box.append(f);
     }
   };
@@ -130,6 +132,11 @@
 
   /* ---------- overview ---------- */
   dash.draw('main-chart', (box) => { if (!waiting(box, 'cycles')) pairs(box, rowsOf('cycles'), {label: 'Money raised and spent by all PACs in each two-year election cycle'}); });
+  dash.draw('jump', (e) => {
+    const r = rowsOf('cycles'), a = r?.find((c) => +c.cycle === 2018), b = r?.find((c) => +c.cycle === 2020);
+    e.textContent = a && b ? `Money in jumped from ${short(a.raised)} in ${cyc(2018)} to ${short(b.raised)} in ${cyc(2020)}.` : '';
+  });
+  dash.draw('all-rows', (b) => b.replaceChildren(...[...(rowsOf('cycles') || [])].reverse().map((y) => tr([cyc(+y.cycle), full(y.raised), full(y.spent)]))));
   dash.draw('donors', (box) => {
     if (waiting(box, 'top_donors', 'pacs')) return;
     const names = new Map(rowsOf('pacs').map((p) => [p.id, p.name])), rows = rowsOf('top_donors').filter((r) => r.group === S.donors), max = +rows[0]?.amount || 1;
@@ -142,6 +149,9 @@
   const pacMore = (p, pr) => [
     facts([['FEC says', p.fec_status], ['Opened', day(p.opened)], ['Closed', day(p.closed_through)], ['Type', (p.committee_type || '').split(' - ')[0]], ['Treasurer', pr?.treasurer], ['Address', pr?.address], ['Parent group', pr?.connected_org], ['Candidate money', pr ? (pr.area_detail || 'None found') : ''], ['Biggest races', pr?.top_races]]),
     el('div', 'links', Object.assign(el('button', 'btn', 'See donors and payments'), {onclick: () => openPac(p.id)}), Object.assign(web(p.fec_url, 'FEC page') || el('span'), {className: 'btn ghost'}))];
+  const adsOnly = (id) => id.startsWith('C9');
+  const raisedCell = (id, v) => (v || !(adsOnly(id) || v === 0) ? mark(el('span', 'v num cin', short(v)), 'pacTotals', 'raised', {id}) : el('span', 's', 'Not reported'));
+  const activeText = (id, q) => (isDormant(q) ? (adsOnly(id) ? 'Active, no recent ads reported' : 'Active, but dormant') : 'Active');
   const isDormant = (pr) => pr?.pattern === 'Dormant';
   dash.draw('bigpacs', (box) => {
     if (waiting(box, 'pacTotals', 'pacs')) return;
@@ -163,7 +173,7 @@
     const by = {raised: (a, b) => T.get(b.id).raised - T.get(a.id).raised, name: (a, b) => a.name.localeCompare(b.name), new: (a, b) => (b.opened || '').localeCompare(a.opened || ''), old: (a, b) => (a.opened || '9').localeCompare(b.opened || '9'), closed: (a, b) => (b.closed_through || '').localeCompare(a.closed_through || '')};
     rows.sort(by[so] || by.raised);
     list(box, 'paclist', rows, (p) => { const q = pr.get(p.id), on = p.status === 'Active', y = (v) => (v || '').slice(0, 4);
-      return {id: p.id, title: p.name, sub: el('span', '', pill(on, on ? (isDormant(q) ? 'Active, but dormant' : 'Active') : 'Closed ' + day(p.closed_through)), y(p.opened) ? ` · opened ${y(p.opened)}` : ''), right: mark(el('span', 'v num cin', short(T.get(p.id).raised)), 'pacTotals', 'raised', {id: p.id}), more: () => pacMore(p, q)}; });
+      return {id: p.id, title: p.name, sub: el('span', '', pill(on, on ? activeText(p.id, q) : 'Closed ' + day(p.closed_through)), y(p.opened) ? ` · opened ${y(p.opened)}` : ''), right: raisedCell(p.id, T.get(p.id).raised), more: () => pacMore(p, q)}; });
   });
 
   /* ---------- connections ---------- */
@@ -185,8 +195,8 @@
   const conn = (l, names, showKind) => {
     const ids = l.ids.split(' '), money = l.kind === ORDER[0], date = /together/.test(l.kind);
     const [a, z] = date ? l.value.split(' to ') : [];
-    return {id: l.key, title: money ? `${names.get(ids[0])} → ${names.get(ids[1])}` : date ? (a === z ? day(a) : `${day(a)} to ${day(z)}`) : l.value,
-      sub: (showKind ? KIND[l.kind][0] + ' · ' : '') + (money ? 'gift from one PAC to another' : `${ids.length} PACs`), right: +l.amount ? mark(el('span', 'v num ' + (l.kind === 'Shared vendor' ? 'cout' : 'cin'), short(l.amount)), 'links', 'amount', {key: l.key}) : null,
+    return {id: l.key, title: money ? `${names.get(ids[0])} gave to ${names.get(ids[1])}` : date ? (a === z ? day(a) : `${day(a)} to ${day(z)}`) : l.value,
+      sub: (showKind ? KIND[l.kind][0] + (money ? '' : ' · ') : '') + (money ? '' : `${ids.length} PACs`), right: +l.amount ? mark(el('span', 'v num ' + (l.kind === 'Shared vendor' ? 'cout' : 'cin'), short(l.amount)), 'links', 'amount', {key: l.key}) : null,
       more: () => [el('div', 'links', ...ids.map((i) => { const b = pacLink(i, names.get(i) || i); b.style.marginRight = '14px'; return b; }))]};
   };
   const names = () => new Map((rowsOf('pacs') || []).map((p) => [p.id, p.name]));
@@ -256,17 +266,18 @@
     const d = el('details', 'fold', el('summary', '', 'Who runs it and where it spends')); d.style.marginTop = '14px';
     d.append(facts([['FEC says', p.fec_status], ['Type', (p.committee_type || '').split(' - ')[0]], ['Treasurer', q?.treasurer], ['Keeps the records', q?.custodian], ['Address', q?.address], ['Parent group', q?.connected_org], ['Candidate money', q?.area_detail], ['Biggest races', q?.top_races], ['Pattern', PAT[q?.pattern]?.join(': ')], ['FEC ID', p.id]]));
     const l = web(p.fec_url, 'FEC page'); if (l) d.append(l);
-    box.append(h, el('p', 'dim', pill(p.status === 'Active', p.status === 'Active' && isDormant(q) ? 'Active, but dormant' : ''), ` · Opened ${day(p.opened) || 'date not on file'}`, p.closed_through ? ` · Closed ${day(p.closed_through)}` : ''), d);
+    box.append(h, el('p', 'dim', pill(p.status === 'Active', p.status === 'Active' ? activeText(p.id, q) : ''), ` · Opened ${day(p.opened) || 'date not on file'}`, p.closed_through ? ` · Closed ${day(p.closed_through)}` : ''), d);
   });
   dash.draw('p-kpis', (box) => {
     if (waiting(box, 'year_totals')) return;
     const y = years().filter(inCycle), sum = (f) => d3.sum(y, (r) => +r[f] || 0), when = S.cycle ? `in ${cyc(+S.cycle)}` : 'in all years';
+    if (!years().length) { box.replaceChildren(el('p', 'clue none', adsOnly(S.pac) ? 'This group isn’t registered as a PAC, so it doesn’t have to tell the FEC what it raises or who gave. It only reports ads it buys, and the FEC has none on file for it.' : 'The FEC has no financial reports on file for this PAC.')); return; }
+    if (adsOnly(S.pac)) { box.replaceChildren(el('div', 'kpi', el('span', 'n cout', short(sum('ads'))), el('span', 'l', 'spent on ads ' + when)), el('p', 'clue wide', 'This group isn’t registered as a PAC, so it doesn’t have to tell the FEC what it raises or who gave. It only reports ads it buys.')); return; }
     const k = (n, l, c) => el('div', 'kpi', el('span', 'n ' + c, n), el('span', 'l', l));
     box.replaceChildren(k(short(sum('raised')), 'raised ' + when, 'cin'), k(short(sum('spent')), 'spent ' + when, 'cout'), k(short(sum('ads')), 'of that on ads for or against candidates', 'cout'), k(y.length ? short(y[y.length - 1].cash_end) : '$0', S.cycle ? 'left at the end of the cycle' : 'left at last report', ''));
   });
   dash.draw('p-cycles', (s) => { s.replaceChildren(new Option('All years', ''), ...years().reverse().map((y) => new Option(cyc(+y.cycle), y.cycle))); s.value = S.cycle; });
   dash.draw('p-chart', (box) => { if (!waiting(box, 'year_totals')) pairs(box, years(), {pick: S.cycle, onPick: (c) => { S.cycle = S.cycle === c ? '' : c; redraw(PD); }, label: 'Money raised and spent by this PAC in each two-year election cycle'}); });
-  const tr = (cells) => { const r = document.createElement('tr'); r.append(...cells.map((c) => { const d = document.createElement('td'); d.textContent = c; return d; })); return r; };
   dash.draw('p-rows', (b) => b.replaceChildren(...years().reverse().map((y) => tr([cyc(+y.cycle), full(y.raised), full(y.spent), full(y.ads)]))));
   dash.draw('p-foot', (b) => { const y = years(), s = (f) => full(d3.sum(y, (r) => +r[f] || 0)); b.replaceChildren(tr(['All years', s('raised'), s('spent'), s('ads')])); });
   const moneyRows = () => {
@@ -306,27 +317,41 @@
     if (tab !== 'pac') S.back = tab;
     S.tab = tab;
     $('#pt .tab').forEach((s) => { s.hidden = s.id !== tab; });
-    $('#pt [data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    $('#pt [data-tab]').forEach((b) => {
+      const sel = b.dataset.tab === (tab === 'pac' ? 'pacs' : tab), w = b.parentElement;
+      b.setAttribute('aria-selected', sel); b.tabIndex = sel ? 0 : -1;
+      if (sel) w.scrollLeft = b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2;
+    });
     $('#hero').forEach((h) => h.classList.toggle('mini', tab !== 'overview'));
     dash.setLink(tab === 'pac' ? 'pac-' + S.pac : tab);
   };
   const press = (k, v) => $(`#pt [data-seg="${k}"]`).forEach((x) => x.setAttribute('aria-pressed', x.dataset.val === v));
   const side = (v) => { S.side = v; press('side', v); $('#side-in').forEach((e) => { e.hidden = v !== 'in'; }); $('#side-out').forEach((e) => { e.hidden = v !== 'out'; }); };
+  const toTop = (id) => { const go = () => document.getElementById(id)?.scrollIntoView({block: 'start'}); go(); requestAnimationFrame(() => requestAnimationFrame(go)); };
   const openPac = (id) => {
     S.pac = id; S.cycle = ''; side('in'); $('#q, #mq').forEach((i) => { i.value = ''; });
-    show('pac'); redraw(['hits', ...PD]); window.scrollTo(0, 0);
+    show('pac'); redraw(['hits', ...PD]); toTop('pac');
   };
   $('#pt').forEach((root) => root.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pac]'), t = e.target.closest('[data-tab]'), s = e.target.closest('[data-seg]');
     if (p) openPac(p.dataset.pac);
-    else if (t) { $('#q').forEach((i) => { i.value = ''; }); dash.draw('hits'); show(t.dataset.tab); }
-    else if (e.target.closest('[data-back]')) show(S.back);
+    else if (t) { const low = $('#hero')[0].getBoundingClientRect().bottom < $('#pt .tabs')[0].getBoundingClientRect().top - 1; $('#q').forEach((i) => { i.value = ''; }); dash.draw('hits'); show(t.dataset.tab); if (low) toTop(t.dataset.tab); }
+    else if (e.target.closest('[data-back]')) { show(S.back); toTop(S.back); }
     else if (s) {
       const {seg: k, val: v} = s.dataset;
       if (k === 'side') { side(v); $('#mq').forEach((i) => { i.value = ''; }); redraw(['p-cover', 'p-money']); } else { S[k] = v; press(k, v); dash.draw(k === 'donors' ? 'donors' : 'missing-rows'); }
     }
   }));
   const on = (sel, ev, fn) => $(sel).forEach((e) => e.addEventListener(ev, fn));
+  on('#pt [role=tablist]', 'keydown', (e) => {
+    const t = $('#pt [data-tab]'), i = t.indexOf(e.target), n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: t.length - 1}[e.key];
+    if (i < 0 || n === undefined) return;
+    e.preventDefault(); const b = t[(n + t.length) % t.length]; b.focus(); b.click();
+  });
+  on('#search', 'keydown', (e) => {
+    const h = [...$('#q'), ...$('#pt .hits [data-pac]')], i = h.indexOf(e.target), n = {ArrowDown: i + 1, ArrowUp: i - 1}[e.key];
+    if (n !== undefined && h[n]) { e.preventDefault(); h[n].focus(); }
+  });
   on('#q', 'input', () => dash.draw('hits'));
   on('#q', 'keydown', (e) => { if (e.key === 'Enter') $('#pt .hits [data-pac]')[0]?.click(); if (e.key === 'Escape') { e.target.value = ''; dash.draw('hits'); } });
   on('#pq', 'input', () => dash.draw('paclist')); on('#pst, #par, #pso', 'change', () => dash.draw('paclist'));

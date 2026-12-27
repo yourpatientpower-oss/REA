@@ -1,7 +1,7 @@
 <div class="pt" id="pt">
 <header class="hero" id="hero"><div class="wrap">
-  <h1>Follow the PAC money</h1>
-  <p class="what">A PAC is a group that raises money to help elect or defeat candidates. This page tracks <span data-draw="k-total" data-source="facts" data-field="total" data-row="0">—</span> of them, using their own reports to the Federal Election Commission (FEC): who gives, who gets paid, and how the groups connect.</p>
+  <div class="intro"><h1>Follow the PAC money</h1>
+  <p class="what">A PAC is a group that raises money to help elect or defeat candidates. This page tracks <span data-draw="k-total" data-source="facts" data-field="total" data-row="0">—</span> of them, using their own reports to the Federal Election Commission (FEC): who gives, who gets paid, and how the groups connect.</p></div>
   <p class="find" id="finding">One couple, Miriam and Sheldon Adelson, gave <b data-draw="f-amt" data-source="facts" data-field="adelson" data-row="0">—</b>. That is about <b><span data-draw="f-cents" data-source="facts" data-field="adelsonCents" data-row="0">—</span> cents of every dollar</b> these PACs have reported raising.</p>
   <div class="search" id="search"><input id="q" type="search" autocomplete="off" placeholder="Search for a PAC by name" aria-label="Search for a PAC by name"><div class="hits" data-draw="hits" data-source="pacs"></div></div>
 </div></header>
@@ -19,15 +19,18 @@
 <section class="tab" id="overview">
   <div class="kpis" id="key-numbers">
     <div class="kpi" id="kpi-raised" data-embeddable><span class="n cin" data-draw="k-raised" data-source="facts" data-field="raised" data-row="0">—</span><span class="l">raised since 1979</span></div>
-    <div class="kpi" id="kpi-spent" data-embeddable><span class="n cout" data-draw="k-spent" data-source="facts" data-field="spent" data-row="0">—</span><span class="l">spent since 1979</span></div>
+    <div class="kpi" id="kpi-spent" data-embeddable><span class="n cout" data-draw="k-spent" data-source="facts" data-field="spent" data-row="0">—</span><span class="l">spent in the same years</span></div>
     <div class="kpi" id="kpi-ads" data-embeddable><span class="n cout" data-draw="k-ads" data-source="facts" data-field="ads" data-row="0">—</span><span class="l">of that spent on ads and outreach for or against candidates</span></div>
     <div class="kpi" id="kpi-active" data-embeddable><span class="n con" data-draw="k-active" data-source="facts" data-field="active" data-row="0">—</span><span class="l">PACs still active. The other <span data-draw="k-closed" data-source="facts" data-field="closed" data-row="0">—</span> have closed.</span></div>
   </div>
   <section class="card" id="money-chart" data-embeddable>
     <h2>Money in and money out, by election</h2>
-    <p class="dim">Each pair of bars covers the two years leading up to an election. Point at or tap a pair for the exact amounts.</p>
+    <p class="dim"><span data-draw="jump" data-source="cycles"></span> Each pair of bars covers the two years leading up to an election. Point at or tap a pair for exact amounts.</p>
     <div class="key"><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Money out</span></div>
     <div class="chart" data-draw="main-chart" data-source="cycles"></div>
+    <details class="fold" id="all-totals"><summary>Exact totals for every cycle</summary>
+      <div class="scroll"><table data-source="cycles" data-row-key="cycle"><thead><tr><th data-field="cycle">Cycle</th><th data-field="raised">Raised</th><th data-field="spent">Spent</th></tr></thead><tbody data-draw="all-rows"></tbody></table></div>
+    </details>
   </section>
   <div class="two">
     <section class="card" id="top-donors" data-embeddable>
@@ -115,7 +118,7 @@
 </section>
 
 <section class="tab" id="pac" hidden>
-  <div><button class="btn ghost" data-back>← Back</button></div>
+  <div><button class="btn ghost" data-back><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5"/></svg>Back</button></div>
   <div data-draw="p-head" data-source="pacs"></div>
   <div class="kpis" data-draw="p-kpis" data-source="year_totals"></div>
   <section class="card" id="pac-years">
@@ -124,8 +127,8 @@
     <div class="tools" style="margin-top:12px"><select class="dash-select" id="py" aria-label="Election cycle" data-draw="p-cycles" data-source="year_totals"></select></div>
     <div class="key"><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Money out</span></div>
     <div class="chart" data-draw="p-chart" data-source="year_totals"></div>
-    <details class="fold" id="pac-totals" style="margin-top:14px"><summary>Exact totals for every cycle</summary>
-      <div style="overflow-x:auto"><table data-source="year_totals"><thead><tr><th>Cycle</th><th>Raised</th><th>Spent</th><th>Ads</th></tr></thead><tbody data-draw="p-rows"></tbody><tfoot data-draw="p-foot"></tfoot></table></div>
+    <details class="fold" id="pac-totals"><summary>Exact totals for every cycle</summary>
+      <div class="scroll"><table data-source="year_totals"><thead><tr><th>Cycle</th><th>Raised</th><th>Spent</th><th>Ads</th></tr></thead><tbody data-draw="p-rows"></tbody><tfoot data-draw="p-foot"></tfoot></table></div>
     </details>
   </section>
   <section class="card" id="pac-money">
