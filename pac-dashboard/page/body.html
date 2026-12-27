@@ -1,0 +1,162 @@
+<div class="pt" id="pt">
+<header class="hero" id="hero"><div class="wrap">
+  <h1>Follow the PAC money</h1>
+  <p class="what">A PAC is a group that raises money to help elect or defeat candidates. This page tracks <span data-draw="k-total" data-source="facts" data-field="total" data-row="0">—</span> of them, using their own reports to the Federal Election Commission (FEC): who gives, who gets paid, and how the groups connect.</p>
+  <p class="find" id="finding">One couple, Miriam and Sheldon Adelson, gave <b data-draw="f-amt" data-source="facts" data-field="adelson" data-row="0">—</b>. That is about <b><span data-draw="f-cents" data-source="facts" data-field="adelsonCents" data-row="0">—</span> cents of every dollar</b> these PACs have reported raising.</p>
+  <div class="search" id="search"><input id="q" type="search" autocomplete="off" placeholder="Search for a PAC by name" aria-label="Search for a PAC by name"><div class="hits" data-draw="hits" data-source="pacs"></div></div>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-tab="pacs" aria-selected="false">All PACs</button>
+  <button role="tab" data-tab="connections" aria-selected="false">Connections</button>
+  <button role="tab" data-tab="timeline" aria-selected="false">Timeline</button>
+  <button role="tab" data-tab="missing" aria-selected="false">Not on the list</button>
+  <button role="tab" data-tab="sheet" aria-selected="false">Sheet check</button>
+</div></nav>
+
+<main class="wrap">
+<section class="tab" id="overview">
+  <div class="kpis" id="key-numbers">
+    <div class="kpi" id="kpi-raised" data-embeddable><span class="n cin" data-draw="k-raised" data-source="facts" data-field="raised" data-row="0">—</span><span class="l">raised since 1979</span></div>
+    <div class="kpi" id="kpi-spent" data-embeddable><span class="n cout" data-draw="k-spent" data-source="facts" data-field="spent" data-row="0">—</span><span class="l">spent since 1979</span></div>
+    <div class="kpi" id="kpi-ads" data-embeddable><span class="n cout" data-draw="k-ads" data-source="facts" data-field="ads" data-row="0">—</span><span class="l">of that spent on ads and outreach for or against candidates</span></div>
+    <div class="kpi" id="kpi-active" data-embeddable><span class="n con" data-draw="k-active" data-source="facts" data-field="active" data-row="0">—</span><span class="l">PACs still active. The other <span data-draw="k-closed" data-source="facts" data-field="closed" data-row="0">—</span> have closed.</span></div>
+  </div>
+  <section class="card" id="money-chart" data-embeddable>
+    <h2>Money in and money out, by election</h2>
+    <p class="dim">Each pair of bars covers the two years leading up to an election. Point at or tap a pair for the exact amounts.</p>
+    <div class="key"><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Money out</span></div>
+    <div class="chart" data-draw="main-chart" data-source="cycles"></div>
+  </section>
+  <div class="two">
+    <section class="card" id="top-donors" data-embeddable>
+      <h2>Biggest donors</h2>
+      <p class="dim">Added up across every PAC here. Tap a name to see which PACs got the money.</p>
+      <div class="seg" style="margin-top:12px"><button data-seg="donors" data-val="People" aria-pressed="true">People</button><button data-seg="donors" data-val="Groups" aria-pressed="false">Groups and companies</button></div>
+      <div class="list" data-draw="donors" data-source="top_donors"></div>
+    </section>
+    <section class="card" id="top-pacs" data-embeddable>
+      <h2>Biggest PACs</h2>
+      <p class="dim">By total money raised. Tap one for its details.</p>
+      <div class="list" data-draw="bigpacs" data-source="pacTotals"></div>
+    </section>
+  </div>
+  <details class="card fold" id="glossary"><summary>New to this? What the words mean</summary>
+    <dl class="gl">
+      <dt>PAC</dt><dd>Political action committee. It collects money and gives it to candidates, within legal limits.</dd>
+      <dt>Super PAC</dt><dd>A PAC that can raise and spend unlimited amounts, mostly on ads, but can’t give money directly to candidates or plan its spending with them.</dd>
+      <dt>Election cycle</dt><dd>The FEC counts money in two-year blocks that end in an election year. “2023–24” means January 2023 through December 2024.</dd>
+      <dt>Active</dt><dd>Still registered with the FEC and filing reports.</dd>
+      <dt>Dormant</dt><dd>Still registered, but with almost no spending (under $5,000 a cycle) since 2023.</dd>
+      <dt>Closed</dt><dd>Told the FEC it was shutting down, or was shut down by the FEC.</dd>
+      <dt>Treasurer</dt><dd>The person legally responsible for a PAC’s money and reports. Some are professionals who serve many unrelated PACs.</dd>
+      <dt>ActBlue</dt><dd>A website that passes along donations from many individual people to Democratic candidates and groups.</dd>
+    </dl>
+  </details>
+</section>
+
+<section class="tab" id="pacs" hidden>
+  <section class="card" id="pac-list">
+    <h2>All PACs</h2>
+    <p class="dim">Tap a PAC for who runs it, when it opened and closed, and a link to its donors and payments.</p>
+    <div class="tools" style="margin-top:14px">
+      <input class="mid" id="pq" type="search" placeholder="Name, treasurer or address" aria-label="Filter PACs by name, treasurer or address">
+      <select class="dash-select" id="pst" aria-label="Status"><option value="">Active and closed</option><option value="Active">Active only</option><option value="Dormant">Dormant only</option><option value="Terminated">Closed only</option></select>
+      <select class="dash-select" id="par" aria-label="Where its candidate money went" data-draw="area-opts" data-source="profiles"></select>
+      <select class="dash-select" id="pso" aria-label="Sort by"><option value="raised">Most money first</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="closed">Most recently closed</option><option value="name">A to Z</option></select>
+    </div>
+    <div class="list" data-draw="paclist" data-source="pacTotals"></div>
+  </section>
+</section>
+
+<section class="tab" id="connections" hidden>
+  <p class="clue"><b>Clues, not proof.</b> Shared treasurers, donors or launch dates can point to people working together, but they also happen by chance. Many unrelated PACs hire the same accountants, lawyers and ad firms.</p>
+  <section class="card" id="connection-list">
+    <h2>What these PACs have in common</h2>
+    <p class="dim" id="kind-note"><span data-draw="kind-note"></span></p>
+    <div class="seg" style="margin-top:14px" data-draw="kinds" data-source="kindCounts"></div>
+    <div class="tools" style="margin-top:12px"><input class="mid" id="cq" type="search" placeholder="Search a PAC, person or company" aria-label="Search connections"></div>
+    <div class="list" data-draw="conns" data-source="links"></div>
+  </section>
+</section>
+
+<section class="tab" id="timeline" hidden>
+  <section class="card" id="opened-chart" data-embeddable>
+    <h2>When each PAC opened</h2>
+    <p class="dim">One square per PAC, stacked by the year it registered. Tap a square to see which PAC it is.</p>
+    <div class="key"><span><i style="background:var(--on)"></i>Active today</span><span><i style="background:var(--off)"></i>Closed</span></div>
+    <div class="chart" data-draw="opened" data-source="pacs"></div>
+  </section>
+  <section class="card" id="activity">
+    <h2>When each PAC was spending</h2>
+    <p class="dim">Brighter orange means more money out in that election cycle. Dark means none reported. Pick a pattern to narrow the list.</p>
+    <div class="pat" style="margin-top:14px" data-draw="patterns" data-source="patternCounts"></div>
+    <div class="hx ax" data-draw="hxaxis"></div>
+    <div data-draw="heat" data-source="year_totals profiles"></div>
+  </section>
+</section>
+
+<section class="tab" id="missing" hidden>
+  <section class="card" id="missing-list">
+    <h2>PACs that may belong on the list</h2>
+    <p class="dim">These turned up in FEC records because a tracked PAC gave them money, they share a treasurer, or their name is similar. None is confirmed as related.</p>
+    <div class="seg" style="margin-top:14px"><button data-seg="tier" data-val="" aria-pressed="true">All</button><button data-seg="tier" data-val="1" aria-pressed="false">Got money from a tracked PAC</button><button data-seg="tier" data-val="2" aria-pressed="false">Same treasurer</button><button data-seg="tier" data-val="3" aria-pressed="false">Similar name</button></div>
+    <div class="list" data-draw="missing-rows" data-source="related"></div>
+  </section>
+</section>
+
+<section class="tab" id="sheet" hidden>
+  <section class="card" id="sheet-check">
+    <h2>How the original spreadsheet compares with the FEC</h2>
+    <p>The spreadsheet listed <b data-draw="s-listed" data-source="facts" data-field="sheet" data-row="0">—</b> PACs. For <b data-draw="s-diff" data-source="facts" data-field="differs" data-row="0">—</b> of them, the FEC shows a different status. Another <span data-draw="s-added" data-source="facts" data-field="added" data-row="0">—</span> were added later because United Democracy Project funded them.</p>
+    <div class="list" data-draw="sheet-rows" data-source="pacs"></div>
+  </section>
+</section>
+
+<section class="tab" id="pac" hidden>
+  <div><button class="btn ghost" data-back>← Back</button></div>
+  <div data-draw="p-head" data-source="pacs"></div>
+  <div class="kpis" data-draw="p-kpis" data-source="year_totals"></div>
+  <section class="card" id="pac-years">
+    <h2>Money by election cycle</h2>
+    <p class="dim">Tap a pair of bars, or use the menu, to see one cycle. The lists below follow your choice.</p>
+    <div class="tools" style="margin-top:12px"><select class="dash-select" id="py" aria-label="Election cycle" data-draw="p-cycles" data-source="year_totals"></select></div>
+    <div class="key"><span><i style="background:var(--in)"></i>Money in</span><span><i style="background:var(--out)"></i>Money out</span></div>
+    <div class="chart" data-draw="p-chart" data-source="year_totals"></div>
+    <details class="fold" id="pac-totals" style="margin-top:14px"><summary>Exact totals for every cycle</summary>
+      <div style="overflow-x:auto"><table data-source="year_totals"><thead><tr><th>Cycle</th><th>Raised</th><th>Spent</th><th>Ads</th></tr></thead><tbody data-draw="p-rows"></tbody><tfoot data-draw="p-foot"></tfoot></table></div>
+    </details>
+  </section>
+  <section class="card" id="pac-money">
+    <div class="seg"><button data-seg="side" data-val="in" aria-pressed="true">Who gave</button><button data-seg="side" data-val="out" aria-pressed="false">Who got paid</button></div>
+    <p class="dim" style="margin-top:12px" id="side-in">The largest donors in each cycle. Tap a name for each cycle’s amount and the original FEC filing.</p>
+    <p class="dim" style="margin-top:12px" id="side-out" hidden>The largest payments in each cycle: candidates, businesses, and ads for or against a candidate. For ads, the name is the candidate the ads were about, not who was paid.</p>
+    <div class="tools" style="margin-top:12px"><input class="mid" id="mq" type="search" placeholder="Search this list" aria-label="Search this list"></div>
+    <p class="dim" style="margin-top:12px"><span data-draw="p-cover"></span></p>
+    <div class="list" data-draw="p-money" data-source="money_in money_out"></div>
+  </section>
+  <section class="card" id="pac-platforms">
+    <h2>Small gifts through ActBlue and similar sites</h2>
+    <p class="dim">These sites pass along gifts from many people. Each link opens the FEC’s full list of individual donors for that cycle.</p>
+    <div class="links" style="margin-top:12px" data-draw="p-via" data-source="year_totals"></div>
+  </section>
+  <section class="card" id="pac-links">
+    <h2>Connections to other PACs here</h2>
+    <p class="dim">Clues, not proof of coordination.</p>
+    <div class="list" data-draw="p-conns" data-source="links"></div>
+  </section>
+</section>
+
+<details class="card fold" id="notes" style="margin-top:22px"><summary>Where the numbers come from</summary>
+  <div class="notes">
+    <p>Everything here comes from public FEC records. Totals were pulled December 21, 2026, and duplicate records were re-checked December 27, 2026.</p>
+    <p>Totals include every dollar a PAC reported. When one PAC gives to another PAC on this page, that money is counted in both, so the combined total is higher than the amount outside donors gave.</p>
+    <p>Donor and payment lists keep up to 60 of the largest names per PAC per cycle, so big PACs have more donors than shown. Refunds, bank interest and lump sums from ActBlue are left out of “Biggest donors.”</p>
+    <p>People are matched by name, so two people with the same name could be combined, and one person who files under two spellings could be split.</p>
+    <p>Only federal PACs are covered. State and city committees report elsewhere. Some IDs starting with C9 belong to groups that only report ad spending, so they show no money in.</p>
+    <p>Federal law doesn’t allow donor names from FEC reports to be used for fundraising or for commercial purposes.</p>
+  </div>
+</details>
+</main>
+</div>
