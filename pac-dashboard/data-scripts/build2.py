@@ -17,7 +17,7 @@ def org(s):
     ws=[w.lower() if k and w.lower() in LOW else w for k,w in enumerate(ws)]
     o=' '.join(ws).replace('Mc ','Mc ')
     return {'Actblue':'ActBlue','Winred':'WinRed','Anedot':'Anedot'}.get(o.rstrip('.'),o)
-TIT=re.compile(r'\b(MR|MRS|MS|DR|HON|ESQ|REV|RABBI|MD|M D|PHD|JR|SR|II|III|IV)\b\.?',re.I)
+TIT=re.compile(r'\b(REP|SEN|MR|MRS|MS|DR|HON|ESQ|REV|RABBI|MD|M D|PHD|JR|SR|II|III|IV)\b\.?',re.I)
 def flip(s):
     s=t(s)
     if ',' not in s: return org(s)
@@ -55,6 +55,16 @@ for i,v in ieold.items():
         kk=(r.get('candidate_id') or r.get('candidate_name'),r.get('expenditure_amount'),d,r.get('support_oppose_indicator'))
         if not d or kk in seen: continue
         seen.add(kk); old[str(cyc_of(d))].append(r)
+    # Itemized reports lag the 24/48-hour notices: add notices dated after the last itemized ad, only while the list is short of the FEC total
+    ytot={str(x['cycle']):x for x in R('v2/year_totals.csv') if x['id']==i}
+    for c in list(by):
+        T=float((ytot.get(c) or {}).get('ads') or 0); got=sum(r.get('expenditure_amount') or 0 for r in by[c])
+        dt=lambda r:(r.get('expenditure_date') or r.get('dissemination_date') or '')[:10]
+        last=max(map(dt,by[c])); late=[r for r in old.get(c,[]) if dt(r)>last]; ls=sum(r.get('expenditure_amount') or 0 for r in late)
+        if T-got>.02*T and late:
+            ok=got+ls<=T*1.02
+            print('LATE',NAME[i][:30],c,'total',round(T),'itemized',round(got),'through',last,'notices',round(ls),'ADDED' if ok else 'SKIPPED')
+            if ok: by[c]+=late
     for c in set(by)|set(old): ADS[(i,c)]=by.get(c) or old.get(c)
     CLEAN[i]={'rows':[r for c in set(by)|set(old) for r in (by.get(c) or old.get(c))]}
 json.dump(CLEAN,open('api/ie_clean.json','w'))
